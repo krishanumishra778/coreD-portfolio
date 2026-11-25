@@ -6,20 +6,38 @@ export const apiBaseFromIntake = (intakeUrl) => { const u = crmEndpoint(intakeUr
 const slugPattern = /^[a-z0-9-]{1,80}$/;
 const jsonOrNull = async (r) => { try { return await r.json(); } catch { return null; } };
 
-export async function fetchPartners({ base, fetchRequest = fetch, signal }) {
+// A first request in a fresh browser session can fail once (a cached response without CORS headers, a cold server) and then
+// work on refresh. Retry exactly once, bypassing the HTTP cache, before showing an error. Aborts are never retried.
+async function getWithRetry(url, { fetchRequest, signal, retryDelayMs = 400, accept404 = false }) {
+  const attempt = async (cache) => {
+    const r = await fetchRequest(url, { credentials: "same-origin", signal, headers: { Accept: "application/json" }, ...(cache ? { cache } : {}) });
+    if (r.status === 404 && accept404) return { r, b: null };
+    const b = await jsonOrNull(r);
+    if (!r.ok || !b?.ok) throw new Error("load-failed");
+    return { r, b };
+  };
+  try {
+    return await attempt();
+  } catch (e) {
+    if (signal?.aborted || e?.name === "AbortError") throw e;
+    if (retryDelayMs) await new Promise((res) => setTimeout(res, retryDelayMs));
+    if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
+    return attempt("reload");
+  }
+}
+
+export async function fetchPartners({ base, fetchRequest = fetch, signal, retryDelayMs }) {
   if (!base) throw new Error("not-configured");
-  const r = await fetchRequest(base + "partners", { credentials: "same-origin", signal, headers: { Accept: "application/json" } });
-  const b = await jsonOrNull(r);
-  if (!r.ok || !b?.ok || !Array.isArray(b.partners)) throw new Error("load-failed");
+  const { b } = await getWithRetry(base + "partners", { fetchRequest, signal, retryDelayMs });
+  if (!Array.isArray(b.partners)) throw new Error("load-failed");
   return b.partners;
 }
 
-export async function fetchPartner({ base, slug, fetchRequest = fetch, signal }) {
+export async function fetchPartner({ base, slug, fetchRequest = fetch, signal, retryDelayMs }) {
   if (!base || !slugPattern.test(slug ?? "")) throw new Error("not-found");
-  const r = await fetchRequest(base + "partners/" + slug, { credentials: "same-origin", signal, headers: { Accept: "application/json" } });
+  const { r, b } = await getWithRetry(base + "partners/" + slug, { fetchRequest, signal, retryDelayMs, accept404: true });
   if (r.status === 404) throw new Error("not-found");
-  const b = await jsonOrNull(r);
-  if (!r.ok || !b?.ok || !b.partner) throw new Error("load-failed");
+  if (!b.partner) throw new Error("load-failed");
   return b.partner;
 }
 

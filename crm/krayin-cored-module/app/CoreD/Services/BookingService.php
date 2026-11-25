@@ -14,6 +14,8 @@ class BookingService
         protected AvailabilityService $availability,
         protected IntakeService $intake,
         protected ActivityRepository $activities,
+        protected FollowUpService $followUps,
+        protected AlertService $alerts,
     ) {}
 
     /** @return array{status:string, appointment_id?:int} status: created|replayed|slot_unavailable|slot_taken */
@@ -34,7 +36,7 @@ class BookingService
         [$startDb, $endDb] = [$start->setTimezone($appTz), $end->setTimezone($appTz)];
 
         try {
-            return DB::transaction(function () use ($d, $start, $end, $startDb, $endDb) {
+            $res = DB::transaction(function () use ($d, $start, $end, $startDb, $endDb) {
                 $person = $this->intake->findOrCreatePerson($d);
                 $appt = Appointment::create([
                     'request_id' => $d['request_id'], 'person_id' => $person->id, 'starts_at' => $startDb, 'ends_at' => $endDb,
@@ -46,20 +48,32 @@ class BookingService
                 $activity = $this->activities->create([
                     'title' => 'Appointment request: '.$d['name'], 'type' => 'meeting', 'is_done' => 0,
                     'schedule_from' => $startDb, 'schedule_to' => $endDb,
-                    'user_id' => config('cored.owner_user_id') ?: \Webkul\User\Models\User::query()->orderBy('id')->value('id'),
+                    'user_id' => Owner::id(),
                     'comment' => "Service: {$d['service']}\nPreferred channel: {$d['channel']}\nStatus: requested (to be confirmed by CoreD)",
                     'additional' => json_encode(['cored_appointment_id' => $appt->id]),
                 ]);
                 $activity->persons()->attach($person->id);
                 $activity->leads()->attach($lead->id);
                 $appt->update(['lead_id' => $lead->id, 'activity_id' => $activity->id]);
+                $this->followUps->create($lead, $person, 'booking', config('cored.sources.booking'), $d);   // "confirm this appointment", due soon
 
-                return ['status' => 'created', 'appointment_id' => $appt->id];
+                return ['status' => 'created', 'appointment_id' => $appt->id, 'lead_id' => $lead->id];
             });
         } catch (UniqueConstraintViolationException $e) {
             $dup = Appointment::where('request_id', $d['request_id'])->first();
 
             return $dup ? ['status' => 'replayed', 'appointment_id' => $dup->id] : ['status' => 'slot_taken'];
         }
+
+        // After commit, fully guarded: alert trouble is logged per channel and never fails or undoes the saved appointment.
+        try {
+            $this->alerts->appointment((int) $res['appointment_id'], (int) $res['lead_id'], $d, [
+                'when' => $local->format('D d M Y, H:i T'), 'service' => $d['service'], 'channel' => $d['channel']]);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('cored.booking.alert_failed', ['error' => class_basename($e)]);
+        }
+        unset($res['lead_id']);
+
+        return $res;
     }
 }

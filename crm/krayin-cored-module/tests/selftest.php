@@ -197,4 +197,49 @@ Illuminate\Support\Facades\Route::get('/admin-idx',fn()=>'ok')->name('admin.core
 $blocked=$pc->destroy($pub->id); t('delete blocked while published',CloudPartner::find($pub->id)!==null && $blocked instanceof Illuminate\Http\RedirectResponse);
 $pub->update(['status'=>'draft']);
 $pc->destroy($pub->id); t('delete works once unpublished',CloudPartner::find($pub->id)===null && call('GET','/cored/api/partners/test-cloud-adm')->getStatusCode()===404);
+
+// 10 public catalogue excludes demo/draft; Vary: Origin always; demo only for protected preview origins
+$demo=CloudPartner::where('is_demo',true)->first(); $demo->update(['status'=>'published']);
+$real=CloudPartner::create(['slug'=>'real-pub','name'=>'Real Cloud','status'=>'published','published_at'=>now(),'is_demo'=>false]);
+$drf=CloudPartner::create(['slug'=>'real-draft','name'=>'Draft Cloud','status'=>'draft','is_demo'=>false]);
+$slugs=fn($r)=>array_column(json_decode($r->getContent(),true)['partners']??[],'slug');
+$r=callO('GET','/cored/api/partners',[],'https://coredhristi.com'); $l=$slugs($r);
+t('public list: real published only (no demo, no draft)',$l===['real-pub']);
+t('public detail: demo published -> 404',callO('GET','/cored/api/partners/'.$demo->slug,[],'https://coredhristi.com')->getStatusCode()===404);
+t('public detail: draft -> 404',callO('GET','/cored/api/partners/real-draft',[],'https://coredhristi.com')->getStatusCode()===404);
+t('public detail: real -> 200',callO('GET','/cored/api/partners/real-pub',[],'https://coredhristi.com')->getStatusCode()===200);
+t('public logo: demo published -> 404',callO('GET','/cored/api/partners/'.$demo->slug.'/logo',[],'https://coredhristi.com')->getStatusCode()===404);
+t('public logo: draft -> 404',callO('GET','/cored/api/partners/real-draft/logo',[],'https://coredhristi.com')->getStatusCode()===404);
+t('Vary: Origin on allowed origin',str_contains((string)$r->headers->get('Vary'),'Origin'));
+$r2=callO('GET','/cored/api/partners',[],'https://evil.test'); t('Vary: Origin on a disallowed origin too',str_contains((string)$r2->headers->get('Vary'),'Origin'));
+$r3=callO('GET','/cored/api/partners'); t('Vary: Origin when no Origin header (cache cannot replay it cross-origin)',str_contains((string)$r3->headers->get('Vary'),'Origin'));
+config(['cored.partners.demo_origins'=>['https://preview.coredhristi.test']]);
+$l2=$slugs(callO('GET','/cored/api/partners',[],'https://preview.coredhristi.test')); t('protected preview origin also sees demo fixtures',in_array($demo->slug,$l2,true) && in_array('real-pub',$l2,true));
+t('production origin still sees no demo with preview configured',$slugs(callO('GET','/cored/api/partners',[],'https://coredhristi.com'))===['real-pub']);
+config(['cored.partners.demo_origins'=>[]]); CloudPartner::where('status','published')->update(['status'=>'draft']);
+$r=callO('GET','/cored/api/partners',[],'https://coredhristi.com'); $j=json_decode($r->getContent(),true);
+t('zero approved providers: 200 with an empty list (UI shows empty state)',$r->getStatusCode()===200 && ($j['ok']??false)===true && $j['partners']===[]);
+
+// 10b offer/evidence are public only when verified
+$vp=CloudPartner::create(['slug'=>'ev-test','name'=>'Ev','status'=>'draft','details'=>['offer'=>['title'=>'$50','verified'=>false],'evidence'=>['title'=>'Bench','verified'=>true],'best_for'=>'AI']]);
+$pp=$vp->fresh()->toPublic(); t('unverified offer hidden, verified evidence + best_for shown',!isset($pp['details']['offer']) && ($pp['details']['evidence']['title']??null)==='Bench' && $pp['details']['best_for']==='AI');
+$vp->update(['details'=>['offer'=>['title'=>'$50','verified'=>true]]]); t('verified offer shown',($vp->fresh()->toPublic()['details']['offer']['title']??null)==='$50');
+
+// 11 alerts: channels independent, traceable, idempotent, never throw
+use App\CoreD\Models\AlertLog; use App\CoreD\Services\AlertService; use Illuminate\Support\Facades\Mail;
+Artisan::call('migrate',['--force'=>true]); t('follow-up + alert tables exist',Schema::hasTable('cored_follow_ups')&&Schema::hasTable('cored_alert_log'));
+config(['mail.default'=>'array','cored.notify_to'=>'info@example.test','mail.from.address'=>'crm@example.test','cored.alerts.bell'=>true,'cored.alerts.email'=>true,'app.url'=>'https://crm.example.test','app.admin_path'=>'admin']);
+Mail::forgetMailers(); $al=app(AlertService::class); $sentN=fn()=>count(Mail::mailer('array')->getSymfonyTransport()->messages()); $dd=['name'=>'Asha','email'=>'asha@example.test','message'=>'hello'];
+$res=$al->enquiry(501,77,'Website - Quote request',$dd,'created','Summary');
+$bell=AlertLog::where(['event'=>'enquiry','ref_id'=>501,'channel'=>'bell'])->first(); $mail=AlertLog::where(['event'=>'enquiry','ref_id'=>501,'channel'=>'email'])->first();
+t('email channel sent and logged even though bell failed',$res['email']===null && $mail->status==='sent' && $mail->attempts===1);
+t('bell failure is traceable (status failed + error), no exception',$bell && $bell->status==='failed' && $bell->error!==null);
+t('exactly one e-mail sent',$sentN()===1);
+$al->enquiry(501,77,'Website - Quote request',$dd,'created','Summary'); t('retry never re-sends a sent e-mail (idempotent)',$sentN()===1 && AlertLog::where(['event'=>'enquiry','ref_id'=>501,'channel'=>'email'])->count()===1);
+t('retry re-attempts only the failed channel',AlertLog::where(['event'=>'enquiry','ref_id'=>501,'channel'=>'bell'])->first()->attempts===2);
+config(['mail.mailers.broken'=>['transport'=>'smtp','host'=>'127.0.0.1','port'=>1,'timeout'=>2],'mail.default'=>'broken']); Mail::forgetMailers();
+$res=$al->enquiry(502,78,'Website - Reach Us Out',$dd,'created','S');
+t('mail transport failure returns an error, does not throw',is_string($res['email']) && AlertLog::where(['event'=>'enquiry','ref_id'=>502,'channel'=>'email'])->first()->status==='failed');
+config(['cored.alerts.email'=>false,'cored.alerts.bell'=>false]); $res=$al->enquiry(503,79,'x',$dd,'created','S'); t('both channels disabled: nothing logged, nothing thrown',AlertLog::where('ref_id',503)->count()===0);
+t('enquiry e-mail body links the lead',str_contains(AlertLog::where(['ref_id'=>501,'channel'=>'email'])->first()->payload['body'],'https://crm.example.test/admin/leads/view/77'));
 echo "\n$pass passed, $fail failed\n"; exit($fail?1:0);

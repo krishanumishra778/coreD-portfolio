@@ -17,6 +17,8 @@ class IntakeService
         protected PersonRepository $persons,
         protected LeadRepository $leads,
         protected PipelineRepository $pipelines,
+        protected FollowUpService $followUps,
+        protected AlertService $alerts,
     ) {}
 
     /**
@@ -42,7 +44,7 @@ class IntakeService
                         ->where('created_at', '>=', now()->subMinutes((int) config('cored.dedupe_window_minutes')))->lockForUpdate()->first()
                     : null;
 
-                $person = $this->findPerson($d['email']) ?? $this->createPerson($d);
+                $person = $this->findOrCreatePerson($d);          // existing contact is linked by e-mail, never duplicated
                 $summary = IntakePayload::summary($kind, $sourceName, $d, $at->copy()->utc()->format('Y-m-d H:i:s'));
                 $common = ['request_id' => $d['request_id'], 'kind' => $kind, 'source_name' => $sourceName, 'email_hash' => $emailHash,
                     'person_id' => $person->id, 'payload' => IntakePayload::storable($d), 'consent_at' => $at, 'submitted_at' => $at,
@@ -59,6 +61,7 @@ class IntakeService
                     $lead->forceFill(['created_at' => $at, 'updated_at' => $at])->saveQuietly();
                 }
                 IntakeEvent::create($common + ['lead_id' => $lead->id]);
+                $this->followUps->create($lead, $person, $kind, $sourceName, $d);   // one follow-up per lead, same transaction: lead and task are saved together or not at all
 
                 return ['status' => 'created', 'lead_id' => $lead->id, 'summary' => $summary];
             });
@@ -67,8 +70,14 @@ class IntakeService
         }
 
         if ($opts['notify'] ?? true) {
-            $err = app(IntakeNotifier::class)->send($sourceName, $d, (int) $out['lead_id'], $out['status'], $out['summary']);
-            IntakeEvent::where('request_id', $d['request_id'])->update($err === null ? ['notified_at' => now()] : ['notify_error' => $err]);
+            // After commit and fully guarded: an alert problem is logged per channel (cored_alert_log) and can never lose or fail the saved lead.
+            try {
+                $ev = IntakeEvent::where('request_id', $d['request_id'])->first(['id']);
+                $res = $this->alerts->enquiry((int) $ev->id, (int) $out['lead_id'], $sourceName, $d, $out['status'], $out['summary']);
+                IntakeEvent::where('request_id', $d['request_id'])->update($res['email'] === null ? ['notified_at' => now(), 'notify_error' => null] : ['notify_error' => mb_substr((string) $res['email'], 0, 40)]);
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('cored.intake.alert_failed', ['error' => class_basename($e)]);
+            }
         }
         unset($out['summary']);
 
@@ -80,7 +89,7 @@ class IntakeService
     {
         $note = app(\Webkul\Activity\Repositories\ActivityRepository::class)->create([
             'title' => mb_substr($title, 0, 120), 'type' => 'note', 'is_done' => 1, 'comment' => mb_substr($comment, 0, 10000),
-            'user_id' => config('cored.owner_user_id') ?: \Webkul\User\Models\User::query()->orderBy('id')->value('id'),
+            'user_id' => Owner::id(),
         ]);
         $note->persons()->attach($personId);
         $note->leads()->attach($leadId);
@@ -88,7 +97,12 @@ class IntakeService
 
     public function findOrCreatePerson(array $d)
     {
-        return $this->findPerson($d['email']) ?? $this->createPerson($d);
+        $person = $this->findPerson($d['email']);
+        if ($person && ! $person->user_id && ($owner = Owner::id())) {   // existing contact keeps its owner; an unowned one gets the configured owner
+            $person->update(['user_id' => $owner]);
+        }
+
+        return $person ?? $this->createPerson($d);
     }
 
     public function sourceId(string $name): int
@@ -108,7 +122,7 @@ class IntakeService
 
     protected function createPerson(array $d)
     {
-        $data = ['entity_type' => 'persons', 'name' => $d['name'],
+        $data = ['entity_type' => 'persons', 'name' => $d['name'], 'user_id' => Owner::id(),
             'emails' => [['value' => mb_strtolower(trim($d['email'])), 'label' => 'work']]];
         if (! empty($d['phone'])) {
             $data['contact_numbers'] = [['value' => $d['phone'], 'label' => 'work']];
@@ -135,7 +149,8 @@ class IntakeService
             'status' => 1,
             'person' => ['id' => $person->id],
             'lead_source_id' => $this->sourceId($sourceName),
-            'lead_type_id' => Type::query()->value('id'),
+            'user_id' => Owner::id(),
+            'lead_type_id' => Type::query()->where('name', config('cored.lead_type'))->value('id') ?? Type::query()->value('id'),
             'lead_pipeline_id' => $pipeline->id,
             'lead_pipeline_stage_id' => $stage->id,
         ]);

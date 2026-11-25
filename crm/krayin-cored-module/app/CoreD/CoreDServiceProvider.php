@@ -2,9 +2,12 @@
 
 namespace App\CoreD;
 
+use App\CoreD\Console\AlertsCommand;
 use App\CoreD\Console\ImportFormspreeCommand;
 use App\CoreD\Console\SeedDemoCommand;
 use App\CoreD\Console\SmokeCommand;
+use App\CoreD\Services\FollowUpService;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
@@ -30,9 +33,15 @@ class CoreDServiceProvider extends ServiceProvider
 
         $this->bootBranding();
 
+        // Marking a follow-up activity done (lead page, Activities list or Follow-ups page) moves the lead New -> Follow Up.
+        Event::listen('activity.update.after', static fn ($activity) => app(FollowUpService::class)->whenDone($activity));
+
         if ($this->app->runningInConsole()) {
-            $this->commands([SeedDemoCommand::class, SmokeCommand::class, ImportFormspreeCommand::class]);
+            $this->commands([SeedDemoCommand::class, SmokeCommand::class, ImportFormspreeCommand::class, AlertsCommand::class]);
         }
+        $this->app->booted(static function ($app) {
+            $app->make(Schedule::class)->command('cored:alerts')->everyFiveMinutes()->withoutOverlapping();
+        });
     }
 
     /**
