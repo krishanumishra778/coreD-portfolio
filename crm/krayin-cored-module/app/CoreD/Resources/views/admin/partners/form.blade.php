@@ -13,7 +13,7 @@
               action="{{ $partner->exists ? route('admin.cored.partners.update', $partner->id) : route('admin.cored.partners.store') }}">
             @csrf
             @if ($partner->exists) @method('PUT') @endif
-            @php($f = fn ($k, $d = '') => old($k, $partner->{$k} ?? $d))
+            @php $f = fn ($k, $d = "") => old($k, $partner->{$k} ?? $d); @endphp
             <label>Cloud provider name <input class="w-full rounded border px-2 py-1 dark:bg-gray-800" name="name" value="{{ $f('name') }}" required maxlength="120"></label>
             <label>Page URL slug <input class="w-full rounded border px-2 py-1 dark:bg-gray-800" name="slug" value="{{ $f('slug') }}" maxlength="80" placeholder="Generated from the provider name"></label>
             <fieldset class="flex flex-col gap-2 rounded border border-gray-300 p-3 dark:border-gray-800">
