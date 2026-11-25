@@ -36,6 +36,16 @@ test("indexable pages carry the correct identity, sharing image and unique schem
   }
 });
 
+test("the homepage uses the CoreD mark for its organization logo and social preview", () => {
+  const home = resolveMetadata("/");
+  const logo = `${origin}/Images/ChatWindow.png`;
+  const tags = Object.fromEntries(metadataTags(home, origin).map(([, name, value]) => [name, value]));
+  assert.equal(structuredData(home, origin)["@graph"][0].logo, logo);
+  assert.equal(tags["og:image"], logo);
+  assert.equal(tags["twitter:image"], logo);
+  assert.equal(tags["twitter:card"], "summary");
+});
+
 test("editorial schema does not invent a person, publication date, ratings or a fixed quote price", () => {
   const article = resolveMetadata("/blog/ai-agent-first-workflow");
   assert.equal(article.article.author["@type"], "Organization");

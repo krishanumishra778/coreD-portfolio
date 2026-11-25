@@ -5,7 +5,7 @@ import { websiteFaq } from "./KnowledgeBaseExpanded.js";
 
 export const siteName = "CoreD";
 export const homeDescription = "CoreD, a services division of CoreDhristi LLP, builds AI-powered CRM workflows, AI agents and automation, and provides scoped cybersecurity services.";
-export const defaultImage = "/Images/hero/cored-robot-background.webp";
+export const defaultImage = "/Images/ChatWindow.png";
 const routes = {
   "/": ["CoreDhristi: AI CRM, AI Agents & Cybersecurity", homeDescription],
   "/about": ["About CoreD & CoreDhristi LLP", "CoreD is the services division of CoreDhristi LLP. Learn about its AI CRM, agent, automation, consulting and cybersecurity work, and how to contact the team."],
@@ -80,7 +80,7 @@ export function structuredData(metadata, origin) {
   if (!origin || !metadata.path || metadata.noindex) return null;
   const url = origin + metadata.path;
   const organization = { "@type": "Organization", "@id": origin + "/#organization", name: siteName,
-    alternateName: "CoreD by CoreDhristi", description: homeDescription, url: origin + "/", logo: origin + "/Images/coreD.svg",
+    alternateName: "CoreD by CoreDhristi", description: homeDescription, url: origin + "/", logo: origin + defaultImage,
     email: "info@coredhristi.com", sameAs: ["https://www.linkedin.com/company/coredhristi/"],
     parentOrganization: { "@type": "Organization", name: "CoreDhristi LLP", identifier: "ADC-9115" },
     contactPoint: [
@@ -139,8 +139,8 @@ export function metadataTags(metadata, origin) {
     ["property", "og:title", metadata.title], ["property", "og:description", metadata.description],
     ["property", "og:type", metadata.article ? "article" : "website"], ["property", "og:site_name", siteName],
     ["property", "og:url", origin && metadata.path ? origin + metadata.path : null],
-    ["property", "og:image", image], ["property", "og:image:alt", image ? metadata.imageAlt || "CoreD — AI, CRM automation and cybersecurity services" : null],
-    ["name", "twitter:card", "summary_large_image"], ["name", "twitter:title", metadata.title],
+    ["property", "og:image", image], ["property", "og:image:alt", image ? metadata.imageAlt || (metadata.image ? null : "CoreD logo") : null],
+    ["name", "twitter:card", metadata.image ? "summary_large_image" : "summary"], ["name", "twitter:title", metadata.title],
     ["name", "twitter:description", metadata.description], ["name", "twitter:image", image],
   ];
 }
