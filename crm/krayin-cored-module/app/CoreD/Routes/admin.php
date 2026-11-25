@@ -10,5 +10,6 @@ Route::prefix('cored/partners')->controller(PartnerAdminController::class)->grou
     Route::get('{id}/edit', 'edit')->name('admin.cored.partners.edit')->whereNumber('id');
     Route::get('{id}/logo', 'logo')->name('admin.cored.partners.logo')->whereNumber('id');
     Route::put('{id}', 'update')->name('admin.cored.partners.update')->whereNumber('id');
+    Route::delete('{id}', 'destroy')->name('admin.cored.partners.destroy')->whereNumber('id');
     Route::post('{id}/publish', 'publish')->name('admin.cored.partners.publish')->whereNumber('id');
 });

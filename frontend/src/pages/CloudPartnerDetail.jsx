@@ -41,6 +41,12 @@ export default function CloudPartnerDetail() {
       {(arr(d.pros).length > 0 || arr(d.cons).length > 0) && <section style={{ marginTop: 28 }}><div className="cdx-2col">
         <div className="cdx-card"><h2>Strengths</h2><ul className="cdx-list">{arr(d.pros).map((x) => <li key={x}>{x}</li>)}</ul></div>
         <div className="cdx-card"><h2>Trade-offs</h2><ul className="cdx-list">{arr(d.cons).map((x) => <li key={x}>{x}</li>)}</ul></div></div></section>}
+      {arr(d.reviews).length > 0 && <section style={{ marginTop: 28 }}><h2>Reviews</h2><div className="cdx-2col">{arr(d.reviews).map((r, i) => { const stars = Number.isInteger(r.rating) ? Math.min(5, Math.max(0, r.rating)) : null; return (
+        <figure className="cdx-card" key={i} style={{ margin: 0 }}>
+          {stars !== null && <div role="img" aria-label={`Rated ${stars} out of 5`} style={{ color: "#c76f00", letterSpacing: 2 }}>{"★".repeat(stars)}{"☆".repeat(5 - stars)}</div>}
+          <blockquote style={{ margin: "8px 0" }}>{r.text}</blockquote>
+          <figcaption style={{ fontSize: 13, color: "#5c5a55" }}><strong>{r.author}</strong>{r.role ? `, ${r.role}` : ""}</figcaption>
+        </figure>); })}</div></section>}
       {arr(d.steps).length > 0 && <section style={{ marginTop: 28 }}><h2>Getting started</h2><div className="cdx-steps">{arr(d.steps).map((s, i) => <div className="cdx-card cdx-step" key={s}><i>{String(i + 1).padStart(2, "0")}</i><p style={{ margin: 0 }}>{s}</p></div>)}</div></section>}
       <div className="cdx-dark"><div><strong style={{ fontSize: "1.2rem" }}>Want help choosing or setting this up?</strong><p>Book a 30-minute session and we will talk through your workload.</p></div><Link className="cdx-btn" to="/book-appointment">Book a session</Link></div>
       <p className="cdx-note">Affiliate disclosure: links to partners may earn CoreD a commission or credit at no extra cost to you.</p>

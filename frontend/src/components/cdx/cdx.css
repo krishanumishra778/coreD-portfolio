@@ -54,3 +54,17 @@
 .cdx-2col{display:grid;grid-template-columns:1fr 1fr;gap:24px}.cdx-list{margin:8px 0 0;padding-left:18px;line-height:1.7}
 @media(max-width:860px){.cdx-grid2,.cdx-pgrid,.cdx-steps,.cdx-2col,.cdx-row{grid-template-columns:1fr}.cdx-metrics{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.cdx-page *{transition:none!important;animation:none!important}}
+
+/* Mobile fixes: grid tracks and form controls could not shrink below their intrinsic width, which pushed the
+   booking form and cards past the right edge on phones (verified 320-390px, no horizontal overflow). */
+.cdx-grid2>*,.cdx-row>*,.cdx-form>*,.cdx-pgrid>*,.cdx-2col>*,.cdx-steps>*,.cdx-metrics>*,.cdx-form div,.cdx-form fieldset,.cdx-form label,.cdx-form span{min-width:0}
+.cdx-form{grid-template-columns:minmax(0,1fr)}
+.cdx-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cdx-form input,.cdx-form select,.cdx-form textarea{width:100%;min-width:0;max-width:100%}
+.cdx-seg,.cdx-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cdx-cal{grid-template-columns:repeat(7,minmax(0,1fr))}
+.cdx-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cdx-form label>span[style]{grid-template-columns:minmax(92px,120px) minmax(0,1fr)!important}
+.cdx-band{margin-left:-24px!important;margin-right:-24px!important}
+@media(max-width:860px){.cdx-grid2,.cdx-pgrid,.cdx-steps,.cdx-2col,.cdx-row{grid-template-columns:minmax(0,1fr)}.cdx-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cdx-wrap{padding:0 16px}.cdx-page{padding-top:32px}.cdx-band{padding:40px 0;margin-left:-16px!important;margin-right:-16px!important}.cdx-seg button{padding:10px 4px;font-size:13px}.cdx-dark{padding:22px 20px}}

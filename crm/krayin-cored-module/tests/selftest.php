@@ -167,4 +167,34 @@ $lang=require __DIR__.'/../app/CoreD/Resources/lang-override/en/app.php'; t('lan
 $css=file_get_contents($B.'cored-crm.css'); t('css uses website palette, no remote urls',str_contains($css,'#FFB734') && str_contains($css,'#7A4208') && str_contains($css,'#120F0B') && !preg_match('#https?://#',$css));
 t('logo files are valid SVG with CoreD mark',(function() use($B){foreach(['logo-light.svg','logo-dark.svg','mark.svg','favicon.svg'] as $f){$x=@simplexml_load_file($B.$f); if(!$x||!str_contains(file_get_contents($B.$f),'#FF9000'))return false;} return true;})());
 t('footer default patched when upstream config exists',(function(){config(['core_config'=>[['key'=>'general.settings.footer','fields'=>[['name'=>'show'],['name'=>'label','default'=>'Powered by Krayin']]]]]); (new App\CoreD\CoreDServiceProvider(app()))->boot(); $l=config('core_config.0.fields.1.default'); return $l===config('cored.brand.footer_label') && str_contains($l,'CoreDhristi');})());
+
+// 9 Cloud Partners admin: Pros/Cons/Reviews boxes, delete
+$pc=new App\CoreD\Http\Controllers\Admin\PartnerAdminController(new App\CoreD\Services\PartnerLogo());
+$pdata=new ReflectionMethod($pc,'data'); $pdata->setAccessible(true);
+$padm=function(array $in) use($pc,$pdata){ $r=Illuminate\Http\Request::create('/x','POST',$in); return $pdata->invoke($pc,$r); };
+$pthrows=function(array $in) use($padm){ try{$padm($in);return false;}catch(Illuminate\Validation\ValidationException $e){return true;} };
+$base=['name'=>'Test Cloud','slug'=>'test-cloud-adm','website_url'=>'https://example.com','tags'=>'GPU, Inference ,'];
+$ok=$padm($base+['pros'=>"- Fast\n* Cheap\n\n  Reliable  ",'cons'=>"Few regions",'reviews'=>"Asha Rao | CTO, Acme | 5 | Moved our inference here | and saved money\nBen | | | Solid support"]);
+t('pros: bullets stripped, blanks dropped',($ok['details']['pros']??null)===['Fast','Cheap','Reliable']);
+t('cons parsed',($ok['details']['cons']??null)===['Few regions']);
+t('tags parsed',$ok['tags']===['GPU','Inference']);
+t('review 1: rating int, text keeps extra pipes',($ok['details']['reviews'][0]??null)===['author'=>'Asha Rao','role'=>'CTO, Acme','rating'=>5,'text'=>'Moved our inference here | and saved money']);
+t('review 2: empty role and rating become null',($ok['details']['reviews'][1]??null)===['author'=>'Ben','role'=>null,'rating'=>null,'text'=>'Solid support']);
+t('empty boxes keep no pros/cons/reviews keys and no details',$padm($base)['details']===null);
+$js=$padm($base+['details_json'=>json_encode(['capabilities'=>[['title'=>'GPU']],'pros'=>['old json pro'],'reviews'=>[['author'=>'x']]])]);
+t('JSON pros/reviews are replaced by the boxes (empty box clears them); other JSON keys stay',!isset($js['details']['pros']) && !isset($js['details']['reviews']) && ($js['details']['capabilities'][0]['title']??null)==='GPU');
+t('rating 6 rejected',$pthrows($base+['reviews'=>'A | B | 6 | text']));
+t('review without text rejected',$pthrows($base+['reviews'=>'A | B | 4 |']));
+t('review without separators rejected',$pthrows($base+['reviews'=>'just some text']));
+t('13 pros rejected',$pthrows($base+['pros'=>implode("\n",array_map(fn($i)=>"p$i",range(1,13)))]));
+t('201-char pro rejected',$pthrows($base+['pros'=>str_repeat('a',201)]));
+t('11 reviews rejected',$pthrows($base+['reviews'=>implode("\n",array_fill(0,11,'A | B | 3 | ok'))]));
+t('non-object details JSON rejected',$pthrows($base+['details_json'=>'"abc"']));
+$pub=CloudPartner::create($ok+['status'=>'published','published_at'=>now(),'is_demo'=>false]);
+$api=call('GET','/cored/api/partners/test-cloud-adm'); $pj=json_decode($api->getContent(),true);
+t('public API exposes pros, cons, reviews',$api->getStatusCode()===200 && ($pj['partner']['details']['pros'][0]??null)==='Fast' && ($pj['partner']['details']['reviews'][0]['author']??null)==='Asha Rao');
+Illuminate\Support\Facades\Route::get('/admin-idx',fn()=>'ok')->name('admin.cored.partners.index'); app('router')->getRoutes()->refreshNameLookups();
+$blocked=$pc->destroy($pub->id); t('delete blocked while published',CloudPartner::find($pub->id)!==null && $blocked instanceof Illuminate\Http\RedirectResponse);
+$pub->update(['status'=>'draft']);
+$pc->destroy($pub->id); t('delete works once unpublished',CloudPartner::find($pub->id)===null && call('GET','/cored/api/partners/test-cloud-adm')->getStatusCode()===404);
 echo "\n$pass passed, $fail failed\n"; exit($fail?1:0);

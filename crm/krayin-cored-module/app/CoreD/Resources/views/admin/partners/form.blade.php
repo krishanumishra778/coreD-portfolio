@@ -32,8 +32,20 @@
             <label>Affiliate URL (https; leave empty until confirmed) <input class="w-full rounded border px-2 py-1 dark:bg-gray-800" name="affiliate_url" value="{{ $f('affiliate_url') }}"></label>
             <label>Tags (comma separated) <input class="w-full rounded border px-2 py-1 dark:bg-gray-800" name="tags" value="{{ old('tags', implode(', ', $partner->tags ?? [])) }}"></label>
             <label>Sort order <input class="w-full rounded border px-2 py-1 dark:bg-gray-800" name="sort_order" type="number" value="{{ $f('sort_order', 100) }}"></label>
-            <label>Details JSON (capabilities, pros, cons, steps, metrics[{label,value,verified}])
-                <textarea class="w-full rounded border px-2 py-1 font-mono text-xs dark:bg-gray-800" name="details_json" rows="10">{{ old('details_json', $partner->details ? json_encode($partner->details, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) : '') }}</textarea></label>
+            @php
+                $d = $partner->details ?? [];
+                $lineText = fn ($key) => old($key, implode("\n", $d[$key] ?? []));
+                $reviewText = old('reviews', collect($d['reviews'] ?? [])->map(fn ($r) => implode(' | ', [$r['author'] ?? '', $r['role'] ?? '', $r['rating'] ?? '', $r['text'] ?? '']))->implode("\n"));
+                $advanced = collect($d)->except(['pros', 'cons', 'reviews'])->all();
+            @endphp
+            <label>Pros <small>(one per line, max 12)</small>
+                <textarea class="w-full rounded border px-2 py-1 dark:bg-gray-800" name="pros" rows="5" placeholder="Predictable pricing&#10;Strong GPU availability">{{ $lineText('pros') }}</textarea></label>
+            <label>Cons <small>(one per line, max 12)</small>
+                <textarea class="w-full rounded border px-2 py-1 dark:bg-gray-800" name="cons" rows="5" placeholder="Smaller support team&#10;Fewer regions">{{ $lineText('cons') }}</textarea></label>
+            <label>Reviews <small>(one per line, max 10: Name | Role or company | Rating 1-5 (optional) | Review text). Add only real reviews you can attribute.</small>
+                <textarea class="w-full rounded border px-2 py-1 dark:bg-gray-800" name="reviews" rows="6" placeholder="Asha Rao | CTO, Acme | 5 | Moved our inference workloads here and cut costs.">{{ $reviewText }}</textarea></label>
+            <label>Advanced details JSON <small>(optional: capabilities, steps, metrics[{label,value,verified}])</small>
+                <textarea class="w-full rounded border px-2 py-1 font-mono text-xs dark:bg-gray-800" name="details_json" rows="8">{{ old('details_json', $advanced ? json_encode($advanced, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) : '') }}</textarea></label>
             <label class="flex items-center gap-2"><input type="hidden" name="is_demo" value="0"><input type="checkbox" name="is_demo" value="1" @checked($f('is_demo'))> Demo data</label>
             <div class="flex gap-3"><button class="primary-button" type="submit">{{ $partner->exists ? 'Save changes' : 'Save draft' }}</button>
                 <a href="{{ route('admin.cored.partners.index') }}">Cancel</a></div>
