@@ -1,0 +1,586 @@
+[
+    {
+        "name": "help only, minimal",
+        "services": [
+            "help"
+        ],
+        "answers": {
+            "help.goal": "We want to stop losing enquiries.",
+            "contact.name": "A B",
+            "contact.email": "A@Example.TEST",
+            "contact.org_type": "individual",
+            "budget.currency": "USD",
+            "budget.impl_mode": "tbd"
+        },
+        "expect": {
+            "walk": [
+                "help"
+            ],
+            "primary": null,
+            "servicesError": null,
+            "answers": {
+                "help.goal": "We want to stop losing enquiries.",
+                "contact.name": "A B",
+                "contact.email": "a@example.test",
+                "contact.org_type": "individual",
+                "budget.currency": "USD",
+                "budget.impl_mode": "tbd"
+            },
+            "errors": {},
+            "sections": [
+                "help_goal",
+                "contact",
+                "budget"
+            ],
+            "dropped": 0
+        }
+    },
+    {
+        "name": "help cannot combine",
+        "services": [
+            "help",
+            "web"
+        ],
+        "answers": [],
+        "expect": {
+            "walk": [],
+            "primary": null,
+            "servicesError": "services"
+        }
+    },
+    {
+        "name": "unknown service",
+        "services": [
+            "seo"
+        ],
+        "answers": [],
+        "expect": {
+            "walk": [],
+            "primary": null,
+            "servicesError": "services"
+        }
+    },
+    {
+        "name": "empty web shows required errors",
+        "services": [
+            "web"
+        ],
+        "answers": [],
+        "expect": {
+            "walk": [
+                "web"
+            ],
+            "primary": null,
+            "servicesError": null,
+            "answers": {},
+            "errors": {
+                "web.idea": "required",
+                "web.project_type": "required",
+                "web.primary_action": "required",
+                "web.domain_status": "required",
+                "web.site_type": "required",
+                "web.platform": "required",
+                "web.pages": "required",
+                "web.hosting": "required",
+                "contact.name": "required",
+                "contact.email": "required",
+                "contact.org_type": "required",
+                "budget.currency": "required",
+                "budget.impl_mode": "required"
+            },
+            "sections": [
+                "web_idea",
+                "web_domain",
+                "web_type",
+                "web_features",
+                "web_content",
+                "web_hosting",
+                "contact",
+                "budget"
+            ],
+            "dropped": 0
+        }
+    },
+    {
+        "name": "web ecommerce shopify cored domain",
+        "services": [
+            "web"
+        ],
+        "answers": {
+            "web.idea": "Online store for home goods.",
+            "web.project_type": "new",
+            "web.primary_action": "purchase",
+            "web.domain_status": "cored_arrange",
+            "web.domain_preferred": "shop-example.ae",
+            "web.domain_fee_ack": true,
+            "web.site_type": "ecommerce",
+            "web.platform": "shopify",
+            "web.pages": "6_15",
+            "web.features": [
+                "analytics",
+                "forms",
+                "crm"
+            ],
+            "web.ecom_catalog": "50_500",
+            "web.ecom_countries": "UAE",
+            "web.ecom_payments": [
+                "cards"
+            ],
+            "web.hosting": "platform",
+            "web.platform_account": "client",
+            "contact.name": "Client",
+            "contact.email": "c@example.test",
+            "contact.org_type": "company",
+            "contact.company": "Co",
+            "budget.currency": "AED",
+            "budget.impl_mode": "range",
+            "budget.impl_min": "1000",
+            "budget.impl_max": 5000.5
+        },
+        "expect": {
+            "walk": [
+                "web"
+            ],
+            "primary": null,
+            "servicesError": null,
+            "answers": {
+                "web.idea": "Online store for home goods.",
+                "web.project_type": "new",
+                "web.primary_action": "purchase",
+                "web.domain_status": "cored_arrange",
+                "web.domain_preferred": "shop-example.ae",
+                "web.domain_fee_ack": true,
+                "web.site_type": "ecommerce",
+                "web.platform": "shopify",
+                "web.pages": "6_15",
+                "web.features": [
+                    "forms",
+                    "crm",
+                    "analytics"
+                ],
+                "web.ecom_catalog": "50_500",
+                "web.ecom_countries": "UAE",
+                "web.ecom_payments": [
+                    "cards"
+                ],
+                "web.hosting": "platform",
+                "web.platform_account": "client",
+                "contact.name": "Client",
+                "contact.email": "c@example.test",
+                "contact.org_type": "company",
+                "contact.company": "Co",
+                "budget.currency": "AED",
+                "budget.impl_mode": "range",
+                "budget.impl_min": 1000,
+                "budget.impl_max": 5000.5
+            },
+            "errors": {},
+            "sections": [
+                "web_idea",
+                "web_domain",
+                "web_type",
+                "web_features",
+                "web_store",
+                "web_content",
+                "web_hosting",
+                "contact",
+                "budget"
+            ],
+            "dropped": 0
+        }
+    },
+    {
+        "name": "landing page drops store and platform answers",
+        "services": [
+            "web"
+        ],
+        "answers": {
+            "web.idea": "Landing page.",
+            "web.project_type": "new",
+            "web.primary_action": "enquiry",
+            "web.domain_status": "own",
+            "web.domain_name": "EXAMPLE.com",
+            "web.site_type": "landing",
+            "web.platform": "recommend",
+            "web.pages": "1",
+            "web.hosting": "existing",
+            "web.hosting_provider": "Hostinger",
+            "web.ecom_catalog": "lt50",
+            "web.platform_account": "client",
+            "web.domain_fee_ack": true,
+            "contact.name": "Client",
+            "contact.email": "c@example.test",
+            "contact.org_type": "individual",
+            "contact.company": "Should drop",
+            "budget.currency": "USD",
+            "budget.impl_mode": "tbd"
+        },
+        "expect": {
+            "walk": [
+                "web"
+            ],
+            "primary": null,
+            "servicesError": null,
+            "answers": {
+                "web.idea": "Landing page.",
+                "web.project_type": "new",
+                "web.primary_action": "enquiry",
+                "web.domain_status": "own",
+                "web.domain_name": "example.com",
+                "web.site_type": "landing",
+                "web.platform": "recommend",
+                "web.pages": "1",
+                "web.hosting": "existing",
+                "web.hosting_provider": "Hostinger",
+                "contact.name": "Client",
+                "contact.email": "c@example.test",
+                "contact.org_type": "individual",
+                "budget.currency": "USD",
+                "budget.impl_mode": "tbd"
+            },
+            "errors": {},
+            "sections": [
+                "web_idea",
+                "web_domain",
+                "web_type",
+                "web_features",
+                "web_content",
+                "web_hosting",
+                "contact",
+                "budget"
+            ],
+            "dropped": 4
+        }
+    },
+    {
+        "name": "web crm option hidden when CRM selected",
+        "services": [
+            "web",
+            "crm"
+        ],
+        "primary": "crm",
+        "answers": {
+            "web.features": [
+                "crm"
+            ]
+        },
+        "expect": {
+            "walk": [
+                "crm",
+                "web"
+            ],
+            "primary": "crm",
+            "servicesError": null,
+            "answers": {},
+            "errors": {
+                "crm.engagement": "required",
+                "crm.team_size": "required",
+                "crm.pain_points": "required",
+                "web.idea": "required",
+                "web.project_type": "required",
+                "web.primary_action": "required",
+                "web.domain_status": "required",
+                "web.site_type": "required",
+                "web.platform": "required",
+                "web.pages": "required",
+                "web.features": "invalid_option",
+                "web.hosting": "required",
+                "contact.name": "required",
+                "contact.email": "required",
+                "contact.org_type": "required",
+                "budget.currency": "required",
+                "budget.impl_mode": "required"
+            },
+            "sections": [
+                "crm_goal",
+                "crm_process",
+                "crm_people",
+                "crm_agents",
+                "crm_data",
+                "web_idea",
+                "web_domain",
+                "web_type",
+                "web_features",
+                "web_content",
+                "web_hosting",
+                "contact",
+                "budget"
+            ],
+            "dropped": 0
+        }
+    },
+    {
+        "name": "budget range below min",
+        "services": [
+            "help"
+        ],
+        "answers": {
+            "help.goal": "x goal text",
+            "contact.name": "A B",
+            "contact.email": "a@example.test",
+            "contact.org_type": "individual",
+            "budget.currency": "USD",
+            "budget.impl_mode": "range",
+            "budget.impl_min": 900,
+            "budget.impl_max": 100
+        },
+        "expect": {
+            "walk": [
+                "help"
+            ],
+            "primary": null,
+            "servicesError": null,
+            "answers": {
+                "help.goal": "x goal text",
+                "contact.name": "A B",
+                "contact.email": "a@example.test",
+                "contact.org_type": "individual",
+                "budget.currency": "USD",
+                "budget.impl_mode": "range",
+                "budget.impl_min": 900
+            },
+            "errors": {
+                "budget.impl_max": "lt_min"
+            },
+            "sections": [
+                "help_goal",
+                "contact",
+                "budget"
+            ],
+            "dropped": 0
+        }
+    },
+    {
+        "name": "bad formats",
+        "services": [
+            "help"
+        ],
+        "answers": {
+            "help.goal": "x goal text",
+            "contact.name": "A B",
+            "contact.email": "not-an-email",
+            "contact.org_type": "nope",
+            "contact.phone": "0501234567",
+            "contact.website": "javascript:alert(1)",
+            "timeline.launch": "2026-02-30",
+            "budget.currency": "XYZ",
+            "budget.impl_mode": "tbd"
+        },
+        "expect": {
+            "walk": [
+                "help"
+            ],
+            "primary": null,
+            "servicesError": null,
+            "answers": {
+                "help.goal": "x goal text",
+                "contact.name": "A B",
+                "budget.impl_mode": "tbd"
+            },
+            "errors": {
+                "contact.email": "invalid",
+                "contact.org_type": "invalid_option",
+                "contact.phone": "invalid",
+                "contact.website": "invalid",
+                "budget.currency": "invalid_option",
+                "timeline.launch": "invalid"
+            },
+            "sections": [
+                "help_goal",
+                "contact",
+                "budget"
+            ],
+            "dropped": 0
+        }
+    },
+    {
+        "name": "whatsapp permission only when preferred",
+        "services": [
+            "help"
+        ],
+        "answers": {
+            "help.goal": "x goal text",
+            "contact.name": "A B",
+            "contact.email": "a@example.test",
+            "contact.org_type": "individual",
+            "contact.preference": "email",
+            "contact.whatsapp_ok": true,
+            "contact.phone": "+971 (50) 123-4567",
+            "budget.currency": "USD",
+            "budget.impl_mode": "tbd"
+        },
+        "expect": {
+            "walk": [
+                "help"
+            ],
+            "primary": null,
+            "servicesError": null,
+            "answers": {
+                "help.goal": "x goal text",
+                "contact.name": "A B",
+                "contact.email": "a@example.test",
+                "contact.org_type": "individual",
+                "contact.phone": "+971501234567",
+                "contact.preference": "email",
+                "budget.currency": "USD",
+                "budget.impl_mode": "tbd"
+            },
+            "errors": {},
+            "sections": [
+                "help_goal",
+                "contact",
+                "budget"
+            ],
+            "dropped": 1
+        }
+    },
+    {
+        "name": "cybersecurity scoping, incident",
+        "services": [
+            "cybersecurity"
+        ],
+        "answers": {
+            "sec.services": [
+                "incident"
+            ],
+            "sec.reason": "Suspicious logins last night.",
+            "sec.assets": [
+                "cloud"
+            ],
+            "sec.authority": "verify",
+            "contact.name": "A B",
+            "contact.email": "a@example.test",
+            "contact.org_type": "company",
+            "contact.company": "Co",
+            "budget.currency": "USD",
+            "budget.impl_mode": "tbd"
+        },
+        "expect": {
+            "walk": [
+                "cybersecurity"
+            ],
+            "primary": null,
+            "servicesError": null,
+            "answers": {
+                "sec.services": [
+                    "incident"
+                ],
+                "sec.reason": "Suspicious logins last night.",
+                "contact.name": "A B",
+                "contact.email": "a@example.test",
+                "contact.org_type": "company",
+                "contact.company": "Co",
+                "budget.currency": "USD",
+                "budget.impl_mode": "tbd"
+            },
+            "errors": {
+                "sec.incident_impact": "required",
+                "sec.callback": "required"
+            },
+            "sections": [
+                "sec_need",
+                "contact",
+                "budget"
+            ],
+            "dropped": 2
+        }
+    },
+    {
+        "name": "multi service, primary first",
+        "services": [
+            "cloud_devops",
+            "ai_agents",
+            "consulting"
+        ],
+        "primary": "consulting",
+        "answers": [],
+        "expect": {
+            "walk": [
+                "consulting",
+                "ai_agents",
+                "cloud_devops"
+            ],
+            "primary": "consulting",
+            "servicesError": null,
+            "answers": {},
+            "errors": {
+                "con.question": "required",
+                "con.engagement": "required",
+                "ai.task": "required",
+                "ai.category": "required",
+                "ai.trigger": "required",
+                "ai.channels": "required",
+                "ai.sensitivity": "required",
+                "ai.review_actions": "required",
+                "cloud.outcome": "required",
+                "cloud.services": "required",
+                "contact.name": "required",
+                "contact.email": "required",
+                "contact.org_type": "required",
+                "budget.currency": "required",
+                "budget.impl_mode": "required"
+            },
+            "sections": [
+                "con_goal",
+                "con_context",
+                "ai_task",
+                "ai_flow",
+                "ai_channels",
+                "ai_data",
+                "ai_controls",
+                "cloud_goal",
+                "cloud_current",
+                "cloud_ops",
+                "contact",
+                "budget"
+            ],
+            "dropped": 0
+        }
+    },
+    {
+        "name": "control characters stripped, multi order canonical",
+        "services": [
+            "consulting"
+        ],
+        "answers": {
+            "con.question": "  Build\u0007 or buy?\r\nSecond line  ",
+            "con.engagement": [
+                "vendor",
+                "roadmap",
+                "vendor"
+            ],
+            "contact.name": "A\u0000B",
+            "contact.email": "a@example.test",
+            "contact.org_type": "individual",
+            "budget.currency": "USD",
+            "budget.impl_mode": "tbd"
+        },
+        "expect": {
+            "walk": [
+                "consulting"
+            ],
+            "primary": null,
+            "servicesError": null,
+            "answers": {
+                "con.question": "Build or buy?\nSecond line",
+                "con.engagement": [
+                    "roadmap",
+                    "vendor"
+                ],
+                "contact.name": "AB",
+                "contact.email": "a@example.test",
+                "contact.org_type": "individual",
+                "budget.currency": "USD",
+                "budget.impl_mode": "tbd"
+            },
+            "errors": {},
+            "sections": [
+                "con_goal",
+                "con_context",
+                "contact",
+                "budget"
+            ],
+            "dropped": 0
+        }
+    }
+]

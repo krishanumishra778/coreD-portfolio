@@ -33,6 +33,64 @@ class AlertService
         ]);
     }
 
+    /**
+     * New requirements brief. Deliberately minimal: receipt, services and a link to the authenticated CRM page.
+     * No company details or answers go into the e-mail body.
+     */
+    public function requirement(\App\CoreD\Models\Requirement $r): array
+    {
+        $url = \App\CoreD\Requirements\RequirementIntake::adminUrl($r->id);
+        $services = implode(', ', array_map([\App\CoreD\Requirements\RequirementSchema::class, 'serviceLabel'], $r->services));
+
+        return $this->dispatch('requirement', $r->id, [
+            'entity' => 'lead', 'entity_id' => $r->lead_id, 'owner_id' => $r->user_id ?? Owner::id(), 'route' => $url,
+            'title' => 'New requirements brief '.$r->public_ref,
+            'description' => mb_substr($services, 0, 200),
+            'subject' => '[CoreD CRM] New requirements brief '.$r->public_ref,
+            'body' => "A new requirements brief was submitted.\n\nReceipt: {$r->public_ref}\nServices: {$services}\nAttachments: {$r->attachment_count}\n\nOpen in the CRM (sign-in required): {$url}\n",
+            'reply_to' => null,
+        ]);
+    }
+
+    /**
+     * A file uploaded through the requirements portal was blocked as malware. Throttled: at most one alert per
+     * 15 minutes (every detection is still listed in CRM > Security). Carries no file name or client details.
+     */
+    public function malware(int $scanEventId, \App\CoreD\Models\RequirementAttachment $a, array $r): array
+    {
+        if ($scanEventId <= 0 || AlertLog::where('event', 'malware')->where('created_at', '>=', now()->subMinutes(15))->exists()) {
+            return ['bell' => 'throttled', 'email' => 'throttled'];
+        }
+        $url = rtrim((string) config('app.url'), '/').'/'.trim((string) config('app.admin_path'), '/').'/cored/security';
+        $lead = $a->requirement_id ? \App\CoreD\Models\Requirement::whereKey($a->requirement_id)->value('lead_id') : null;
+        $where = $a->requirement_id ? 'a file attached to a sent brief' : 'a file in an unsent draft';
+
+        return $this->dispatch('malware', $scanEventId, [
+            'entity' => 'lead', 'entity_id' => $lead, 'owner_id' => Owner::id(), 'route' => $url,
+            'title' => 'Malware blocked in a requirements upload',
+            'description' => mb_substr(($r['signature'] ?? 'unknown').' · '.$r['engine'], 0, 200),
+            'subject' => '[CoreD CRM] Malware blocked in a requirements upload',
+            'body' => "The requirements portal blocked {$where} and deleted it.\n\nDetection: ".($r['signature'] ?? 'unknown')."\nEngine: {$r['engine']}\n\n"
+                ."Review recent scans in the CRM (sign-in required): {$url}\nFurther alerts are paused for 15 minutes; all detections are listed on that page.\n",
+            'reply_to' => null,
+        ]);
+    }
+
+    /** "Send test alert" on CRM > Security. Each click is its own log row, so the result of every channel is visible. */
+    public function test(int $userId): array
+    {
+        $url = rtrim((string) config('app.url'), '/').'/'.trim((string) config('app.admin_path'), '/').'/cored/security';
+
+        return $this->dispatch('test', (int) (microtime(true) * 1000) % 2147483647, [
+            'entity' => 'lead', 'entity_id' => null, 'owner_id' => $userId, 'route' => $url,
+            'title' => 'Test alert from CRM > Security',
+            'description' => 'If you can read this, CRM bell alerts work.',
+            'subject' => '[CoreD CRM] Test alert',
+            'body' => "This is a test alert sent from CRM > Security.\n\nIf you received it, e-mail alerts reach this inbox.\n\n{$url}\n",
+            'reply_to' => null,
+        ]);
+    }
+
     /** @param array{when:string,service:string,channel:string} $a */
     public function appointment(int $appointmentId, int $leadId, array $d, array $a, ?int $ownerId = null): array
     {
@@ -79,7 +137,7 @@ class AlertService
                 ->get(['event', 'ref_id', 'channel'])->map(fn ($r) => "$r->event:$r->ref_id:$r->channel")->flip();
             $complete = function (string $event, int $id) use ($sent): bool {
                 foreach (['bell', 'email'] as $ch) {
-                    if (config("cored.alerts.$ch") && ! isset($sent["$event:$id:$ch"])) {
+                    if (Settings::channelOn($ch) && ! isset($sent["$event:$id:$ch"])) {
                         return false;
                     }
                 }
@@ -119,7 +177,7 @@ class AlertService
     {
         $out = ['bell' => 'disabled', 'email' => 'disabled'];
         foreach (['bell', 'email'] as $channel) {
-            if (! config("cored.alerts.$channel")) {
+            if (! Settings::channelOn($channel)) {
                 continue;
             }
             try {
@@ -184,13 +242,13 @@ class AlertService
 
     protected function mail(array $p): ?string
     {
-        $to = config('cored.notify_to');
+        $to = Settings::notifyTo();
         if (! $to) {
             return 'disabled';
         }
         Mail::raw($p['body'], function ($m) use ($to, $p) {
             if (! config('mail.from.address')) {
-                $m->from($to, 'CoreDhristi CRM');       // no MAIL_FROM_ADDRESS configured: fall back to the notification mailbox
+                $m->from($to[0], 'CoreDhristi CRM');    // no MAIL_FROM_ADDRESS configured: fall back to the notification mailbox
             }
             $m->to($to)->subject($p['subject']);
             if (! empty($p['reply_to'][0])) {

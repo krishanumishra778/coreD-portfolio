@@ -1,64 +1,271 @@
 /*
- * CoreDhristi theme for the CRM admin (login, password reset, dashboard, sidebar, header, footer, help).
- * Palette = the website's design tokens (frontend/tokens.css). Loaded through the admin.layout.head hooks
- * registered by App\CoreD\CoreDServiceProvider; no upstream Krayin file is modified.
+ * CoreDhristi theme for the CRM admin — black chrome, light work surfaces (handbook ch. 04–12: pure black #000 canvas,
+ * white/off-white work surfaces, the original coreD.svg logo; Inter is the provisional typeface and is already loaded by Krayin).
+ * Loaded through the admin.layout.head hooks registered by App\CoreD\CoreDServiceProvider; no upstream Krayin file is modified.
+ * Also styles the CRM > Requirements screens (.cd-* classes), because Krayin's compiled Tailwind is purged.
+ *
+ * PROPOSAL (not a selected brand decision): square controls (2px radius, same as the requirements portal) and the
+ * black primary button follow the open button question in handbook ch. 08–09; swap --cd-radius to change it everywhere.
+ * Dark-mode surfaces (#0B0B0B/#151515) and the success colour (--cd-ok) are derived values, not handbook tokens.
  */
 :root {
-  --cd-ink: #2B251F;
-  --cd-muted: #5E5750;
-  --cd-paper: #FAF7F1;
-  --cd-surface: #FDFBF9;
-  --cd-band: #F2ECE3;
-  --cd-rule: #D7D0C6;
-  --cd-amber: #FFB734;
-  --cd-amber-hover: #FFCC62;
-  --cd-accent-ink: #7A4208;
-  --cd-dark: #120F0B;
-  --cd-focus: #CC6700;
-  --brand-color: var(--cd-accent-ink);
+  --cd-black: #000;
+  --cd-chrome-2: #111;
+  --cd-canvas: #F5F5F3;
+  --cd-surface: #FFFFFF;
+  --cd-rule: #D0D0CC;
+  --cd-ink: #000;
+  --cd-ink-2: #363636;
+  --cd-muted: #545454;
+  --cd-on-black: #FFFFFF;
+  --cd-on-black-muted: #B8B8B8;
+  --cd-error: #A12626;
+  --cd-ok: #1F5F3A;
+  --cd-radius: 2px;
+  --brand-color: #000;
+}
+html.dark {
+  --cd-canvas: #0B0B0B;
+  --cd-surface: #151515;
+  --cd-rule: #363636;
+  --cd-ink: #F5F5F3;
+  --cd-ink-2: #D0D0CC;
+  --cd-muted: #B8B8B8;
+  --cd-error: #FFB4AB;
+  --cd-ok: #8FD3AA;
 }
 
-/* Surfaces */
-html:not(.dark) body,
-html:not(.dark) .bg-gray-100 { background-color: var(--cd-paper); }
-html:not(.dark) header.sticky,
-html:not(.dark) #admin-sidebar { background-color: var(--cd-surface); border-color: var(--cd-rule); }
-html:not(.dark) .border-gray-300,
-html:not(.dark) .border-gray-200 { border-color: var(--cd-rule); }
+/* ---------- Chrome: header + sidebar are black in both modes */
+body { background-color: var(--cd-canvas); }
+header.sticky { background-color: var(--cd-black) !important; border-color: var(--cd-chrome-2) !important; color: var(--cd-on-black); }
+header.sticky .icon-menu, header.sticky [class*="icon-"] { color: var(--cd-on-black); }
+header.sticky [class*="hover:bg-gray-100"]:hover { background-color: var(--cd-chrome-2) !important; }
+header.sticky input { background-color: var(--cd-chrome-2) !important; border-color: var(--cd-ink-2) !important; color: var(--cd-on-black) !important; border-radius: var(--cd-radius) !important; }
+html:not(.dark) header.sticky input { border-color: #363636 !important; }
+header.sticky input::placeholder { color: var(--cd-on-black-muted); }
+header.sticky .icon-search, header.sticky kbd, header.sticky [class*="text-gray"] { color: var(--cd-on-black-muted) !important; }
+header.sticky kbd, header.sticky .border-gray-200 { border-color: #363636 !important; background: transparent !important; }
+/* quick-create (+) */
+header.sticky .bg-brandColor, header.sticky .rounded-full.bg-brandColor { background-color: var(--cd-on-black) !important; color: var(--cd-black) !important; }
+header.sticky .bg-brandColor [class*="icon-"] { color: var(--cd-black) !important; }
 
-/* Logo: every upstream <img> logo is replaced by the CoreD logo (alt text = app name). Paths are relative to this stylesheet. */
-img[alt="CoreDhristi"] { content: url("logo-light.svg"); height: 2.5rem; width: auto; max-width: none; }
-html.dark img[alt="CoreDhristi"] { content: url("logo-dark.svg"); }
-.gap-5 > img[alt="CoreDhristi"] { height: 3.25rem; }
+#admin-sidebar, #admin-sidebar .sidebar-rounded, #admin-sidebar + div .fixed.bottom-0,
+#admin-sidebar .fixed.bottom-0 { background-color: var(--cd-black) !important; border-color: var(--cd-chrome-2) !important; }
+#admin-sidebar .group\/item > a { border-radius: var(--cd-radius) !important; }
+#admin-sidebar .group\/item > a p, #admin-sidebar .group\/item > a div, #admin-sidebar .group\/item > a [class*="icon-"],
+#admin-sidebar .fixed.bottom-0 [class*="icon-"] { color: var(--cd-on-black-muted) !important; }
+#admin-sidebar .group\/item > a:hover { background-color: var(--cd-chrome-2) !important; }
+#admin-sidebar .group\/item > a:hover p, #admin-sidebar .group\/item > a:hover div, #admin-sidebar .group\/item > a:hover [class*="icon-"] { color: var(--cd-on-black) !important; }
+#admin-sidebar .group\/item.active > a, #admin-sidebar .group\/item > a.bg-brandColor { background-color: var(--cd-canvas) !important; }
+html.dark #admin-sidebar .group\/item.active > a { background-color: #F5F5F3 !important; }
+#admin-sidebar .group\/item.active > a p, #admin-sidebar .group\/item.active > a div, #admin-sidebar .group\/item.active > a [class*="icon-"] { color: #000 !important; }
+#admin-sidebar .fixed.bottom-0:hover { background-color: var(--cd-chrome-2) !important; }
+/* upstream white corner-clip curves at the sidebar/header joint */
+#admin-sidebar .sidebar-rounded::before, #admin-sidebar .sidebar-rounded::after { display: none !important; }
+/* sub-menu flyout */
+#admin-sidebar .absolute .sidebar-rounded { background-color: var(--cd-black) !important; border-color: #363636 !important; }
+
+/* mobile drawer */
+.lg\:hidden .bg-white:has(nav), [class*="drawer"] nav { background-color: var(--cd-black); }
+
+/* Logo: every upstream <img alt="CoreDhristi"> becomes the ORIGINAL coreD.svg (logo-dark.svg is byte-identical to
+   frontend/public/Images/coreD.svg). It is drawn for black backgrounds, so it sits on black chrome everywhere. */
+img[alt="CoreDhristi"] { content: url("logo-dark.svg"); height: 2.5rem; width: auto; max-width: none; }
 img[alt="CoreDhristi"].sm\:hidden { content: url("mark.svg"); height: 2.25rem; }
-html.dark img[alt="CoreDhristi"].sm\:hidden { content: url("mark.svg"); }
 
-/* Buttons: amber pill with dark label, like the website CTAs */
-.primary-button,
-.bg-brandColor { background-color: var(--cd-amber); border-color: var(--cd-amber); color: var(--cd-dark); }
-.primary-button { border-radius: 999px; }
-.primary-button:hover,
-.primary-button:focus { background-color: var(--cd-amber-hover); border-color: var(--cd-amber-hover); opacity: 1; }
-.secondary-button { border-color: var(--cd-dark); color: var(--cd-dark); border-radius: 999px; }
-html.dark .secondary-button { color: #fff; border-color: var(--cd-rule); }
-.transparent-button { border-radius: 999px; }
+/* ---------- Work surfaces */
+html:not(.dark) .bg-gray-100 { background-color: var(--cd-canvas); }
+html:not(.dark) .border-gray-300, html:not(.dark) .border-gray-200 { border-color: var(--cd-rule); }
+html:not(.dark) .box-shadow { border: 1px solid var(--cd-rule); box-shadow: none; border-radius: var(--cd-radius); }
+.rounded-md.box-shadow, .rounded-lg.box-shadow { border-radius: var(--cd-radius); }
+html:not(.dark) .bg-white.border-t { background-color: var(--cd-canvas); color: var(--cd-muted); } /* footer */
 
-/* Links and active states */
-.text-brandColor { color: var(--cd-accent-ink); }
-html.dark .text-brandColor { color: var(--cd-amber); }
-.group\/item.active > a { background-color: var(--cd-dark); border-radius: .5rem; }
-.group\/item.active > a *,
-.group\/item.active > a p { color: #fff; }
-.group\/item.active > a [class*="icon-"] { color: var(--cd-amber); }
-.border-brandColor { border-color: var(--cd-accent-ink); }
+/* Buttons (PROPOSAL: near-square black primary) */
+.primary-button, .bg-brandColor:not(header *):not(#admin-sidebar *) { background-color: var(--cd-black); border-color: var(--cd-black); color: #fff; border-radius: var(--cd-radius); }
+.primary-button:hover, .primary-button:focus { background-color: #363636; border-color: #363636; opacity: 1; }
+html.dark .primary-button { background-color: #F5F5F3; border-color: #F5F5F3; color: #000; }
+.secondary-button { border-color: var(--cd-ink); color: var(--cd-ink); border-radius: var(--cd-radius); background: transparent; }
+.transparent-button { border-radius: var(--cd-radius); }
+.text-brandColor { color: var(--cd-ink); text-decoration: underline; text-underline-offset: 2px; }
+.border-brandColor { border-color: var(--cd-ink); }
+.text-red-600, .text-red-500 { color: var(--cd-error) !important; }
 
-/* Focus (visible, uses the website focus colour) */
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
-[tabindex]:focus-visible { outline: 2px solid var(--cd-focus); outline-offset: 2px; }
-
-/* Cards */
-html:not(.dark) .box-shadow { border: 1px solid var(--cd-rule); box-shadow: 0 8px 24px rgba(18, 15, 11, .08); border-radius: 1rem; }
-
-@media (max-width: 639px) {
-  .gap-5 > img[alt="CoreDhristi"] { height: 2.75rem; }
+/* Focus: two-tone ring visible on black chrome and on light surfaces */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible,
+[tabindex]:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid var(--cd-ink); outline-offset: 2px; box-shadow: 0 0 0 4px var(--cd-surface);
 }
+header.sticky :focus-visible, #admin-sidebar :focus-visible { outline-color: #fff !important; box-shadow: 0 0 0 4px #000 !important; }
+
+/* ---------- Sign-in / reset (anonymous layout has no app header): black canvas, white card */
+body:not(:has(header.sticky)) { background-color: var(--cd-black) !important; }
+body:not(:has(header.sticky)) .box-shadow { background-color: #fff; border: 1px solid #363636; border-radius: var(--cd-radius); box-shadow: none; }
+html.dark body:not(:has(header.sticky)) .box-shadow { background-color: #151515; }
+body:not(:has(header.sticky)) .box-shadow ~ *, body:not(:has(header.sticky)) .h-\[100vh\] > p,
+body:not(:has(header.sticky)) .h-\[100vh\] > div > p:not(.box-shadow *) { color: var(--cd-on-black-muted); }
+body:not(:has(header.sticky)) img[alt="CoreDhristi"] { height: 3rem; }
+body:not(:has(header.sticky)) .h-\[100vh\] > .text-sm { color: var(--cd-on-black-muted) !important; }
+body:not(:has(header.sticky)) .h-\[100vh\] > .text-sm a { color: #fff !important; }
+
+/* ================================================================ CRM > Requirements (.cd-*) */
+.cd-page { padding: 0 16px 48px; color: var(--cd-ink); font-size: 14px; line-height: 1.5; max-width: 1440px; }
+.cd-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.cd-page a { color: var(--cd-ink); text-decoration: underline; text-underline-offset: 2px; }
+.cd-page a:hover { text-decoration-thickness: 2px; }
+.cd-page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 8px 0 20px; }
+.cd-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cd-muted); margin: 0 0 4px; }
+.cd-h1 { font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; margin: 0; }
+.cd-h2 { font-size: 18px; font-weight: 700; margin: 0; }
+.cd-h3 { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
+.cd-h4 { font-size: 13px; font-weight: 600; margin: 0 0 6px; color: var(--cd-ink-2); }
+.cd-sub, .cd-muted { color: var(--cd-muted); }
+.cd-sub { margin: 6px 0 0; max-width: 60ch; }
+.cd-muted { display: block; font-size: 13px; }
+p > .cd-muted, li > .cd-muted, h3 > .cd-muted, .cd-file-body .cd-muted { display: inline; }
+.cd-strong { display: block; font-weight: 600; }
+.cd-break { overflow-wrap: anywhere; }
+.cd-total { margin: 0; color: var(--cd-muted); }
+.cd-total strong { color: var(--cd-ink); font-size: 20px; }
+
+.cd-alert { border: 1px solid; border-radius: var(--cd-radius); padding: 10px 14px; margin: 0 0 16px; background: var(--cd-surface); }
+.cd-alert-ok { border-color: var(--cd-ok); color: var(--cd-ok); }
+.cd-alert-err { border-color: var(--cd-error); color: var(--cd-error); }
+
+.cd-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--cd-rule); margin-bottom: 16px; }
+.cd-page .cd-tabs a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; text-decoration: none;
+  color: var(--cd-muted); font-weight: 600; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.cd-page .cd-tabs a:hover { color: var(--cd-ink); }
+.cd-page .cd-tabs a[aria-current="page"] { color: var(--cd-ink); border-bottom-color: var(--cd-ink); }
+.cd-count { font-size: 12px; font-weight: 600; min-width: 22px; padding: 1px 6px; text-align: center; border-radius: var(--cd-radius); background: var(--cd-rule); color: var(--cd-ink); }
+
+.cd-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 16px; background: var(--cd-surface);
+  border: 1px solid var(--cd-rule); border-radius: var(--cd-radius); margin-bottom: 16px; }
+.cd-field { display: flex; flex-direction: column; gap: 4px; min-width: 150px; }
+.cd-field-grow { flex: 1 1 260px; }
+.cd-field label, .cd-label { font-size: 13px; font-weight: 600; color: var(--cd-ink-2); }
+.cd-field-check { flex-direction: row; align-items: center; min-height: 44px; min-width: 0; gap: 8px; }
+.cd-field-check input { width: 20px; height: 20px; accent-color: #000; }
+.cd-page input[type="search"], .cd-page input[type="date"], .cd-page select, .cd-page textarea {
+  min-height: 44px; padding: 8px 12px; font: inherit; color: var(--cd-ink); background: var(--cd-surface);
+  border: 1px solid #8A8A86; border-radius: var(--cd-radius); width: 100%; }
+html.dark .cd-page input, html.dark .cd-page select, html.dark .cd-page textarea { border-color: #6A6A6A; }
+.cd-page textarea { min-height: 88px; resize: vertical; }
+.cd-filter-actions { display: flex; gap: 8px; }
+
+.cd-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 18px;
+  font: inherit; font-weight: 600; border-radius: var(--cd-radius); border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+.cd-page a.cd-btn { text-decoration: none; }
+.cd-btn-primary { background: #000; color: #fff; border-color: #000; }
+.cd-btn-primary:hover { background: #363636; border-color: #363636; }
+html.dark .cd-btn-primary { background: #F5F5F3; color: #000; border-color: #F5F5F3; }
+.cd-btn-secondary { background: transparent; color: var(--cd-ink); border-color: var(--cd-ink); }
+.cd-btn-secondary:hover { background: var(--cd-canvas); }
+.cd-btn-ghost { background: transparent; color: var(--cd-ink); border-color: var(--cd-rule); }
+.cd-btn-ghost:hover { border-color: var(--cd-ink); }
+.cd-btn[aria-disabled="true"] { color: var(--cd-muted); border-color: var(--cd-rule); cursor: not-allowed; }
+.cd-danger { color: var(--cd-error); border-color: var(--cd-error); }
+
+.cd-empty { padding: 48px 24px; text-align: center; background: var(--cd-surface); border: 1px dashed var(--cd-rule); border-radius: var(--cd-radius); }
+.cd-empty h2 { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+.cd-empty p { margin: 0 auto; max-width: 52ch; color: var(--cd-muted); }
+.cd-empty-inline { color: var(--cd-muted); margin: 0; }
+
+.cd-table-wrap { overflow-x: auto; background: var(--cd-surface); border: 1px solid var(--cd-rule); border-radius: var(--cd-radius); }
+.cd-table { width: 100%; border-collapse: collapse; }
+.cd-table th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--cd-muted);
+  padding: 12px 14px; border-bottom: 1px solid var(--cd-rule); white-space: nowrap; }
+.cd-table td { padding: 12px 14px; border-bottom: 1px solid var(--cd-rule); vertical-align: top; }
+.cd-table tbody tr:last-child td { border-bottom: 0; }
+.cd-table tbody tr:hover { background: var(--cd-canvas); }
+.cd-page a.cd-ref { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; display: inline-flex; align-items: center; min-height: 24px; }
+
+.cd-chips { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.cd-chip { font-size: 12px; font-weight: 600; padding: 2px 8px; border: 1px solid var(--cd-rule); border-radius: var(--cd-radius); background: var(--cd-surface); white-space: nowrap; }
+.cd-chip-primary { background: #000; color: #fff; border-color: #000; }
+html.dark .cd-chip-primary { background: #F5F5F3; color: #000; }
+
+.cd-status { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: var(--cd-radius); border: 1px solid; white-space: nowrap; }
+.cd-status-lg { font-size: 14px; padding: 6px 12px; }
+.cd-status-new { background: #000; color: #fff; border-color: #000; }
+html.dark .cd-status-new { background: #F5F5F3; color: #000; }
+.cd-status-in_review { color: var(--cd-ink); border-color: var(--cd-ink); }
+.cd-status-waiting { color: var(--cd-ink-2); border-color: var(--cd-ink-2); border-style: dashed; }
+.cd-status-quoted { color: var(--cd-ok); border-color: var(--cd-ok); }
+.cd-status-closed { color: var(--cd-muted); border-color: var(--cd-rule); }
+
+.cd-pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
+
+.cd-crumbs ol { display: flex; gap: 8px; list-style: none; margin: 0 0 4px; padding: 0; font-size: 13px; color: var(--cd-muted); }
+.cd-crumbs li + li::before { content: "/"; margin-right: 8px; color: var(--cd-rule); }
+.cd-detail-head .cd-chips { margin-top: 10px; }
+.cd-detail { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.cd-detail-main, .cd-detail-side { display: grid; gap: 16px; min-width: 0; }
+.cd-card { background: var(--cd-surface); border: 1px solid var(--cd-rule); border-radius: var(--cd-radius); padding: 20px; min-width: 0; }
+.cd-card-head { margin-bottom: 16px; }
+.cd-card-head .cd-muted { margin-top: 2px; }
+.cd-answers-group + .cd-answers-group { border-top: 1px solid var(--cd-rule); margin-top: 20px; padding-top: 20px; }
+.cd-answers-section + .cd-answers-section { margin-top: 14px; }
+.cd-dl { display: grid; gap: 0; margin: 0; }
+.cd-dl > div { display: grid; grid-template-columns: minmax(140px, 38%) 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--cd-rule); }
+.cd-dl > div:first-child { border-top: 0; }
+.cd-dl dt { color: var(--cd-muted); font-weight: 500; }
+.cd-dl dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.cd-dl-tight > div { grid-template-columns: 96px 1fr; padding: 6px 0; }
+
+.cd-files { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.cd-file { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px; border: 1px solid var(--cd-rule); border-radius: var(--cd-radius); }
+.cd-file p { margin: 0; }
+.cd-thumb { width: 96px; height: 72px; object-fit: contain; background: repeating-conic-gradient(#EDEDEA 0 25%, #fff 0 50%) 0 0 / 12px 12px; border-radius: 2px; }
+.cd-thumb-blank { display: flex; align-items: center; justify-content: center; background: var(--cd-canvas); color: var(--cd-muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+.cd-file-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.cd-file-actions form { margin: 0; }
+.cd-state { font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: var(--cd-radius); border: 1px solid var(--cd-rule); }
+.cd-state-available { color: var(--cd-ok); border-color: var(--cd-ok); }
+.cd-state-pending_review { color: var(--cd-ink); border-color: var(--cd-ink); border-style: dashed; }
+.cd-state-rejected, .cd-state-expired, .cd-state-removed { color: var(--cd-error); border-color: var(--cd-error); }
+.cd-links { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+
+.cd-note-form { display: grid; gap: 8px; margin-bottom: 20px; }
+.cd-note-form .cd-btn { justify-self: start; }
+.cd-timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--cd-rule); }
+.cd-event { position: relative; padding: 0 0 14px 16px; }
+.cd-event::before { content: ""; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; background: var(--cd-surface); border: 2px solid var(--cd-ink-2); border-radius: 2px; }
+.cd-event-note::before { background: var(--cd-ink); border-color: var(--cd-ink); }
+.cd-event p { margin: 0; }
+.cd-event .cd-muted { font-size: 12px; }
+.cd-note { white-space: pre-line; overflow-wrap: anywhere; background: var(--cd-canvas); padding: 8px 10px; border-radius: var(--cd-radius); margin-top: 4px !important; }
+
+.cd-inline-form { display: grid; gap: 4px; margin-bottom: 14px; }
+.cd-inline { display: flex; gap: 8px; }
+.cd-inline select { flex: 1; min-width: 0; }
+.cd-links-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+.cd-lead-panel { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; padding: 6px 10px;
+  border: 1px solid var(--cd-rule); border-radius: var(--cd-radius); background: var(--cd-surface); font-size: 13px; }
+.cd-lead-panel .cd-muted { display: inline; }
+.cd-lead-panel a.cd-ref { color: var(--cd-ink); font-weight: 700; text-decoration: underline; }
+
+@media (max-width: 1100px) {
+  .cd-detail { grid-template-columns: 1fr; }
+  .cd-detail-side { grid-row: 1; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+}
+@media (max-width: 760px) {
+  .cd-page { padding: 0 8px 32px; }
+  .cd-h1 { font-size: 24px; }
+  .cd-field { flex: 1 1 100%; }
+  .cd-table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cd-table-stack, .cd-table-stack tbody, .cd-table-stack tr, .cd-table-stack td { display: block; width: 100%; }
+  .cd-table-stack tr { padding: 10px 0; border-bottom: 1px solid var(--cd-rule); }
+  .cd-table-stack td { border: 0; padding: 4px 14px; display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+  .cd-table-stack td::before { content: attr(data-label); font-size: 12px; font-weight: 600; color: var(--cd-muted); }
+  .cd-file { grid-template-columns: 72px minmax(0, 1fr); }
+  .cd-thumb { width: 72px; height: 54px; }
+  .cd-file-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  .cd-dl > div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; } }
+
+/* CRM > Security */
+.cd-small { font-size: 13px; }
+.cd-actions-left { justify-content: flex-start; margin-top: 16px; }
+.cd-page textarea { width: 100%; }

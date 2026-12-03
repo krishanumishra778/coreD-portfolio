@@ -11,7 +11,7 @@ class IntakeNotifier
     /** @return string|null null on success, otherwise a short reason code */
     public function send(string $sourceName, array $d, int $leadId, string $status, string $summary): ?string
     {
-        $to = config('cored.notify_to');
+        $to = Settings::notifyTo();                     // CRM > Security recipients, else CORED_NOTIFY_TO
         if (! $to) {
             return 'disabled';
         }
@@ -21,7 +21,7 @@ class IntakeNotifier
                 .$summary."\n\nOpen in the CRM: ".$url."\n";
             Mail::raw($body, function ($m) use ($to, $d, $sourceName) {
                 if (! config('mail.from.address')) {
-                    $m->from($to, 'CoreDhristi CRM');   // no MAIL_FROM_ADDRESS configured: fall back to the notification mailbox
+                    $m->from($to[0], 'CoreDhristi CRM');   // no MAIL_FROM_ADDRESS configured: fall back to the notification mailbox
                 }
                 $m->to($to)->replyTo($d['email'], $d['name'])->subject('[CoreD CRM] '.$sourceName.': '.mb_substr($d['name'], 0, 60));
             });

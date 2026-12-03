@@ -138,7 +138,7 @@ class IntakeService
         if ($summary === null) {                      // booking path keeps its short description
             $summary = trim(($d['company'] ?? '') !== '' ? 'Company: '.$d['company']."\n" : '').'Source: '.$sourceName."\n".($d['message'] ?? '');
         }
-        $prefix = ['faq_chatbot' => 'FAQ chatbot: ', 'booking' => 'Appointment: ', 'quote' => 'Quote request: '][$kind] ?? 'Reach Us Out: ';
+        $prefix = ['faq_chatbot' => 'FAQ chatbot: ', 'booking' => 'Appointment: ', 'quote' => 'Quote request: ', 'requirement' => 'Requirements: '][$kind] ?? 'Reach Us Out: ';
         $suffix = ($kind === 'quote' && ($d['details']['plan'] ?? '') !== '') ? ' ('.$d['details']['plan'].')' : '';
 
         return $this->leads->create([

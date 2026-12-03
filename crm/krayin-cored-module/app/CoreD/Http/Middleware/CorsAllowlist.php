@@ -16,7 +16,7 @@ class CorsAllowlist
     public static function allowed(): array
     {
         $own = rtrim((string) config('app.url'), '/');
-        $list = array_filter((array) config('cored.allowed_origins', []), fn ($o) => is_string($o) && preg_match('#^https://[a-z0-9.-]+(:\d{2,5})?$#', $o));
+        $list = array_filter(array_merge((array) config('cored.allowed_origins', []), (array) config('cored.requirements.portal_origins', [])), fn ($o) => is_string($o) && preg_match('#^https://[a-z0-9.-]+(:\d{2,5})?$#', $o));
 
         return array_values(array_unique(array_merge($own !== '' ? [$own] : [], $list)));
     }
@@ -44,7 +44,7 @@ class CorsAllowlist
     {
         $response->headers->set('Access-Control-Allow-Origin', $origin);
         $response->headers->set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-        $response->headers->set('Access-Control-Allow-Headers', 'Content-Type, Accept');
+        $response->headers->set('Access-Control-Allow-Headers', 'Content-Type, Accept, X-Requirement-Session, X-Upload-Id, X-Chunk-Index');
         $response->headers->set('Access-Control-Max-Age', '600');
         $response->setVary(['Origin'], false);
 

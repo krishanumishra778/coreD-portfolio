@@ -2,6 +2,20 @@
 
 return [
     [
+        'key' => 'requirements',
+        'name' => 'Requirements',
+        'route' => 'admin.cored.requirements.index',
+        'sort' => 2.5,                       // directly after Leads
+        'icon-class' => 'icon-note',
+    ],
+    [
+        'key' => 'security',
+        'name' => 'Security',
+        'route' => 'admin.cored.security.index',
+        'sort' => 19,
+        'icon-class' => 'icon-role',
+    ],
+    [
         'key' => 'cored',
         'name' => 'CoreD',
         'route' => 'admin.cored.follow_ups.index',

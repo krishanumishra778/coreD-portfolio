@@ -35,6 +35,7 @@ return [
         'quote' => 'Website - Quote request',
         'faq_chatbot' => 'Website - FAQ chatbot',
         'booking' => 'Website - Appointment',
+        'requirement' => 'Requirements portal',
     ],
     // New website leads are typed "New Business" and start in the pipeline's first stage ("New").
     'lead_type' => env('CORED_LEAD_TYPE', 'New Business'),
@@ -49,6 +50,7 @@ return [
             'quote' => (int) env('CORED_FOLLOW_UP_HOURS_QUOTE', 24),
             'faq_chatbot' => (int) env('CORED_FOLLOW_UP_HOURS_FAQ_CHATBOT', 48),
             'booking' => (int) env('CORED_FOLLOW_UP_HOURS_BOOKING', 4),
+            'requirement' => (int) env('CORED_FOLLOW_UP_HOURS_REQUIREMENT', 24),
         ],
         'overdue_after_minutes' => (int) env('CORED_FOLLOW_UP_OVERDUE_MINUTES', 60),
     ],
@@ -59,8 +61,59 @@ return [
         'min_notice_hours' => 12,
         'max_days_ahead' => 45,
         'slot_minutes' => 30,
-        'services' => ['Cloud & AI infrastructure', 'Web development', 'Automation & AI agents', 'General consultation'],
+        // The booking form uses the labels from the website's Services & Pricing catalogue.
+        'services' => [
+            'AI-Powered CRM',
+            'AI Agents & Automation',
+            'AI Consulting',
+            'AI Cybersecurity Consulting',
+            'Cybersecurity',
+        ],
         'channels' => ['phone', 'email', 'whatsapp'],
+    ],
+    // Requirements portal (requirement.coredhristi.com -> POST /cored/api/requirements/*). See docs/REQUIREMENTS-PORTAL.md.
+    'requirements' => [
+        'enabled' => (bool) env('CORED_REQUIREMENTS', true),
+        // Exact https origin(s) of the portal; also add them to CORED_ALLOWED_ORIGINS.
+        'portal_origins' => array_filter(array_map('trim', explode(',', (string) env('CORED_REQUIREMENTS_ORIGINS', '')))),
+        'session_minutes' => (int) env('CORED_REQ_SESSION_MINUTES', 180),
+        'draft_upload_hours' => (int) env('CORED_REQ_DRAFT_HOURS', 24),           // unattached uploads are deleted after this
+        // Briefs (answers, contact snapshot, files, events) are deleted this many days after submission; 0 = keep until staff delete.
+        // The CRM person and lead are not touched by this job. Must match the period stated in the portal privacy notice.
+        'retention_days' => (int) env('CORED_REQ_RETENTION_DAYS', 730),
+        'rate_limits' => [
+            'sessions_per_hour_ip' => (int) env('CORED_RL_REQ_SESSION_IP', 12),
+            'submits_per_minute_ip' => (int) env('CORED_RL_REQ_SUBMIT_IP', 5),
+            'submits_per_hour_email' => (int) env('CORED_RL_REQ_SUBMIT_EMAIL', 5),
+            'upload_calls_per_minute_session' => (int) env('CORED_RL_REQ_UPLOAD', 240),
+        ],
+        'max_body_bytes' => (int) env('CORED_REQ_MAX_BODY', 262144),   // JSON submit body cap (256 KB)
+        // Upload policy. Measure the host's upload/post limits first: chunk_bytes must stay below upload_max_filesize/post_max_size.
+        'uploads' => [
+            'enabled' => (bool) env('CORED_REQ_UPLOADS', true),
+            'disk_path' => env('CORED_REQ_STORAGE', 'app/cored-requirements'),    // under storage_path(): outside the public web root
+            'chunk_bytes' => (int) env('CORED_REQ_CHUNK_BYTES', 4 * 1024 * 1024),
+            'max_files' => (int) env('CORED_REQ_MAX_FILES', 12),
+            'max_total_bytes' => (int) env('CORED_REQ_MAX_TOTAL', 400 * 1024 * 1024),
+            'max_bytes' => [
+                'image' => (int) env('CORED_REQ_MAX_IMAGE', 15 * 1024 * 1024),
+                'video' => (int) env('CORED_REQ_MAX_VIDEO', 250 * 1024 * 1024),
+                'pdf' => (int) env('CORED_REQ_MAX_PDF', 20 * 1024 * 1024),
+            ],
+            // Malware scanner: none | clamd | clamdscan | clamscan | cloudmersive (see Security/MalwareScanner.php and CRM > Security).
+            // Without a working engine, originals stay blocked until a permitted user reviews them.
+            'scanner' => env('CORED_REQ_SCANNER', 'none'),
+            'scan' => [
+                'clamd' => env('CORED_SCAN_CLAMD'),                                        // unix:///var/run/clamav/clamd.ctl or tcp://127.0.0.1:3310
+                'api_key' => env('CORED_SCAN_API_KEY'),                                     // Cloudmersive key: server .env only
+                'api_url' => env('CORED_SCAN_API_URL', 'https://api.cloudmersive.com/virus/scan/file'),
+                'max_bytes' => (int) env('CORED_SCAN_MAX_BYTES', 3 * 1000 * 1000),          // larger files are not sent; they wait for staff review
+                'max_attempts' => (int) env('CORED_SCAN_MAX_ATTEMPTS', 5),                  // background re-scan tries per file after an engine error
+            ],
+            'max_links' => 10,
+        ],
+        // Staff alert for a new brief (bell + notify_to e-mail). The e-mail carries the receipt, services and a CRM link only.
+        'alert' => (bool) env('CORED_REQ_ALERT', true),
     ],
     // Public API is hidden unless explicitly enabled; keeps the module inert until configured.
     'public_api_enabled' => (bool) env('CORED_PUBLIC_API', true),

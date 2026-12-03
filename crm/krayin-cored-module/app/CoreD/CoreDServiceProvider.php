@@ -4,6 +4,8 @@ namespace App\CoreD;
 
 use App\CoreD\Console\AlertsCommand;
 use App\CoreD\Console\ImportFormspreeCommand;
+use App\CoreD\Console\RequirementsCleanupCommand;
+use App\CoreD\Console\RequirementsScanCommand;
 use App\CoreD\Console\SeedDemoCommand;
 use App\CoreD\Console\SmokeCommand;
 use App\CoreD\Services\FollowUpService;
@@ -33,14 +35,22 @@ class CoreDServiceProvider extends ServiceProvider
 
         $this->bootBranding();
 
+        // Lead page: link back to the requirement brief(s) that created or relate to the lead (same permission + record scope).
+        Event::listen('admin.leads.view.title.after', static function ($manager): void {
+            $manager->addTemplate('cored::admin.requirements.lead-panel');
+        });
+
         // Marking a follow-up activity done (lead page, Activities list or Follow-ups page) moves the lead New -> Follow Up.
         Event::listen('activity.update.after', static fn ($activity) => app(FollowUpService::class)->whenDone($activity));
 
         if ($this->app->runningInConsole()) {
-            $this->commands([SeedDemoCommand::class, SmokeCommand::class, ImportFormspreeCommand::class, AlertsCommand::class]);
+            $this->commands([SeedDemoCommand::class, SmokeCommand::class, ImportFormspreeCommand::class, AlertsCommand::class, RequirementsCleanupCommand::class, RequirementsScanCommand::class]);
         }
         $this->app->booted(static function ($app) {
-            $app->make(Schedule::class)->command('cored:alerts')->everyFiveMinutes()->withoutOverlapping();
+            $schedule = $app->make(Schedule::class);
+            $schedule->command('cored:alerts')->everyFiveMinutes()->withoutOverlapping();
+            $schedule->command('cored:requirements-cleanup')->hourly()->withoutOverlapping();
+            $schedule->command('cored:requirements-scan')->everyFiveMinutes()->withoutOverlapping();
         });
     }
 

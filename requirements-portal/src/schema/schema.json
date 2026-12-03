@@ -1,0 +1,4218 @@
+{
+ "version": "2026-12-04.1",
+ "noticeVersion": "requirements-notice-2026-12-04.2",
+ "services": [
+  {
+   "id": "web",
+   "label": "Website Development",
+   "summary": "Business sites, landing pages, online stores and web apps.",
+   "sections": [
+    "web_idea",
+    "web_domain",
+    "web_type",
+    "web_features",
+    "web_store",
+    "web_content",
+    "web_hosting"
+   ]
+  },
+  {
+   "id": "crm",
+   "label": "Agentic CRM",
+   "summary": "A CRM shaped around your pipeline, with AI help your team controls.",
+   "sections": [
+    "crm_goal",
+    "crm_process",
+    "crm_people",
+    "crm_agents",
+    "crm_data"
+   ]
+  },
+  {
+   "id": "ai_agents",
+   "label": "AI Agents & Automation",
+   "summary": "Agents and workflows that take repetitive work off your team.",
+   "sections": [
+    "ai_task",
+    "ai_flow",
+    "ai_channels",
+    "ai_data",
+    "ai_controls"
+   ]
+  },
+  {
+   "id": "consulting",
+   "label": "AI / Technology Consulting",
+   "summary": "Clear advice on what to build, buy or fix next.",
+   "sections": [
+    "con_goal",
+    "con_context"
+   ]
+  },
+  {
+   "id": "cybersecurity",
+   "label": "Cybersecurity",
+   "summary": "Scoped, authorised security reviews and remediation planning, including AI systems.",
+   "sections": [
+    "sec_need",
+    "sec_scope",
+    "sec_authority"
+   ]
+  },
+  {
+   "id": "cloud_devops",
+   "label": "Cloud & DevOps",
+   "summary": "Setup, migration, deployments and reliable day-to-day operations.",
+   "sections": [
+    "cloud_goal",
+    "cloud_current",
+    "cloud_delivery",
+    "cloud_migration",
+    "cloud_ops"
+   ]
+  }
+ ],
+ "help": {
+  "id": "help",
+  "label": "Help me choose",
+  "summary": "Describe your goal and we'll recommend where to start.",
+  "exclusive": true,
+  "sections": [
+   "help_goal"
+  ]
+ },
+ "serviceOrder": [
+  "web",
+  "crm",
+  "ai_agents",
+  "consulting",
+  "cybersecurity",
+  "cloud_devops"
+ ],
+ "shared": [
+  "contact",
+  "budget"
+ ],
+ "sections": {
+  "web_idea": {
+   "id": "web_idea",
+   "title": "Your website idea",
+   "fields": [
+    {
+     "key": "web.idea",
+     "label": "Tell us about your website idea. What should the site help your business achieve?",
+     "type": "textarea",
+     "required": true,
+     "min": 10,
+     "crm": "Idea and goal",
+     "informs": "Scope, page plan, estimate basis",
+     "tier": "essential",
+     "max": 3000
+    },
+    {
+     "key": "web.project_type",
+     "label": "Is this a new website or a change to an existing one?",
+     "type": "single",
+     "required": true,
+     "crm": "Project type",
+     "options": [
+      {
+       "v": "new",
+       "l": "A new website"
+      },
+      {
+       "v": "redesign",
+       "l": "Redesign of an existing site"
+      },
+      {
+       "v": "migration",
+       "l": "Move an existing site to a new platform"
+      },
+      {
+       "v": "expansion",
+       "l": "Add pages or features to an existing site"
+      }
+     ],
+     "informs": "Discovery effort, migration work",
+     "tier": "essential"
+    },
+    {
+     "key": "web.existing_url",
+     "label": "Link to the current website",
+     "type": "url",
+     "required": true,
+     "crm": "Current website",
+     "when": {
+      "f": "web.project_type",
+      "in": [
+       "redesign",
+       "migration",
+       "expansion"
+      ]
+     },
+     "informs": "Content audit, redirects",
+     "tier": "essential",
+     "max": 200
+    },
+    {
+     "key": "web.keep_improve",
+     "label": "What should we keep, and what should improve?",
+     "type": "textarea",
+     "max": 2000,
+     "crm": "Keep / improve",
+     "when": {
+      "f": "web.project_type",
+      "in": [
+       "redesign",
+       "migration",
+       "expansion"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "web.audience",
+     "label": "Who are your main customers, and in which markets?",
+     "type": "textarea",
+     "max": 1000,
+     "crm": "Audience and markets",
+     "informs": "Language, content and SEO plan",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.primary_action",
+     "label": "What is the main thing a visitor should do?",
+     "type": "single",
+     "required": true,
+     "crm": "Primary visitor action",
+     "options": [
+      {
+       "v": "enquiry",
+       "l": "Send an enquiry"
+      },
+      {
+       "v": "booking",
+       "l": "Book a call or appointment"
+      },
+      {
+       "v": "purchase",
+       "l": "Buy online"
+      },
+      {
+       "v": "signup",
+       "l": "Sign up or log in"
+      },
+      {
+       "v": "read",
+       "l": "Read and learn"
+      },
+      {
+       "v": "other",
+       "l": "Something else"
+      }
+     ],
+     "informs": "Conversion design, integrations",
+     "tier": "essential"
+    }
+   ],
+   "service": "web"
+  },
+  "web_domain": {
+   "id": "web_domain",
+   "title": "Domain",
+   "fields": [
+    {
+     "key": "web.domain_status",
+     "label": "Do you already own a domain?",
+     "type": "single",
+     "required": true,
+     "crm": "Domain",
+     "options": [
+      {
+       "v": "own",
+       "l": "Yes, I own one"
+      },
+      {
+       "v": "client_buy",
+       "l": "No, I'll buy it myself"
+      },
+      {
+       "v": "cored_arrange",
+       "l": "No, I'd like CoreDhristi to arrange it"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "informs": "Domain purchase and DNS tasks",
+     "tier": "essential"
+    },
+    {
+     "key": "web.domain_name",
+     "label": "Domain name",
+     "type": "text",
+     "required": true,
+     "max": 253,
+     "pattern": "domain",
+     "crm": "Domain name",
+     "when": {
+      "f": "web.domain_status",
+      "in": [
+       "own"
+      ]
+     },
+     "help": "For example: example.com",
+     "tier": "essential"
+    },
+    {
+     "key": "web.registrar",
+     "label": "Where is it registered, if you know?",
+     "type": "text",
+     "max": 120,
+     "crm": "Registrar",
+     "when": {
+      "f": "web.domain_status",
+      "in": [
+       "own"
+      ]
+     },
+     "help": "For example: Hostinger, GoDaddy, Namecheap",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.dns_control",
+     "label": "Can you (or your team) change its DNS settings?",
+     "type": "single",
+     "crm": "DNS control",
+     "options": [
+      {
+       "v": "yes",
+       "l": "Yes"
+      },
+      {
+       "v": "no",
+       "l": "No"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "when": {
+      "f": "web.domain_status",
+      "in": [
+       "own"
+      ]
+     },
+     "informs": "Launch dependencies",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.domain_preferred",
+     "label": "Preferred domain name and extension",
+     "type": "text",
+     "max": 253,
+     "crm": "Preferred domain",
+     "required": true,
+     "when": {
+      "f": "web.domain_status",
+      "in": [
+       "cored_arrange"
+      ]
+     },
+     "help": "For example: yourbrand.com or yourbrand.ae",
+     "tier": "essential"
+    },
+    {
+     "key": "web.domain_preferred_own",
+     "label": "Domain you plan to buy, if decided",
+     "type": "text",
+     "max": 253,
+     "crm": "Planned domain",
+     "when": {
+      "f": "web.domain_status",
+      "in": [
+       "client_buy"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "web.domain_alternatives",
+     "label": "Alternatives if it's taken",
+     "type": "text",
+     "max": 300,
+     "crm": "Alternative domains",
+     "when": {
+      "f": "web.domain_status",
+      "in": [
+       "cored_arrange"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "web.domain_fee_ack",
+     "label": "I understand domain charges are separate from development",
+     "type": "ack",
+     "required": true,
+     "crm": "Domain fee notice",
+     "notice": "If CoreDhristi arranges your domain, we'll share the domain purchase and renewal charges for your approval. You'll pay the applicable charges and receive an invoice.",
+     "when": {
+      "f": "web.domain_status",
+      "in": [
+       "cored_arrange"
+      ]
+     },
+     "informs": "Separate domain line item in the quote",
+     "tier": "essential"
+    }
+   ],
+   "service": "web"
+  },
+  "web_type": {
+   "id": "web_type",
+   "title": "Site type and platform",
+   "fields": [
+    {
+     "key": "web.site_type",
+     "label": "What kind of website is it?",
+     "type": "single",
+     "required": true,
+     "crm": "Site type",
+     "options": [
+      {
+       "v": "business",
+       "l": "Business or company site"
+      },
+      {
+       "v": "landing",
+       "l": "Campaign landing page"
+      },
+      {
+       "v": "ecommerce",
+       "l": "Online store"
+      },
+      {
+       "v": "portfolio",
+       "l": "Portfolio"
+      },
+      {
+       "v": "content",
+       "l": "Content or publishing site"
+      },
+      {
+       "v": "booking",
+       "l": "Booking site"
+      },
+      {
+       "v": "portal",
+       "l": "Web app or customer portal"
+      },
+      {
+       "v": "other",
+       "l": "Something else"
+      }
+     ],
+     "informs": "Template, effort band",
+     "tier": "essential"
+    },
+    {
+     "key": "web.site_type_other",
+     "label": "Describe it briefly",
+     "type": "text",
+     "required": true,
+     "max": 200,
+     "crm": "Site type (other)",
+     "when": {
+      "f": "web.site_type",
+      "in": [
+       "other"
+      ]
+     },
+     "tier": "essential"
+    },
+    {
+     "key": "web.platform",
+     "label": "How would you like it built?",
+     "type": "single",
+     "required": true,
+     "crm": "Platform preference",
+     "help": "Not sure? Choose “Recommend what fits” and we'll suggest an option in the quote.",
+     "options": [
+      {
+       "v": "recommend",
+       "l": "Recommend what fits"
+      },
+      {
+       "v": "shopify",
+       "l": "Shopify",
+       "when": {
+        "f": "web.site_type",
+        "in": [
+         "ecommerce"
+        ]
+       },
+       "hint": "Often a good fit for online stores"
+      },
+      {
+       "v": "custom",
+       "l": "Custom-coded"
+      },
+      {
+       "v": "wordpress",
+       "l": "WordPress"
+      },
+      {
+       "v": "nocode",
+       "l": "No-code / low-code builder"
+      },
+      {
+       "v": "other_cms",
+       "l": "Another CMS"
+      },
+      {
+       "v": "other_ecom",
+       "l": "Another ecommerce platform",
+       "when": {
+        "f": "web.site_type",
+        "in": [
+         "ecommerce"
+        ]
+       }
+      },
+      {
+       "v": "existing",
+       "l": "Keep our existing platform",
+       "when": {
+        "f": "web.project_type",
+        "in": [
+         "redesign",
+         "expansion"
+        ]
+       }
+      }
+     ],
+     "informs": "Stack, licences, hosting path",
+     "tier": "essential"
+    },
+    {
+     "key": "web.platform_detail",
+     "label": "Which platform?",
+     "type": "text",
+     "max": 120,
+     "crm": "Platform name",
+     "when": {
+      "f": "web.platform",
+      "in": [
+       "other_cms",
+       "other_ecom",
+       "existing"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "web.editors",
+     "label": "Who will update the content after launch?",
+     "type": "single",
+     "crm": "Content editing",
+     "options": [
+      {
+       "v": "team",
+       "l": "Our team will edit it"
+      },
+      {
+       "v": "cored",
+       "l": "We'd like CoreDhristi to maintain it"
+      },
+      {
+       "v": "mix",
+       "l": "A mix"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "informs": "CMS need, training",
+     "tier": "estimate"
+    }
+   ],
+   "service": "web"
+  },
+  "web_features": {
+   "id": "web_features",
+   "title": "Pages and features",
+   "fields": [
+    {
+     "key": "web.pages",
+     "label": "Roughly how many pages?",
+     "type": "single",
+     "required": true,
+     "crm": "Page count",
+     "options": [
+      {
+       "v": "1",
+       "l": "One page"
+      },
+      {
+       "v": "2_5",
+       "l": "2–5"
+      },
+      {
+       "v": "6_15",
+       "l": "6–15"
+      },
+      {
+       "v": "16_40",
+       "l": "16–40"
+      },
+      {
+       "v": "40_plus",
+       "l": "More than 40"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "informs": "Design and build effort",
+     "tier": "essential"
+    },
+    {
+     "key": "web.languages",
+     "label": "Languages",
+     "type": "text",
+     "max": 120,
+     "crm": "Languages",
+     "help": "Leave blank for English only",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.features",
+     "label": "Which features do you need?",
+     "type": "multi",
+     "crm": "Features",
+     "informs": "Build scope, integrations",
+     "options": [
+      {
+       "v": "forms",
+       "l": "Contact or lead forms"
+      },
+      {
+       "v": "booking",
+       "l": "Appointment booking"
+      },
+      {
+       "v": "blog",
+       "l": "Blog or news"
+      },
+      {
+       "v": "accounts",
+       "l": "Member or customer accounts"
+      },
+      {
+       "v": "portal",
+       "l": "Customer portal"
+      },
+      {
+       "v": "search",
+       "l": "Site search"
+      },
+      {
+       "v": "crm",
+       "l": "Send leads to a CRM",
+       "when": {
+        "noSvc": "crm"
+       }
+      },
+      {
+       "v": "whatsapp",
+       "l": "WhatsApp chat"
+      },
+      {
+       "v": "email_mkt",
+       "l": "Email newsletter"
+      },
+      {
+       "v": "analytics",
+       "l": "Analytics"
+      },
+      {
+       "v": "chatbot",
+       "l": "AI chat assistant",
+       "when": {
+        "noSvc": "ai_agents"
+       }
+      },
+      {
+       "v": "other",
+       "l": "Something else"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "web.crm_note",
+     "label": "",
+     "type": "notice",
+     "notice": "You also selected Agentic CRM, so we'll cover lead routing from the website in that section.",
+     "when": {
+      "svc": "crm"
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "web.integrations_detail",
+     "label": "Which tools should the site connect to?",
+     "type": "textarea",
+     "max": 1000,
+     "crm": "Integration detail",
+     "when": {
+      "f": "web.features",
+      "has": [
+       "crm",
+       "whatsapp",
+       "email_mkt",
+       "analytics"
+      ]
+     },
+     "help": "For example: HubSpot, Mailchimp, Google Analytics",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.accounts_detail",
+     "label": "What can people do once they sign in, and what can your admins do?",
+     "type": "textarea",
+     "max": 1500,
+     "crm": "Accounts and permissions",
+     "when": {
+      "f": "web.features",
+      "has": [
+       "accounts",
+       "portal"
+      ]
+     },
+     "informs": "Auth, roles, data model",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.booking_detail",
+     "label": "Which calendar or booking tool do you use, if any?",
+     "type": "text",
+     "max": 200,
+     "crm": "Booking tool",
+     "when": {
+      "f": "web.features",
+      "has": [
+       "booking"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "web.accessibility",
+     "label": "Accessibility expectations",
+     "type": "single",
+     "advanced": true,
+     "crm": "Accessibility",
+     "options": [
+      {
+       "v": "wcag_aa",
+       "l": "Meet WCAG 2.2 AA"
+      },
+      {
+       "v": "basic",
+       "l": "Good basic accessibility"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    }
+   ],
+   "service": "web"
+  },
+  "web_store": {
+   "id": "web_store",
+   "title": "Online store",
+   "fields": [
+    {
+     "key": "web.ecom_catalog",
+     "label": "How many products?",
+     "type": "single",
+     "required": true,
+     "crm": "Catalogue size",
+     "options": [
+      {
+       "v": "lt50",
+       "l": "Fewer than 50"
+      },
+      {
+       "v": "50_500",
+       "l": "50–500"
+      },
+      {
+       "v": "500_5000",
+       "l": "500–5,000"
+      },
+      {
+       "v": "gt5000",
+       "l": "More than 5,000"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "informs": "Import effort, plan tier",
+     "tier": "essential"
+    },
+    {
+     "key": "web.ecom_variants",
+     "label": "Do products have variants such as size or colour?",
+     "type": "single",
+     "crm": "Variants",
+     "options": [
+      {
+       "v": "yes",
+       "l": "Yes"
+      },
+      {
+       "v": "no",
+       "l": "No"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "web.ecom_content_ready",
+     "label": "Are product photos and descriptions ready?",
+     "type": "single",
+     "crm": "Product content readiness",
+     "options": [
+      {
+       "v": "ready",
+       "l": "Ready"
+      },
+      {
+       "v": "partial",
+       "l": "Partly"
+      },
+      {
+       "v": "help",
+       "l": "We need help"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "web.ecom_countries",
+     "label": "Which countries will you sell to?",
+     "type": "text",
+     "required": true,
+     "max": 300,
+     "crm": "Selling countries",
+     "informs": "Markets, shipping, tax setup",
+     "tier": "essential"
+    },
+    {
+     "key": "web.ecom_currencies",
+     "label": "Currencies to show",
+     "type": "text",
+     "max": 120,
+     "crm": "Store currencies",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.ecom_shipping",
+     "label": "How will orders reach customers?",
+     "type": "multi",
+     "crm": "Fulfilment",
+     "options": [
+      {
+       "v": "own",
+       "l": "Our own delivery"
+      },
+      {
+       "v": "courier",
+       "l": "Courier partner"
+      },
+      {
+       "v": "pickup",
+       "l": "Store pickup"
+      },
+      {
+       "v": "digital",
+       "l": "Digital products"
+      },
+      {
+       "v": "dropship",
+       "l": "Dropshipping"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "web.ecom_payments",
+     "label": "Payment methods",
+     "type": "multi",
+     "crm": "Payment methods",
+     "options": [
+      {
+       "v": "cards",
+       "l": "Cards"
+      },
+      {
+       "v": "upi",
+       "l": "UPI"
+      },
+      {
+       "v": "wallets",
+       "l": "Wallets"
+      },
+      {
+       "v": "cod",
+       "l": "Cash on delivery"
+      },
+      {
+       "v": "bnpl",
+       "l": "Buy now, pay later"
+      },
+      {
+       "v": "bank",
+       "l": "Bank transfer"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "web.ecom_accounts",
+     "label": "Customer accounts",
+     "type": "single",
+     "crm": "Customer accounts",
+     "options": [
+      {
+       "v": "required",
+       "l": "Required to buy"
+      },
+      {
+       "v": "optional",
+       "l": "Optional"
+      },
+      {
+       "v": "none",
+       "l": "Guest checkout only"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "web.ecom_taxes",
+     "label": "Taxes",
+     "type": "single",
+     "crm": "Tax setup",
+     "help": "Tax rules are your responsibility; we configure the platform to match your adviser's guidance.",
+     "options": [
+      {
+       "v": "adviser",
+       "l": "Our accountant or adviser will confirm the rules"
+      },
+      {
+       "v": "help",
+       "l": "We need help configuring tax settings"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "web.ecom_ops",
+     "label": "Store operations you need",
+     "type": "multi",
+     "advanced": true,
+     "crm": "Store operations",
+     "options": [
+      {
+       "v": "inventory",
+       "l": "Inventory tracking"
+      },
+      {
+       "v": "discounts",
+       "l": "Discount codes"
+      },
+      {
+       "v": "returns",
+       "l": "Returns and refunds"
+      },
+      {
+       "v": "tracking",
+       "l": "Order tracking"
+      },
+      {
+       "v": "subscriptions",
+       "l": "Subscriptions"
+      },
+      {
+       "v": "reviews",
+       "l": "Product reviews"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "web.ecom_apps",
+     "label": "Apps or tools you already use",
+     "type": "text",
+     "max": 300,
+     "advanced": true,
+     "crm": "Store apps",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.ecom_help",
+     "label": "What should CoreDhristi set up for you?",
+     "type": "multi",
+     "crm": "Setup help requested",
+     "options": [
+      {
+       "v": "products",
+       "l": "Product upload"
+      },
+      {
+       "v": "payments",
+       "l": "Payments"
+      },
+      {
+       "v": "shipping",
+       "l": "Shipping"
+      },
+      {
+       "v": "policies",
+       "l": "Store policy pages"
+      },
+      {
+       "v": "theme",
+       "l": "Theme and design"
+      },
+      {
+       "v": "apps",
+       "l": "Apps"
+      }
+     ],
+     "informs": "Setup line items",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.ecom_migration_volume",
+     "label": "Roughly how many products, customers and orders need to move?",
+     "type": "text",
+     "max": 300,
+     "crm": "Migration volume",
+     "when": {
+      "f": "web.project_type",
+      "in": [
+       "migration"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "web.ecom_redirects",
+     "label": "Should old links redirect to the new store?",
+     "type": "single",
+     "crm": "Redirects",
+     "options": [
+      {
+       "v": "yes",
+       "l": "Yes"
+      },
+      {
+       "v": "no",
+       "l": "No"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "when": {
+      "f": "web.project_type",
+      "in": [
+       "migration",
+       "redesign"
+      ]
+     },
+     "tier": "estimate"
+    }
+   ],
+   "service": "web",
+   "when": {
+    "f": "web.site_type",
+    "in": [
+     "ecommerce"
+    ]
+   }
+  },
+  "web_content": {
+   "id": "web_content",
+   "title": "Content and launch",
+   "fields": [
+    {
+     "key": "web.content_assets",
+     "label": "What do you already have?",
+     "type": "multi",
+     "crm": "Existing content",
+     "options": [
+      {
+       "v": "logo",
+       "l": "Logo"
+      },
+      {
+       "v": "brand",
+       "l": "Brand guide"
+      },
+      {
+       "v": "copy",
+       "l": "Written copy"
+      },
+      {
+       "v": "images",
+       "l": "Images"
+      },
+      {
+       "v": "video",
+       "l": "Video"
+      },
+      {
+       "v": "none",
+       "l": "None yet"
+      }
+     ],
+     "help": "You can upload files in a later step.",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.content_help",
+     "label": "Where do you want help?",
+     "type": "multi",
+     "crm": "Content help",
+     "options": [
+      {
+       "v": "copy",
+       "l": "Writing copy"
+      },
+      {
+       "v": "images",
+       "l": "Images or photography"
+      },
+      {
+       "v": "seo",
+       "l": "SEO basics"
+      },
+      {
+       "v": "translation",
+       "l": "Translation"
+      },
+      {
+       "v": "none",
+       "l": "No help needed"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "web.examples",
+     "label": "Websites you like, and why",
+     "type": "textarea",
+     "max": 1500,
+     "crm": "Reference websites",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.seo",
+     "label": "Search and analytics setup",
+     "type": "multi",
+     "advanced": true,
+     "crm": "SEO / analytics",
+     "options": [
+      {
+       "v": "basics",
+       "l": "On-page SEO basics"
+      },
+      {
+       "v": "redirects",
+       "l": "Redirects from old pages"
+      },
+      {
+       "v": "analytics",
+       "l": "Analytics setup"
+      },
+      {
+       "v": "schema",
+       "l": "Structured data"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "web.legal_pages",
+     "label": "Privacy, terms and other policy pages",
+     "type": "single",
+     "crm": "Policy pages",
+     "help": "We add the pages and layout; the policy text should come from you or your legal adviser.",
+     "options": [
+      {
+       "v": "have",
+       "l": "We have the text"
+      },
+      {
+       "v": "need",
+       "l": "We need the pages added"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "web.launch_dependencies",
+     "label": "Anything the launch depends on?",
+     "type": "text",
+     "max": 300,
+     "advanced": true,
+     "crm": "Launch dependencies",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.signoff",
+     "label": "Who signs off the website?",
+     "type": "text",
+     "max": 120,
+     "advanced": true,
+     "crm": "Sign-off owner",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.handover",
+     "label": "Handover after launch",
+     "type": "single",
+     "crm": "Handover",
+     "options": [
+      {
+       "v": "training",
+       "l": "Training session"
+      },
+      {
+       "v": "docs",
+       "l": "Written guide"
+      },
+      {
+       "v": "both",
+       "l": "Both"
+      },
+      {
+       "v": "none",
+       "l": "Not needed"
+      }
+     ],
+     "tier": "estimate"
+    }
+   ],
+   "service": "web"
+  },
+  "web_hosting": {
+   "id": "web_hosting",
+   "title": "Hosting and support",
+   "fields": [
+    {
+     "key": "web.hosting",
+     "label": "Where should the website be hosted?",
+     "type": "single",
+     "required": true,
+     "crm": "Hosting preference",
+     "options": [
+      {
+       "v": "platform",
+       "l": "Included with the platform",
+       "when": {
+        "f": "web.platform",
+        "in": [
+         "shopify",
+         "nocode",
+         "other_ecom"
+        ]
+       }
+      },
+      {
+       "v": "existing",
+       "l": "Our existing hosting"
+      },
+      {
+       "v": "new_client",
+       "l": "New hosting in our own account"
+      },
+      {
+       "v": "cored",
+       "l": "CoreDhristi-managed hosting"
+      },
+      {
+       "v": "recommend",
+       "l": "Recommend a provider"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "informs": "Hosting line item, deployment path",
+     "tier": "essential"
+    },
+    {
+     "key": "web.hosting_provider",
+     "label": "Hosting provider",
+     "type": "text",
+     "max": 120,
+     "crm": "Hosting provider",
+     "when": {
+      "f": "web.hosting",
+      "in": [
+       "existing",
+       "new_client"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "web.hosting_plan",
+     "label": "Plan or runtime, if known",
+     "type": "text",
+     "max": 200,
+     "advanced": true,
+     "crm": "Hosting plan",
+     "when": {
+      "f": "web.hosting",
+      "in": [
+       "existing",
+       "new_client"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "web.deploy_contact",
+     "label": "Who can give us deployment access?",
+     "type": "text",
+     "max": 200,
+     "crm": "Deployment contact",
+     "help": "A name or role only. Please don't send passwords or keys in this form.",
+     "when": {
+      "f": "web.hosting",
+      "in": [
+       "existing",
+       "new_client"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "web.client_hosting_note",
+     "label": "",
+     "type": "notice",
+     "notice": "You can use your own hosting. If you'd like help choosing a provider, we can suggest options and confirm any available benefits before you decide.",
+     "when": {
+      "f": "web.hosting",
+      "in": [
+       "new_client",
+       "recommend",
+       "not_sure"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "web.platform_account",
+     "label": "Who will own the platform subscription and store account?",
+     "type": "single",
+     "crm": "Platform account owner",
+     "options": [
+      {
+       "v": "client",
+       "l": "We will own it"
+      },
+      {
+       "v": "help",
+       "l": "We need help setting it up in our name"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "when": {
+      "any": [
+       {
+        "f": "web.hosting",
+        "in": [
+         "platform"
+        ]
+       },
+       {
+        "f": "web.platform",
+        "in": [
+         "shopify",
+         "other_ecom",
+         "nocode"
+        ]
+       }
+      ]
+     },
+     "help": "Platform subscriptions and paid apps are billed by the platform, separately from our work.",
+     "tier": "estimate"
+    },
+    {
+     "key": "web.hosting_traffic",
+     "label": "Expected monthly visits",
+     "type": "single",
+     "crm": "Expected traffic",
+     "when": {
+      "f": "web.hosting",
+      "in": [
+       "cored"
+      ]
+     },
+     "options": [
+      {
+       "v": "lt10k",
+       "l": "Under 10,000"
+      },
+      {
+       "v": "10k_100k",
+       "l": "10,000–100,000"
+      },
+      {
+       "v": "gt100k",
+       "l": "Over 100,000"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "web.hosting_support",
+     "label": "Support you need with managed hosting",
+     "type": "single",
+     "crm": "Managed support level",
+     "when": {
+      "f": "web.hosting",
+      "in": [
+       "cored"
+      ]
+     },
+     "options": [
+      {
+       "v": "updates",
+       "l": "Updates and backups"
+      },
+      {
+       "v": "monitoring",
+       "l": "Updates, backups and monitoring"
+      },
+      {
+       "v": "full",
+       "l": "Full support including content changes"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "web.hosting_fee_ack",
+     "label": "I understand managed hosting is billed separately",
+     "type": "ack",
+     "required": true,
+     "crm": "Hosting fee notice",
+     "notice": "CoreDhristi-managed hosting is billed separately. We'll include the plan, renewal and applicable usage charges in your quote.",
+     "when": {
+      "f": "web.hosting",
+      "in": [
+       "cored"
+      ]
+     },
+     "informs": "Separate hosting line item",
+     "tier": "essential"
+    }
+   ],
+   "service": "web"
+  },
+  "crm_goal": {
+   "id": "crm_goal",
+   "title": "Your CRM goal",
+   "fields": [
+    {
+     "key": "crm.engagement",
+     "label": "What do you need?",
+     "type": "single",
+     "required": true,
+     "crm": "Engagement",
+     "options": [
+      {
+       "v": "new",
+       "l": "A new CRM"
+      },
+      {
+       "v": "extend",
+       "l": "Extend our current CRM"
+      },
+      {
+       "v": "replace",
+       "l": "Replace or migrate our CRM"
+      },
+      {
+       "v": "demo",
+       "l": "A demo first"
+      }
+     ],
+     "informs": "Discovery and migration effort",
+     "tier": "essential"
+    },
+    {
+     "key": "crm.current_tools",
+     "label": "What do you use today?",
+     "type": "text",
+     "max": 300,
+     "crm": "Current tools",
+     "help": "For example: spreadsheets, HubSpot, Zoho",
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.team_size",
+     "label": "How many people will use it?",
+     "type": "single",
+     "required": true,
+     "crm": "Users",
+     "options": [
+      {
+       "v": "1_5",
+       "l": "1–5"
+      },
+      {
+       "v": "6_20",
+       "l": "6–20"
+      },
+      {
+       "v": "21_100",
+       "l": "21–100"
+      },
+      {
+       "v": "100_plus",
+       "l": "More than 100"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "informs": "Licences, roles, training",
+     "tier": "essential"
+    },
+    {
+     "key": "crm.pain_points",
+     "label": "What isn't working today?",
+     "type": "textarea",
+     "required": true,
+     "max": 2000,
+     "min": 5,
+     "crm": "Pain points",
+     "tier": "essential"
+    },
+    {
+     "key": "crm.outcomes",
+     "label": "Which results matter most?",
+     "type": "multi",
+     "crm": "Desired outcomes",
+     "options": [
+      {
+       "v": "response",
+       "l": "Faster lead response"
+      },
+      {
+       "v": "visibility",
+       "l": "Pipeline visibility"
+      },
+      {
+       "v": "adoption",
+       "l": "Team adoption"
+      },
+      {
+       "v": "data",
+       "l": "Cleaner data"
+      },
+      {
+       "v": "automation",
+       "l": "Less manual work"
+      },
+      {
+       "v": "reporting",
+       "l": "Better reporting"
+      }
+     ],
+     "tier": "estimate"
+    }
+   ],
+   "service": "crm"
+  },
+  "crm_process": {
+   "id": "crm_process",
+   "title": "Leads and process",
+   "fields": [
+    {
+     "key": "crm.lead_sources",
+     "label": "Where do leads come from?",
+     "type": "multi",
+     "crm": "Lead sources",
+     "options": [
+      {
+       "v": "website",
+       "l": "Website"
+      },
+      {
+       "v": "whatsapp",
+       "l": "WhatsApp"
+      },
+      {
+       "v": "email",
+       "l": "Email"
+      },
+      {
+       "v": "phone",
+       "l": "Phone"
+      },
+      {
+       "v": "ads",
+       "l": "Ads"
+      },
+      {
+       "v": "referrals",
+       "l": "Referrals"
+      },
+      {
+       "v": "marketplaces",
+       "l": "Marketplaces"
+      },
+      {
+       "v": "events",
+       "l": "Events"
+      },
+      {
+       "v": "other",
+       "l": "Other"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.website_note",
+     "label": "",
+     "type": "notice",
+     "notice": "Your website lead forms (from the Website section) will be planned as one of these sources.",
+     "when": {
+      "svc": "web"
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.lead_volume",
+     "label": "New leads per month",
+     "type": "single",
+     "crm": "Lead volume",
+     "options": [
+      {
+       "v": "lt100",
+       "l": "Under 100"
+      },
+      {
+       "v": "100_1000",
+       "l": "100–1,000"
+      },
+      {
+       "v": "1000_10000",
+       "l": "1,000–10,000"
+      },
+      {
+       "v": "gt10000",
+       "l": "Over 10,000"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "informs": "Automation sizing",
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.journey",
+     "label": "Describe a typical customer journey in your own words",
+     "type": "textarea",
+     "max": 2000,
+     "crm": "Customer journey",
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.workflows",
+     "label": "Workflows to include",
+     "type": "multi",
+     "advanced": true,
+     "crm": "Workflows",
+     "options": [
+      {
+       "v": "routing",
+       "l": "Assignment and routing"
+      },
+      {
+       "v": "cadence",
+       "l": "Follow-up cadence"
+      },
+      {
+       "v": "approvals",
+       "l": "Approvals"
+      },
+      {
+       "v": "quotes",
+       "l": "Quotes"
+      },
+      {
+       "v": "support",
+       "l": "Support tickets"
+      },
+      {
+       "v": "dashboards",
+       "l": "Dashboards"
+      },
+      {
+       "v": "fields",
+       "l": "Custom fields"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.stages",
+     "label": "Your sales stages, if defined",
+     "type": "text",
+     "max": 300,
+     "advanced": true,
+     "crm": "Sales stages",
+     "tier": "estimate"
+    }
+   ],
+   "service": "crm"
+  },
+  "crm_people": {
+   "id": "crm_people",
+   "title": "Users and controls",
+   "fields": [
+    {
+     "key": "crm.roles",
+     "label": "Which teams or roles will use it?",
+     "type": "text",
+     "max": 300,
+     "crm": "Roles",
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.locations",
+     "label": "Offices or regions",
+     "type": "text",
+     "max": 200,
+     "advanced": true,
+     "crm": "Locations",
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.access_rules",
+     "label": "Who should not see certain records?",
+     "type": "textarea",
+     "max": 1000,
+     "advanced": true,
+     "crm": "Access boundaries",
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.audit",
+     "label": "Do you need audit history or data retention rules?",
+     "type": "single",
+     "advanced": true,
+     "crm": "Audit / retention",
+     "options": [
+      {
+       "v": "yes",
+       "l": "Yes"
+      },
+      {
+       "v": "no",
+       "l": "No"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.owner",
+     "label": "Who owns the rollout and sign-off?",
+     "type": "text",
+     "max": 120,
+     "crm": "Rollout owner",
+     "tier": "estimate"
+    }
+   ],
+   "service": "crm",
+   "when": {
+    "f": "crm.engagement",
+    "notIn": [
+     "demo"
+    ]
+   }
+  },
+  "crm_agents": {
+   "id": "crm_agents",
+   "title": "AI agent help inside the CRM",
+   "fields": [
+    {
+     "key": "crm.agent_functions",
+     "label": "Where could AI agents help your team?",
+     "type": "multi",
+     "crm": "Agent functions",
+     "options": [
+      {
+       "v": "triage",
+       "l": "Lead triage"
+      },
+      {
+       "v": "drafts",
+       "l": "Draft replies"
+      },
+      {
+       "v": "reminders",
+       "l": "Reminders"
+      },
+      {
+       "v": "suggestions",
+       "l": "Follow-up suggestions"
+      },
+      {
+       "v": "updates",
+       "l": "Workflow updates"
+      },
+      {
+       "v": "summaries",
+       "l": "Summaries"
+      },
+      {
+       "v": "none",
+       "l": "Not now"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.review_required",
+     "label": "Which actions must staff review before they happen?",
+     "type": "textarea",
+     "max": 1500,
+     "crm": "Staff review required",
+     "when": {
+      "f": "crm.agent_functions",
+      "has": [
+       "triage",
+       "drafts",
+       "reminders",
+       "suggestions",
+       "updates",
+       "summaries"
+      ]
+     },
+     "informs": "Human-in-the-loop design",
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.agent_data",
+     "label": "What may an agent read or change?",
+     "type": "textarea",
+     "max": 1000,
+     "advanced": true,
+     "crm": "Agent data access",
+     "when": {
+      "f": "crm.agent_functions",
+      "has": [
+       "triage",
+       "drafts",
+       "reminders",
+       "suggestions",
+       "updates",
+       "summaries"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.handoff",
+     "label": "When should a person take over?",
+     "type": "text",
+     "max": 300,
+     "advanced": true,
+     "crm": "Human takeover",
+     "when": {
+      "f": "crm.agent_functions",
+      "has": [
+       "triage",
+       "drafts",
+       "reminders",
+       "suggestions",
+       "updates",
+       "summaries"
+      ]
+     },
+     "tier": "estimate"
+    }
+   ],
+   "service": "crm"
+  },
+  "crm_data": {
+   "id": "crm_data",
+   "title": "Integrations and data",
+   "fields": [
+    {
+     "key": "crm.integrations",
+     "label": "Systems to connect",
+     "type": "multi",
+     "crm": "Integrations",
+     "options": [
+      {
+       "v": "erp",
+       "l": "ERP or accounting"
+      },
+      {
+       "v": "email",
+       "l": "Email"
+      },
+      {
+       "v": "whatsapp",
+       "l": "WhatsApp"
+      },
+      {
+       "v": "telephony",
+       "l": "Telephony"
+      },
+      {
+       "v": "calendar",
+       "l": "Calendar"
+      },
+      {
+       "v": "forms",
+       "l": "Forms"
+      },
+      {
+       "v": "billing",
+       "l": "Billing"
+      },
+      {
+       "v": "website",
+       "l": "Website"
+      },
+      {
+       "v": "other",
+       "l": "Other"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.migration",
+     "label": "Does existing data need to move?",
+     "type": "single",
+     "required": true,
+     "crm": "Data migration",
+     "options": [
+      {
+       "v": "yes",
+       "l": "Yes"
+      },
+      {
+       "v": "no",
+       "l": "No"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "when": {
+      "f": "crm.engagement",
+      "in": [
+       "extend",
+       "replace"
+      ]
+     },
+     "tier": "essential"
+    },
+    {
+     "key": "crm.migration_sources",
+     "label": "Where is the data now?",
+     "type": "text",
+     "max": 300,
+     "crm": "Migration sources",
+     "when": {
+      "f": "crm.migration",
+      "in": [
+       "yes"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.migration_volume",
+     "label": "Rough record counts",
+     "type": "text",
+     "max": 300,
+     "crm": "Migration volume",
+     "when": {
+      "f": "crm.migration",
+      "in": [
+       "yes"
+      ]
+     },
+     "help": "For example: 12,000 contacts, 3,000 deals",
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.migration_history",
+     "label": "How much history to bring",
+     "type": "single",
+     "advanced": true,
+     "crm": "History scope",
+     "when": {
+      "f": "crm.migration",
+      "in": [
+       "yes"
+      ]
+     },
+     "options": [
+      {
+       "v": "all",
+       "l": "Everything"
+      },
+      {
+       "v": "recent",
+       "l": "Recent years only"
+      },
+      {
+       "v": "active",
+       "l": "Active records only"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.dedupe",
+     "label": "How should duplicates be handled?",
+     "type": "text",
+     "max": 300,
+     "advanced": true,
+     "crm": "Duplicate rules",
+     "when": {
+      "f": "crm.migration",
+      "in": [
+       "yes"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.cutover",
+     "label": "Preferred cut-over window",
+     "type": "text",
+     "max": 200,
+     "advanced": true,
+     "crm": "Cut-over window",
+     "when": {
+      "f": "crm.migration",
+      "in": [
+       "yes"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.data_note",
+     "label": "",
+     "type": "notice",
+     "notice": "Please don't upload real contact exports. A redacted column list or sample with fake values is enough at this stage.",
+     "when": {
+      "f": "crm.migration",
+      "in": [
+       "yes"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "crm.training",
+     "label": "Training and post-launch support",
+     "type": "single",
+     "crm": "Training / support",
+     "options": [
+      {
+       "v": "both",
+       "l": "Training and support"
+      },
+      {
+       "v": "training",
+       "l": "Training only"
+      },
+      {
+       "v": "support",
+       "l": "Support only"
+      },
+      {
+       "v": "none",
+       "l": "Not needed"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    }
+   ],
+   "service": "crm",
+   "when": {
+    "f": "crm.engagement",
+    "notIn": [
+     "demo"
+    ]
+   }
+  },
+  "ai_task": {
+   "id": "ai_task",
+   "title": "The task to automate",
+   "fields": [
+    {
+     "key": "ai.task",
+     "label": "What task do you want to automate?",
+     "type": "textarea",
+     "required": true,
+     "min": 10,
+     "max": 2000,
+     "crm": "Task",
+     "informs": "Agent type and effort",
+     "tier": "essential"
+    },
+    {
+     "key": "ai.category",
+     "label": "Which best describes it?",
+     "type": "single",
+     "required": true,
+     "crm": "Category",
+     "options": [
+      {
+       "v": "support",
+       "l": "Customer support or chatbot"
+      },
+      {
+       "v": "documents",
+       "l": "Document processing"
+      },
+      {
+       "v": "sales",
+       "l": "Sales operations"
+      },
+      {
+       "v": "backoffice",
+       "l": "Back-office workflow"
+      },
+      {
+       "v": "voice",
+       "l": "Voice agent"
+      },
+      {
+       "v": "knowledge",
+       "l": "Internal knowledge assistant"
+      },
+      {
+       "v": "other",
+       "l": "Other"
+      }
+     ],
+     "tier": "essential"
+    },
+    {
+     "key": "ai.why_now",
+     "label": "Why now?",
+     "type": "text",
+     "max": 300,
+     "crm": "Why now",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.current_owner",
+     "label": "Who does it today, and with which tools?",
+     "type": "text",
+     "max": 300,
+     "crm": "Current owner and tools",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.outcome",
+     "label": "What result do you expect?",
+     "type": "textarea",
+     "max": 1000,
+     "crm": "Expected outcome",
+     "tier": "estimate"
+    }
+   ],
+   "service": "ai_agents"
+  },
+  "ai_flow": {
+   "id": "ai_flow",
+   "title": "How the work flows",
+   "fields": [
+    {
+     "key": "ai.trigger",
+     "label": "What starts the task?",
+     "type": "text",
+     "required": true,
+     "max": 300,
+     "crm": "Trigger",
+     "help": "For example: a new email, a form submission, a missed call",
+     "tier": "essential"
+    },
+    {
+     "key": "ai.inputs",
+     "label": "What information does it use?",
+     "type": "text",
+     "max": 300,
+     "crm": "Inputs",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.steps",
+     "label": "Key steps",
+     "type": "textarea",
+     "max": 1500,
+     "crm": "Steps",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.outputs",
+     "label": "What should it produce, and where should that go?",
+     "type": "text",
+     "max": 300,
+     "crm": "Outputs and destination",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.frequency",
+     "label": "How often does it happen?",
+     "type": "single",
+     "crm": "Frequency",
+     "options": [
+      {
+       "v": "realtime",
+       "l": "Continuously"
+      },
+      {
+       "v": "hourly",
+       "l": "Several times a day"
+      },
+      {
+       "v": "daily",
+       "l": "Daily"
+      },
+      {
+       "v": "weekly",
+       "l": "Weekly"
+      },
+      {
+       "v": "adhoc",
+       "l": "Occasionally"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.volume",
+     "label": "Rough volume and peak times",
+     "type": "text",
+     "max": 200,
+     "crm": "Volume / peaks",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.exceptions",
+     "label": "Important exceptions and what should happen then",
+     "type": "textarea",
+     "max": 1000,
+     "advanced": true,
+     "crm": "Exceptions and fallback",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.example",
+     "label": "One anonymised example",
+     "type": "textarea",
+     "max": 1500,
+     "advanced": true,
+     "crm": "Example (anonymised)",
+     "help": "Replace names, numbers and other personal details with placeholders.",
+     "tier": "estimate"
+    }
+   ],
+   "service": "ai_agents"
+  },
+  "ai_channels": {
+   "id": "ai_channels",
+   "title": "Where it runs",
+   "fields": [
+    {
+     "key": "ai.channels",
+     "label": "Where should it work?",
+     "type": "multi",
+     "required": true,
+     "crm": "Channels",
+     "options": [
+      {
+       "v": "website",
+       "l": "Website"
+      },
+      {
+       "v": "whatsapp",
+       "l": "WhatsApp"
+      },
+      {
+       "v": "voice",
+       "l": "Phone / voice"
+      },
+      {
+       "v": "email",
+       "l": "Email"
+      },
+      {
+       "v": "internal",
+       "l": "Internal app"
+      },
+      {
+       "v": "crm",
+       "l": "Inside the CRM"
+      },
+      {
+       "v": "other",
+       "l": "Other"
+      }
+     ],
+     "tier": "essential"
+    },
+    {
+     "key": "ai.languages",
+     "label": "Languages",
+     "type": "text",
+     "max": 120,
+     "crm": "Languages",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.hours",
+     "label": "Hours of operation",
+     "type": "single",
+     "crm": "Hours",
+     "options": [
+      {
+       "v": "247",
+       "l": "24/7"
+      },
+      {
+       "v": "business",
+       "l": "Business hours"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.response_time",
+     "label": "Response-time expectation",
+     "type": "text",
+     "max": 120,
+     "advanced": true,
+     "crm": "Response time",
+     "tier": "estimate"
+    }
+   ],
+   "service": "ai_agents"
+  },
+  "ai_data": {
+   "id": "ai_data",
+   "title": "Data and providers",
+   "fields": [
+    {
+     "key": "ai.data_sources",
+     "label": "Where does the information come from?",
+     "type": "textarea",
+     "max": 1000,
+     "crm": "Data sources",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.sensitivity",
+     "label": "What kinds of data are involved?",
+     "type": "multi",
+     "required": true,
+     "crm": "Data sensitivity",
+     "options": [
+      {
+       "v": "public",
+       "l": "Public information"
+      },
+      {
+       "v": "internal",
+       "l": "Internal business data"
+      },
+      {
+       "v": "personal",
+       "l": "Personal data"
+      },
+      {
+       "v": "financial",
+       "l": "Financial data"
+      },
+      {
+       "v": "health",
+       "l": "Health data"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "informs": "Controls, hosting, review effort",
+     "tier": "essential"
+    },
+    {
+     "key": "ai.integrations",
+     "label": "Systems it must connect to",
+     "type": "text",
+     "max": 300,
+     "crm": "Integrations",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.provider",
+     "label": "AI provider preference",
+     "type": "single",
+     "crm": "Provider preference",
+     "options": [
+      {
+       "v": "recommend",
+       "l": "Recommend"
+      },
+      {
+       "v": "openai",
+       "l": "OpenAI"
+      },
+      {
+       "v": "anthropic",
+       "l": "Anthropic"
+      },
+      {
+       "v": "google",
+       "l": "Google"
+      },
+      {
+       "v": "azure",
+       "l": "Microsoft Azure"
+      },
+      {
+       "v": "open",
+       "l": "Open-source / self-hosted"
+      },
+      {
+       "v": "other",
+       "l": "Other"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.residency",
+     "label": "Data location or retention requirements",
+     "type": "text",
+     "max": 300,
+     "advanced": true,
+     "crm": "Residency / retention",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.data_note",
+     "label": "",
+     "type": "notice",
+     "notice": "Please share categories and redacted examples only — no customer records, credentials or private datasets.",
+     "tier": "estimate"
+    }
+   ],
+   "service": "ai_agents"
+  },
+  "ai_controls": {
+   "id": "ai_controls",
+   "title": "Control and review",
+   "fields": [
+    {
+     "key": "ai.auto_actions",
+     "label": "Which actions may run automatically?",
+     "type": "textarea",
+     "max": 1000,
+     "crm": "Automatic actions",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.review_actions",
+     "label": "What must a person review or approve?",
+     "type": "textarea",
+     "required": true,
+     "max": 1000,
+     "crm": "Human review",
+     "informs": "Approval steps",
+     "tier": "essential"
+    },
+    {
+     "key": "ai.escalation",
+     "label": "Who should it escalate to?",
+     "type": "text",
+     "max": 200,
+     "crm": "Escalation",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.prohibited",
+     "label": "Anything it must never do?",
+     "type": "textarea",
+     "max": 1000,
+     "advanced": true,
+     "crm": "Prohibited actions",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.evaluation",
+     "label": "How will you judge that it's working?",
+     "type": "textarea",
+     "max": 1000,
+     "crm": "Success measure",
+     "tier": "estimate"
+    },
+    {
+     "key": "ai.rollout",
+     "label": "Rollout",
+     "type": "single",
+     "crm": "Rollout",
+     "options": [
+      {
+       "v": "pilot",
+       "l": "Start with a pilot"
+      },
+      {
+       "v": "full",
+       "l": "Full rollout"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    }
+   ],
+   "service": "ai_agents"
+  },
+  "con_goal": {
+   "id": "con_goal",
+   "title": "What you need help with",
+   "fields": [
+    {
+     "key": "con.question",
+     "label": "What decision, opportunity or blocker do you want help with?",
+     "type": "textarea",
+     "required": true,
+     "min": 10,
+     "max": 2000,
+     "crm": "Question / decision",
+     "tier": "essential"
+    },
+    {
+     "key": "con.engagement",
+     "label": "Which kind of help?",
+     "type": "multi",
+     "required": true,
+     "crm": "Engagement type",
+     "options": [
+      {
+       "v": "workshop",
+       "l": "Discovery workshop"
+      },
+      {
+       "v": "readiness",
+       "l": "Readiness review"
+      },
+      {
+       "v": "process",
+       "l": "Process mapping"
+      },
+      {
+       "v": "roadmap",
+       "l": "AI roadmap"
+      },
+      {
+       "v": "architecture",
+       "l": "Architecture review"
+      },
+      {
+       "v": "feasibility",
+       "l": "Feasibility"
+      },
+      {
+       "v": "vendor",
+       "l": "Vendor or platform selection"
+      },
+      {
+       "v": "governance",
+       "l": "Governance"
+      },
+      {
+       "v": "enablement",
+       "l": "Team enablement"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "essential"
+    },
+    {
+     "key": "con.tried",
+     "label": "What have you already tried?",
+     "type": "textarea",
+     "max": 1000,
+     "crm": "Already tried",
+     "tier": "estimate"
+    }
+   ],
+   "service": "consulting"
+  },
+  "con_context": {
+   "id": "con_context",
+   "title": "Context and deliverable",
+   "fields": [
+    {
+     "key": "con.maturity",
+     "label": "Where are you today with AI?",
+     "type": "single",
+     "crm": "Maturity",
+     "options": [
+      {
+       "v": "exploring",
+       "l": "Exploring"
+      },
+      {
+       "v": "experimenting",
+       "l": "Experimenting"
+      },
+      {
+       "v": "production",
+       "l": "Some use in production"
+      },
+      {
+       "v": "scaling",
+       "l": "Scaling across teams"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "con.systems",
+     "label": "Relevant systems and data",
+     "type": "textarea",
+     "max": 1000,
+     "crm": "Systems and data",
+     "tier": "estimate"
+    },
+    {
+     "key": "con.constraints",
+     "label": "Constraints we should know about",
+     "type": "textarea",
+     "max": 1000,
+     "crm": "Constraints",
+     "tier": "estimate"
+    },
+    {
+     "key": "con.deliverable",
+     "label": "What would you like to receive?",
+     "type": "multi",
+     "crm": "Deliverable",
+     "options": [
+      {
+       "v": "session",
+       "l": "Advisory session"
+      },
+      {
+       "v": "audit",
+       "l": "Audit of the current process"
+      },
+      {
+       "v": "strategy",
+       "l": "Strategy document"
+      },
+      {
+       "v": "workshop",
+       "l": "Workshop"
+      },
+      {
+       "v": "pilot",
+       "l": "Pilot plan"
+      },
+      {
+       "v": "advisory",
+       "l": "Implementation advisory"
+      },
+      {
+       "v": "ongoing",
+       "l": "Ongoing support"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "con.sponsor",
+     "label": "Who sponsors this internally?",
+     "type": "text",
+     "max": 120,
+     "crm": "Sponsor",
+     "tier": "estimate"
+    },
+    {
+     "key": "con.decision_date",
+     "label": "When do you need to decide?",
+     "type": "date",
+     "crm": "Decision date",
+     "tier": "estimate"
+    },
+    {
+     "key": "con.use",
+     "label": "How will the recommendation be used?",
+     "type": "text",
+     "max": 300,
+     "advanced": true,
+     "crm": "Use of recommendation",
+     "tier": "estimate"
+    },
+    {
+     "key": "con.policies",
+     "label": "Internal policies or industry rules that apply",
+     "type": "textarea",
+     "max": 1000,
+     "advanced": true,
+     "crm": "Policies / industry",
+     "tier": "estimate"
+    },
+    {
+     "key": "con.impact",
+     "label": "How will you measure business impact?",
+     "type": "text",
+     "max": 300,
+     "advanced": true,
+     "crm": "Impact measures",
+     "tier": "estimate"
+    }
+   ],
+   "service": "consulting"
+  },
+  "sec_need": {
+   "id": "sec_need",
+   "title": "Security need",
+   "fields": [
+    {
+     "key": "sec.services",
+     "label": "What do you need?",
+     "type": "multi",
+     "required": true,
+     "crm": "Security services",
+     "options": [
+      {
+       "v": "posture",
+       "l": "Security posture review"
+      },
+      {
+       "v": "vapt",
+       "l": "Scoping an authorised VAPT"
+      },
+      {
+       "v": "cloud",
+       "l": "Cloud security review"
+      },
+      {
+       "v": "ai_app",
+       "l": "AI application security review"
+      },
+      {
+       "v": "compliance",
+       "l": "Compliance readiness"
+      },
+      {
+       "v": "remediation",
+       "l": "Remediation planning"
+      },
+      {
+       "v": "monitoring",
+       "l": "Defensive monitoring advice"
+      },
+      {
+       "v": "incident",
+       "l": "We have an active incident"
+      }
+     ],
+     "informs": "Engagement type",
+     "tier": "essential"
+    },
+    {
+     "key": "sec.reason",
+     "label": "What's prompting this?",
+     "type": "textarea",
+     "required": true,
+     "max": 1500,
+     "crm": "Business reason",
+     "tier": "essential"
+    },
+    {
+     "key": "sec.incident_notice",
+     "label": "",
+     "type": "notice",
+     "notice": "We'll flag this for priority review. This form isn't monitored around the clock, so we can't promise an immediate response. If you need emergency help now, contact your incident response provider or the relevant authority as well.",
+     "when": {
+      "f": "sec.services",
+      "has": [
+       "incident"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "sec.incident_impact",
+     "label": "Broadly, what is affected?",
+     "type": "textarea",
+     "required": true,
+     "max": 800,
+     "crm": "Incident impact (broad)",
+     "help": "A short description only — no logs, indicators or system details here.",
+     "when": {
+      "f": "sec.services",
+      "has": [
+       "incident"
+      ]
+     },
+     "tier": "essential"
+    },
+    {
+     "key": "sec.callback",
+     "label": "Best number and time to call you back",
+     "type": "text",
+     "required": true,
+     "max": 120,
+     "crm": "Callback",
+     "when": {
+      "f": "sec.services",
+      "has": [
+       "incident"
+      ]
+     },
+     "tier": "essential"
+    }
+   ],
+   "service": "cybersecurity"
+  },
+  "sec_scope": {
+   "id": "sec_scope",
+   "title": "Scope at a high level",
+   "fields": [
+    {
+     "key": "sec.assets",
+     "label": "What kind of systems are in scope?",
+     "type": "multi",
+     "required": true,
+     "crm": "Asset categories",
+     "options": [
+      {
+       "v": "web",
+       "l": "Web application"
+      },
+      {
+       "v": "api",
+       "l": "API"
+      },
+      {
+       "v": "mobile",
+       "l": "Mobile app"
+      },
+      {
+       "v": "cloud",
+       "l": "Cloud environment"
+      },
+      {
+       "v": "network",
+       "l": "Internal network"
+      },
+      {
+       "v": "endpoints",
+       "l": "Endpoints / devices"
+      },
+      {
+       "v": "ai",
+       "l": "AI system"
+      },
+      {
+       "v": "other",
+       "l": "Other"
+      }
+     ],
+     "informs": "Effort band",
+     "tier": "essential"
+    },
+    {
+     "key": "sec.size",
+     "label": "Approximate count or size",
+     "type": "text",
+     "max": 200,
+     "crm": "Approximate size",
+     "help": "For example: 2 web apps, about 40 API endpoints",
+     "tier": "estimate"
+    },
+    {
+     "key": "sec.environment",
+     "label": "Environment",
+     "type": "single",
+     "crm": "Environment",
+     "options": [
+      {
+       "v": "staging",
+       "l": "Staging"
+      },
+      {
+       "v": "production",
+       "l": "Production"
+      },
+      {
+       "v": "both",
+       "l": "Both"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "sec.windows",
+     "label": "Preferred service windows",
+     "type": "text",
+     "max": 200,
+     "advanced": true,
+     "crm": "Service windows",
+     "tier": "estimate"
+    },
+    {
+     "key": "sec.downtime",
+     "label": "How sensitive are these systems to disruption?",
+     "type": "single",
+     "crm": "Downtime sensitivity",
+     "options": [
+      {
+       "v": "low",
+       "l": "Low"
+      },
+      {
+       "v": "medium",
+       "l": "Medium"
+      },
+      {
+       "v": "high",
+       "l": "High"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "sec.reporting",
+     "label": "Reporting you need",
+     "type": "multi",
+     "crm": "Reporting",
+     "options": [
+      {
+       "v": "exec",
+       "l": "Executive summary"
+      },
+      {
+       "v": "technical",
+       "l": "Technical report"
+      },
+      {
+       "v": "retest",
+       "l": "Retest"
+      },
+      {
+       "v": "remediation",
+       "l": "Remediation support"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "sec.compliance",
+     "label": "Standards you need to meet, if known",
+     "type": "text",
+     "max": 300,
+     "crm": "Compliance expectations",
+     "tier": "estimate"
+    },
+    {
+     "key": "sec.scope_notice",
+     "label": "",
+     "type": "notice",
+     "notice": "Please don't share target lists, IP addresses, credentials, keys, logs, vulnerability details or network diagrams in this form. We'll arrange a secure channel if they're needed later.",
+     "tier": "estimate"
+    }
+   ],
+   "service": "cybersecurity",
+   "when": {
+    "f": "sec.services",
+    "has": [
+     "posture",
+     "vapt",
+     "cloud",
+     "ai_app",
+     "compliance",
+     "remediation",
+     "monitoring"
+    ]
+   }
+  },
+  "sec_authority": {
+   "id": "sec_authority",
+   "title": "Authority",
+   "fields": [
+    {
+     "key": "sec.authority",
+     "label": "Who owns the systems?",
+     "type": "single",
+     "required": true,
+     "crm": "Authority (client-stated)",
+     "options": [
+      {
+       "v": "own",
+       "l": "We own them"
+      },
+      {
+       "v": "signoff",
+       "l": "A third party owns them; I can arrange written sign-off"
+      },
+      {
+       "v": "hosted",
+       "l": "They're hosted by a provider whose rules apply"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "informs": "Authority verification before any assessment",
+     "tier": "essential"
+    },
+    {
+     "key": "sec.contact",
+     "label": "Responsible security contact (name or role)",
+     "type": "text",
+     "max": 200,
+     "crm": "Security contact",
+     "tier": "estimate"
+    },
+    {
+     "key": "sec.authority_notice",
+     "label": "",
+     "type": "notice",
+     "notice": "This form only collects requirements. We won't scan, connect to or test any system until a written scope, proof of ownership and rules of engagement are agreed and signed.",
+     "tier": "estimate"
+    }
+   ],
+   "service": "cybersecurity",
+   "when": {
+    "f": "sec.services",
+    "has": [
+     "posture",
+     "vapt",
+     "cloud",
+     "ai_app",
+     "compliance",
+     "remediation",
+     "monitoring"
+    ]
+   }
+  },
+  "cloud_goal": {
+   "id": "cloud_goal",
+   "title": "Cloud outcome",
+   "fields": [
+    {
+     "key": "cloud.outcome",
+     "label": "What outcome do you want?",
+     "type": "textarea",
+     "required": true,
+     "min": 10,
+     "max": 1500,
+     "crm": "Desired outcome",
+     "tier": "essential"
+    },
+    {
+     "key": "cloud.services",
+     "label": "Which services?",
+     "type": "multi",
+     "required": true,
+     "crm": "Service types",
+     "options": [
+      {
+       "v": "setup",
+       "l": "New setup"
+      },
+      {
+       "v": "migration",
+       "l": "Migration"
+      },
+      {
+       "v": "cicd",
+       "l": "Deployment automation (CI/CD)"
+      },
+      {
+       "v": "reliability",
+       "l": "Reliability and monitoring"
+      },
+      {
+       "v": "cost",
+       "l": "Cost optimisation"
+      },
+      {
+       "v": "backup",
+       "l": "Backups and recovery"
+      },
+      {
+       "v": "hardening",
+       "l": "Security hardening"
+      },
+      {
+       "v": "managed",
+       "l": "Ongoing management"
+      }
+     ],
+     "informs": "Work packages",
+     "tier": "essential"
+    }
+   ],
+   "service": "cloud_devops"
+  },
+  "cloud_current": {
+   "id": "cloud_current",
+   "title": "Current setup",
+   "fields": [
+    {
+     "key": "cloud.provider",
+     "label": "Current provider",
+     "type": "single",
+     "crm": "Current provider",
+     "options": [
+      {
+       "v": "aws",
+       "l": "AWS"
+      },
+      {
+       "v": "azure",
+       "l": "Azure"
+      },
+      {
+       "v": "gcp",
+       "l": "Google Cloud"
+      },
+      {
+       "v": "shared",
+       "l": "Shared hosting"
+      },
+      {
+       "v": "vps",
+       "l": "Other VPS"
+      },
+      {
+       "v": "onprem",
+       "l": "On-premises"
+      },
+      {
+       "v": "none",
+       "l": "None yet"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.account_owner",
+     "label": "Who owns the cloud account?",
+     "type": "single",
+     "crm": "Account ownership",
+     "options": [
+      {
+       "v": "us",
+       "l": "We do"
+      },
+      {
+       "v": "vendor",
+       "l": "A vendor or agency"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.preferred",
+     "label": "Preferred provider",
+     "type": "single",
+     "crm": "Preferred provider",
+     "options": [
+      {
+       "v": "recommend",
+       "l": "Recommend"
+      },
+      {
+       "v": "aws",
+       "l": "AWS"
+      },
+      {
+       "v": "azure",
+       "l": "Azure"
+      },
+      {
+       "v": "gcp",
+       "l": "Google Cloud"
+      },
+      {
+       "v": "other",
+       "l": "Other"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.workloads",
+     "label": "Approximate workloads and environments",
+     "type": "text",
+     "max": 300,
+     "crm": "Workloads",
+     "help": "For example: 3 web apps and 1 database across staging and production",
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.stack",
+     "label": "Runtimes and databases",
+     "type": "text",
+     "max": 300,
+     "advanced": true,
+     "crm": "Runtimes / databases",
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.regions",
+     "label": "Regions and expected traffic",
+     "type": "text",
+     "max": 300,
+     "advanced": true,
+     "crm": "Regions / traffic",
+     "tier": "estimate"
+    }
+   ],
+   "service": "cloud_devops"
+  },
+  "cloud_delivery": {
+   "id": "cloud_delivery",
+   "title": "Deployments",
+   "fields": [
+    {
+     "key": "cloud.release_method",
+     "label": "How do you release today?",
+     "type": "text",
+     "max": 300,
+     "crm": "Current release method",
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.repo",
+     "label": "Code repository",
+     "type": "single",
+     "crm": "Repository platform",
+     "options": [
+      {
+       "v": "github",
+       "l": "GitHub"
+      },
+      {
+       "v": "gitlab",
+       "l": "GitLab"
+      },
+      {
+       "v": "bitbucket",
+       "l": "Bitbucket"
+      },
+      {
+       "v": "azure",
+       "l": "Azure DevOps"
+      },
+      {
+       "v": "other",
+       "l": "Other"
+      },
+      {
+       "v": "none",
+       "l": "None"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.frequency",
+     "label": "How often do you release?",
+     "type": "single",
+     "crm": "Release frequency",
+     "options": [
+      {
+       "v": "daily",
+       "l": "Daily"
+      },
+      {
+       "v": "weekly",
+       "l": "Weekly"
+      },
+      {
+       "v": "monthly",
+       "l": "Monthly"
+      },
+      {
+       "v": "rarely",
+       "l": "Rarely"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.iac",
+     "label": "Infrastructure as code?",
+     "type": "single",
+     "advanced": true,
+     "crm": "Infrastructure as code",
+     "options": [
+      {
+       "v": "yes",
+       "l": "We use it"
+      },
+      {
+       "v": "want",
+       "l": "We'd like it"
+      },
+      {
+       "v": "no",
+       "l": "No"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.containers",
+     "label": "Containers or Kubernetes?",
+     "type": "single",
+     "advanced": true,
+     "crm": "Containers",
+     "options": [
+      {
+       "v": "yes",
+       "l": "Yes"
+      },
+      {
+       "v": "no",
+       "l": "No"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.approver",
+     "label": "Who approves production releases?",
+     "type": "text",
+     "max": 120,
+     "advanced": true,
+     "crm": "Release approver",
+     "tier": "estimate"
+    }
+   ],
+   "service": "cloud_devops",
+   "when": {
+    "f": "cloud.services",
+    "has": [
+     "cicd"
+    ]
+   }
+  },
+  "cloud_migration": {
+   "id": "cloud_migration",
+   "title": "Migration",
+   "fields": [
+    {
+     "key": "cloud.mig_source",
+     "label": "Moving from",
+     "type": "text",
+     "required": true,
+     "max": 200,
+     "crm": "Migration source",
+     "tier": "essential"
+    },
+    {
+     "key": "cloud.mig_destination",
+     "label": "Moving to",
+     "type": "text",
+     "max": 200,
+     "crm": "Migration destination",
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.mig_size",
+     "label": "Rough workload count and data size",
+     "type": "text",
+     "max": 200,
+     "crm": "Migration size",
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.mig_downtime",
+     "label": "Acceptable downtime",
+     "type": "single",
+     "crm": "Downtime tolerance",
+     "options": [
+      {
+       "v": "none",
+       "l": "None"
+      },
+      {
+       "v": "minutes",
+       "l": "Minutes"
+      },
+      {
+       "v": "hours",
+       "l": "A few hours"
+      },
+      {
+       "v": "weekend",
+       "l": "A weekend"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.mig_window",
+     "label": "Target cut-over window",
+     "type": "text",
+     "max": 200,
+     "advanced": true,
+     "crm": "Cut-over window",
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.mig_rollback",
+     "label": "Testing and rollback expectations",
+     "type": "textarea",
+     "max": 1000,
+     "advanced": true,
+     "crm": "Testing / rollback",
+     "tier": "estimate"
+    }
+   ],
+   "service": "cloud_devops",
+   "when": {
+    "f": "cloud.services",
+    "has": [
+     "migration"
+    ]
+   }
+  },
+  "cloud_ops": {
+   "id": "cloud_ops",
+   "title": "Running it",
+   "fields": [
+    {
+     "key": "cloud.recovery_time",
+     "label": "If something fails, how long could you be offline?",
+     "type": "single",
+     "crm": "Acceptable downtime (RTO)",
+     "options": [
+      {
+       "v": "minutes",
+       "l": "Minutes"
+      },
+      {
+       "v": "hours",
+       "l": "Hours"
+      },
+      {
+       "v": "day",
+       "l": "About a day"
+      },
+      {
+       "v": "longer",
+       "l": "Longer"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.data_loss",
+     "label": "How much recent data could you afford to lose?",
+     "type": "single",
+     "crm": "Acceptable data loss (RPO)",
+     "options": [
+      {
+       "v": "none",
+       "l": "None"
+      },
+      {
+       "v": "minutes",
+       "l": "Minutes"
+      },
+      {
+       "v": "hours",
+       "l": "Hours"
+      },
+      {
+       "v": "day",
+       "l": "A day"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.support_hours",
+     "label": "Support hours",
+     "type": "single",
+     "crm": "Support hours",
+     "options": [
+      {
+       "v": "business",
+       "l": "Business hours"
+      },
+      {
+       "v": "extended",
+       "l": "Extended hours"
+      },
+      {
+       "v": "247",
+       "l": "24/7"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.spend",
+     "label": "Current monthly cloud spend, if known",
+     "type": "text",
+     "max": 120,
+     "crm": "Current spend",
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.handover",
+     "label": "After setup",
+     "type": "single",
+     "crm": "Operating model",
+     "options": [
+      {
+       "v": "client",
+       "l": "We'll run it ourselves"
+      },
+      {
+       "v": "managed",
+       "l": "CoreDhristi manages it"
+      },
+      {
+       "v": "mixed",
+       "l": "Shared"
+      },
+      {
+       "v": "not_sure",
+       "l": "Not sure"
+      }
+     ],
+     "informs": "Managed-service line item",
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.compliance",
+     "label": "Residency or compliance requirements",
+     "type": "text",
+     "max": 300,
+     "advanced": true,
+     "crm": "Residency / compliance",
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.monitoring_owner",
+     "label": "Who receives alerts today?",
+     "type": "text",
+     "max": 200,
+     "advanced": true,
+     "crm": "Alert owner",
+     "tier": "estimate"
+    },
+    {
+     "key": "cloud.secrets_notice",
+     "label": "",
+     "type": "notice",
+     "notice": "Please don't share passwords, cloud keys, repository tokens or other secrets here.",
+     "tier": "estimate"
+    }
+   ],
+   "service": "cloud_devops"
+  },
+  "help_goal": {
+   "id": "help_goal",
+   "title": "Tell us what you're trying to do",
+   "fields": [
+    {
+     "key": "help.goal",
+     "label": "What are you trying to achieve?",
+     "type": "textarea",
+     "required": true,
+     "min": 10,
+     "max": 2000,
+     "crm": "Goal",
+     "tier": "essential"
+    },
+    {
+     "key": "help.current",
+     "label": "What do you use today?",
+     "type": "text",
+     "max": 300,
+     "crm": "Current tools",
+     "tier": "estimate"
+    },
+    {
+     "key": "help.areas",
+     "label": "Anything you're already considering?",
+     "type": "multi",
+     "crm": "Areas of interest",
+     "options": [
+      {
+       "v": "website",
+       "l": "Website"
+      },
+      {
+       "v": "crm",
+       "l": "CRM"
+      },
+      {
+       "v": "automation",
+       "l": "AI automation"
+      },
+      {
+       "v": "advice",
+       "l": "Advice"
+      },
+      {
+       "v": "security",
+       "l": "Security"
+      },
+      {
+       "v": "cloud",
+       "l": "Cloud"
+      }
+     ],
+     "tier": "estimate"
+    }
+   ],
+   "service": "help"
+  },
+  "contact": {
+   "id": "contact",
+   "title": "About you",
+   "fields": [
+    {
+     "key": "contact.name",
+     "label": "Full name",
+     "type": "text",
+     "required": true,
+     "min": 2,
+     "max": 120,
+     "crm": "Name",
+     "tier": "essential"
+    },
+    {
+     "key": "contact.email",
+     "label": "Work email",
+     "type": "email",
+     "required": true,
+     "max": 254,
+     "crm": "Email",
+     "tier": "essential"
+    },
+    {
+     "key": "contact.org_type",
+     "label": "Are you contacting us for a company?",
+     "type": "single",
+     "required": true,
+     "crm": "Organisation type",
+     "options": [
+      {
+       "v": "company",
+       "l": "Yes, a company"
+      },
+      {
+       "v": "individual",
+       "l": "I'm an individual or founder, pre-launch"
+      }
+     ],
+     "tier": "essential"
+    },
+    {
+     "key": "contact.company",
+     "label": "Company name",
+     "type": "text",
+     "required": true,
+     "max": 140,
+     "crm": "Company",
+     "when": {
+      "f": "contact.org_type",
+      "in": [
+       "company"
+      ]
+     },
+     "tier": "essential"
+    },
+    {
+     "key": "contact.position",
+     "label": "Your role",
+     "type": "text",
+     "max": 120,
+     "crm": "Role",
+     "tier": "estimate"
+    },
+    {
+     "key": "contact.phone",
+     "label": "Phone or WhatsApp number, with country code",
+     "type": "tel",
+     "max": 20,
+     "pattern": "e164",
+     "crm": "Phone",
+     "help": "For example: +971 50 123 4567",
+     "tier": "estimate"
+    },
+    {
+     "key": "contact.preference",
+     "label": "How should we contact you?",
+     "type": "single",
+     "crm": "Contact preference",
+     "options": [
+      {
+       "v": "email",
+       "l": "Email"
+      },
+      {
+       "v": "phone",
+       "l": "Phone call"
+      },
+      {
+       "v": "whatsapp",
+       "l": "WhatsApp"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "contact.whatsapp_ok",
+     "label": "You may contact me on WhatsApp about this request",
+     "type": "ack",
+     "crm": "WhatsApp permission (this request)",
+     "when": {
+      "f": "contact.preference",
+      "in": [
+       "whatsapp"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "contact.website",
+     "label": "Company website",
+     "type": "url",
+     "max": 200,
+     "crm": "Website",
+     "tier": "estimate"
+    },
+    {
+     "key": "contact.industry",
+     "label": "Industry",
+     "type": "text",
+     "max": 120,
+     "crm": "Industry",
+     "tier": "estimate"
+    },
+    {
+     "key": "contact.region",
+     "label": "Country or region",
+     "type": "text",
+     "max": 120,
+     "crm": "Region",
+     "tier": "estimate"
+    },
+    {
+     "key": "contact.timezone",
+     "label": "Time zone",
+     "type": "text",
+     "max": 64,
+     "advanced": true,
+     "crm": "Time zone",
+     "tier": "estimate"
+    }
+   ]
+  },
+  "budget": {
+   "id": "budget",
+   "title": "Budget and timing",
+   "fields": [
+    {
+     "key": "budget.currency",
+     "label": "Currency",
+     "type": "select",
+     "required": true,
+     "crm": "Currency",
+     "options": [
+      {
+       "v": "USD",
+       "l": "USD"
+      },
+      {
+       "v": "AED",
+       "l": "AED"
+      },
+      {
+       "v": "SAR",
+       "l": "SAR"
+      },
+      {
+       "v": "OMR",
+       "l": "OMR"
+      },
+      {
+       "v": "QAR",
+       "l": "QAR"
+      },
+      {
+       "v": "KWD",
+       "l": "KWD"
+      },
+      {
+       "v": "BHD",
+       "l": "BHD"
+      },
+      {
+       "v": "INR",
+       "l": "INR"
+      },
+      {
+       "v": "EUR",
+       "l": "EUR"
+      },
+      {
+       "v": "GBP",
+       "l": "GBP"
+      }
+     ],
+     "default": "USD",
+     "tier": "essential"
+    },
+    {
+     "key": "budget.impl_mode",
+     "label": "Budget for this project",
+     "type": "single",
+     "required": true,
+     "crm": "Project budget",
+     "options": [
+      {
+       "v": "range",
+       "l": "I have a range"
+      },
+      {
+       "v": "tbd",
+       "l": "To be discussed"
+      }
+     ],
+     "tier": "essential"
+    },
+    {
+     "key": "budget.impl_min",
+     "label": "From",
+     "type": "number",
+     "min": 0,
+     "max": 100000000,
+     "crm": "Project budget from",
+     "when": {
+      "f": "budget.impl_mode",
+      "in": [
+       "range"
+      ]
+     },
+     "required": true,
+     "tier": "essential"
+    },
+    {
+     "key": "budget.impl_max",
+     "label": "To",
+     "type": "number",
+     "min": 0,
+     "max": 100000000,
+     "crm": "Project budget to",
+     "when": {
+      "f": "budget.impl_mode",
+      "in": [
+       "range"
+      ]
+     },
+     "required": true,
+     "gte": "budget.impl_min",
+     "tier": "essential"
+    },
+    {
+     "key": "budget.rec_mode",
+     "label": "Monthly running budget (hosting, platforms, AI usage, support)",
+     "type": "single",
+     "crm": "Monthly running budget",
+     "options": [
+      {
+       "v": "range",
+       "l": "I have a range"
+      },
+      {
+       "v": "tbd",
+       "l": "To be discussed"
+      },
+      {
+       "v": "na",
+       "l": "Not applicable"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "budget.rec_min",
+     "label": "From (per month)",
+     "type": "number",
+     "min": 0,
+     "max": 10000000,
+     "crm": "Monthly from",
+     "when": {
+      "f": "budget.rec_mode",
+      "in": [
+       "range"
+      ]
+     },
+     "required": true,
+     "tier": "essential"
+    },
+    {
+     "key": "budget.rec_max",
+     "label": "To (per month)",
+     "type": "number",
+     "min": 0,
+     "max": 10000000,
+     "crm": "Monthly to",
+     "when": {
+      "f": "budget.rec_mode",
+      "in": [
+       "range"
+      ]
+     },
+     "required": true,
+     "gte": "budget.rec_min",
+     "tier": "essential"
+    },
+    {
+     "key": "timeline.launch",
+     "label": "Target date",
+     "type": "date",
+     "crm": "Target date",
+     "tier": "estimate"
+    },
+    {
+     "key": "timeline.urgency",
+     "label": "How urgent is it?",
+     "type": "single",
+     "crm": "Urgency",
+     "options": [
+      {
+       "v": "flexible",
+       "l": "Flexible"
+      },
+      {
+       "v": "quarter",
+       "l": "Within 3 months"
+      },
+      {
+       "v": "month",
+       "l": "Within a month"
+      },
+      {
+       "v": "urgent",
+       "l": "Urgent"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "success.criteria",
+     "label": "What would make this a success?",
+     "type": "textarea",
+     "max": 1500,
+     "crm": "Success criteria",
+     "tier": "estimate"
+    },
+    {
+     "key": "decision.owner",
+     "label": "Who makes the final decision?",
+     "type": "single",
+     "crm": "Decision owner",
+     "options": [
+      {
+       "v": "me",
+       "l": "I do"
+      },
+      {
+       "v": "other",
+       "l": "Someone else"
+      },
+      {
+       "v": "group",
+       "l": "A group or committee"
+      }
+     ],
+     "tier": "estimate"
+    },
+    {
+     "key": "decision.owner_detail",
+     "label": "Their role",
+     "type": "text",
+     "max": 120,
+     "crm": "Decision owner role",
+     "when": {
+      "f": "decision.owner",
+      "in": [
+       "other",
+       "group"
+      ]
+     },
+     "tier": "estimate"
+    },
+    {
+     "key": "notes.extra",
+     "label": "Anything else we should know?",
+     "type": "textarea",
+     "max": 3000,
+     "crm": "Additional notes",
+     "tier": "estimate"
+    }
+   ]
+  }
+ },
+ "uploads": {
+  "categories": [
+   {
+    "id": "logo",
+    "label": "Logo",
+    "kinds": [
+     "image"
+    ]
+   },
+   {
+    "id": "image",
+    "label": "Images",
+    "kinds": [
+     "image"
+    ]
+   },
+   {
+    "id": "video",
+    "label": "Video",
+    "kinds": [
+     "video"
+    ]
+   },
+   {
+    "id": "document",
+    "label": "Documents (PDF)",
+    "kinds": [
+     "pdf"
+    ]
+   }
+  ],
+  "kinds": {
+   "image": {
+    "ext": [
+     "png",
+     "jpg",
+     "jpeg",
+     "webp"
+    ],
+    "mime": [
+     "image/png",
+     "image/jpeg",
+     "image/webp"
+    ],
+    "maxBytes": 15728640
+   },
+   "video": {
+    "ext": [
+     "mp4"
+    ],
+    "mime": [
+     "video/mp4"
+    ],
+    "maxBytes": 262144000
+   },
+   "pdf": {
+    "ext": [
+     "pdf"
+    ],
+    "mime": [
+     "application/pdf"
+    ],
+    "maxBytes": 20971520
+   }
+  },
+  "maxFiles": 12,
+  "maxTotalBytes": 419430400,
+  "chunkBytes": 4194304,
+  "maxLinks": 10,
+  "note": "Server values in config/cored.php (requirements.uploads) are authoritative; these mirror the defaults for the UI."
+ },
+ "statuses": [
+  {
+   "v": "new",
+   "l": "New"
+  },
+  {
+   "v": "in_review",
+   "l": "In review"
+  },
+  {
+   "v": "waiting",
+   "l": "Waiting on client"
+  },
+  {
+   "v": "quoted",
+   "l": "Quoted"
+  },
+  {
+   "v": "closed",
+   "l": "Closed"
+  }
+ ]
+}
