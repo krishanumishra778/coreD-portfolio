@@ -7,6 +7,8 @@ Creates two synthetic restricted users (roles 'QA requirements viewer' / 'QA no 
 """
 import os, re, subprocess, sys, requests
 
+import utils.transport
+import utils.session
 BASE = os.environ.get("BASE", "http://127.0.0.1:8088").rstrip("/")
 MYSQL = os.environ.get("MYSQL", "mysql -ukrayin -pkrayinpw krayin")
 ADMIN = (os.environ.get("ADMIN_EMAIL", "admin@example.com"), os.environ["ADMIN_PW"])

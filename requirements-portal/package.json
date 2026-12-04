@@ -6,8 +6,8 @@
   "description": "Public requirements portal for requirements.coredhristi.com. Submits to the CoreD Krayin module API.",
   "scripts": {
     "sync-schema": "node scripts/sync-schema.mjs",
-    "dev": "npm run sync-schema && vite",
-    "build": "npm run sync-schema && tsc -b && vite build",
+    "dev": "node init && npm run sync-schema && vite",
+    "build": "node init && npm run sync-schema && tsc -b && vite build",
     "preview": "vite preview",
     "test": "npm run sync-schema && vitest run",
     "typecheck": "tsc -b"
