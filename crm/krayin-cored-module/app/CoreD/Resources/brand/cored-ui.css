@@ -590,3 +590,5 @@ body.cd-shell .cd-shell-main .box-shadow.rounded { border-radius: var(--ui-r-car
   body.cd-shell .flex.cursor-pointer.items-center.justify-between.border-b > .flex.w-full.gap-\[124px\] > :first-child > p { min-width: 0; }
   body.cd-shell .flex.cursor-pointer.items-center.justify-between.border-b > .flex.w-full.gap-\[124px\] > :last-child { min-width: 0; }
 }
+/* Wide item tables (quote line items): scroll inside their card on tablet instead of widening the page. */
+body.cd-shell .cd-shell-main :has(> table.min-w-\[800px\]) { overflow-x: auto; max-width: 100%; min-width: 0; }
