@@ -14,30 +14,41 @@ use Webkul\Core\Menu\MenuItem;
  * How it hooks in: Krayin's pages open with <x-admin::layouts>, which Blade resolves to the view
  * admin::components.layouts.index in the package's `admin` view namespace (loadViewsFrom). Laravel lets an app put its
  * own copy of a package view in front of the package's (the same mechanism as resources/views/vendor/admin). We
- * prepend one directory to the `admin` namespace that holds a single file, components/layouts/index.blade.php, so
- * that frame is ours and every other admin view still resolves to Krayin's own file.
- * No upstream file is edited. The header reuses Krayin's own mega search (Ctrl+K), quick create, notifications and
- * dropdown components unchanged.
+ * prepend small directories ("override sets", see OVERRIDES) to the `admin` namespace: the frame, plus one set per
+ * redesigned screen. Every other admin view still resolves to Krayin's own file. No upstream file is edited. The
+ * header reuses Krayin's own mega search (Ctrl+K), quick create, notifications and dropdown components unchanged.
  *
- * Safety: the override is only registered when the two upstream files it replaces are byte-identical to the reviewed
- * Krayin 2.2.8 copies. After a Krayin upgrade that changes them, the CRM falls back to the stock frame by itself.
+ * Safety: a set is only registered when the upstream files it replaces are byte-identical to the reviewed Krayin 2.2.8
+ * copies. After a Krayin upgrade that changes one, that screen falls back to Krayin's own view by itself.
  */
 class AdminShell
 {
-    /** md5 of the Krayin 2.2.8 files (under Admin/src/Resources/views/components/layouts) that the shell replaces. */
-    public const REVIEWED = [
-        'index.blade.php' => '7c2dc11ea5e4c7c215bd5a862dc039c2',
-        'header/index.blade.php' => '85d0fc5b39b6fbfe69182c27e776aca3',
+    /**
+     * Override sets. Each set is a directory under Resources/views/shell/override/<set>/ laid out like Krayin's admin
+     * views (packages/Webkul/Admin/src/Resources/views). A set is only applied when every upstream file it lists is
+     * byte-identical to the Krayin 2.2.8 copy it was reviewed against (md5 below); otherwise that set is skipped and
+     * Krayin's own view is used. "frame" is required: without it nothing is applied. Paths listed without an override
+     * file are guards only (files the override depends on, e.g. the stock header the frame replaces).
+     */
+    public const OVERRIDES = [
+        'frame' => [
+            'components/layouts/index.blade.php' => '7c2dc11ea5e4c7c215bd5a862dc039c2',
+            'components/layouts/header/index.blade.php' => '85d0fc5b39b6fbfe69182c27e776aca3',
+        ],
     ];
 
     private static ?bool $active = null;
 
     private static string $reason = 'not registered';
 
-    /** Called once all providers have booted (Krayin's component path must already exist). */
+    /** @var array<string, string> set => 'active' or the reason it was skipped */
+    private static array $sets = [];
+
+    /** Called once all providers have booted (Krayin's admin views must already be registered). */
     public static function register(): void
     {
         self::$active = false;
+        self::$sets = [];
 
         if (! config('cored.shell.enabled', true)) {
             self::$reason = 'disabled by CORED_SHELL=false';
@@ -45,38 +56,74 @@ class AdminShell
             return;
         }
 
-        $entry = collect(Blade::getAnonymousComponentPaths())->firstWhere('prefix', 'admin');
+        $root = self::upstreamRoot();
 
-        if (! $entry) {
-            self::$reason = "Krayin's admin component path is not registered";
+        if (! $root) {
+            self::$reason = "Krayin's admin views are not registered";
 
             return;
         }
 
-        foreach (self::REVIEWED as $file => $md5) {
-            $path = $entry['path'].'/layouts/'.$file;
+        $finder = View::getFinder();
+        $base = dirname(__DIR__).'/Resources/views/shell/override';
+        $apply = [];
 
-            if (! is_file($path) || md5_file($path) !== $md5) {
-                self::$reason = "upstream layouts/$file differs from the reviewed Krayin 2.2.8 copy";
+        foreach (self::OVERRIDES as $set => $files) {
+            self::$sets[$set] = 'active';
+
+            foreach ($files as $file => $md5) {
+                $path = $root.'/'.$file;
+
+                if (! is_file($path) || md5_file($path) !== $md5) {
+                    self::$sets[$set] = "upstream $file differs from the reviewed Krayin 2.2.8 copy";
+
+                    break;
+                }
+
+                // Someone else already overrides this view (e.g. resources/views/vendor/admin/...): leave theirs.
+                if (is_file("$base/$set/$file")) {
+                    $view = 'admin::'.str_replace('/', '.', substr($file, 0, -strlen('.blade.php')));
+
+                    if (realpath($finder->find($view)) !== realpath($path)) {
+                        self::$sets[$set] = "$view is already overridden elsewhere";
+
+                        break;
+                    }
+                }
+            }
+
+            if (self::$sets[$set] === 'active') {
+                $apply[] = "$base/$set";
+            } elseif ($set === 'frame') {
+                self::$reason = self::$sets[$set];
 
                 return;
             }
         }
 
-        // Someone already overrides the frame (e.g. resources/views/vendor/admin/...): leave theirs in place.
-        $resolved = realpath(View::getFinder()->find('admin::components.layouts.index'));
-
-        if ($resolved !== realpath($entry['path'].'/layouts/index.blade.php')) {
-            self::$reason = 'admin::components.layouts.index is already overridden by '.basename(dirname($resolved, 3));
-
-            return;
+        // prependNamespace puts each directory first, so add them in reverse to keep the declared order.
+        foreach (array_reverse($apply) as $dir) {
+            View::prependNamespace('admin', $dir);
         }
 
-        View::prependNamespace('admin', dirname(__DIR__).'/Resources/views/shell/override');
-        View::getFinder()->flush();   // the lookup above is cached by the finder; forget it so ours is found
+        $finder->flush();   // the lookups above are cached by the finder; forget them so ours are found
 
         self::$active = true;
         self::$reason = 'active';
+    }
+
+    /** @return array<string, string> */
+    public static function sets(): array
+    {
+        return self::$sets;
+    }
+
+    /** Krayin's own admin views directory (packages/Webkul/Admin/src/Resources/views). */
+    public static function upstreamRoot(): ?string
+    {
+        $entry = collect(Blade::getAnonymousComponentPaths())->firstWhere('prefix', 'admin');
+
+        return $entry ? realpath(dirname($entry['path'])) ?: null : null;
     }
 
     public static function active(): bool
@@ -89,11 +136,6 @@ class AdminShell
         return self::$reason;
     }
 
-    /** Upstream component directory (for the audit command). */
-    public static function upstreamPath(): ?string
-    {
-        return collect(Blade::getAnonymousComponentPaths())->firstWhere('prefix', 'admin')['path'] ?? null;
-    }
 
     /**
      * Navigation groups for the signed-in user. Items come from Krayin's admin menu, which is already filtered by the

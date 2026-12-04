@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="{{ url('cored/brand/cored-crm.css') }}?v={{ $v }}">
 @if (\App\CoreD\Services\AdminShell::active())
     <link rel="stylesheet" href="{{ url('cored/brand/cored-shell.css') }}?v={{ substr((string) @md5_file($brandDir.'cored-shell.css'), 0, 8) }}">
+    <link rel="stylesheet" href="{{ url('cored/brand/cored-ui.css') }}?v={{ substr((string) @md5_file($brandDir.'cored-ui.css'), 0, 8) }}">
 @endif
 <link rel="icon" type="image/svg+xml" href="{{ url('cored/brand/favicon.svg') }}?v={{ $v }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ url('cored/brand/favicon-32.png') }}?v={{ $v }}">

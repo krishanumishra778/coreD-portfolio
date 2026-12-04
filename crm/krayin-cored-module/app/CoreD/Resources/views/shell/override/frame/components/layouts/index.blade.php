@@ -140,9 +140,8 @@
         >
             @php
                 /**
-                 * The bar is fixed, so the content below reserves space for it.
-                 * When it is switched off that reserve goes away too, otherwise
-                 * every page keeps a strip of dead space at the bottom.
+                 * CoreD: the footer label sits in the page flow after the content (upstream pins it to the
+                 * viewport bottom, which costs every screen ~70px of working height).
                  */
                 $showPoweredBy = (bool) core()->getConfigData('general.settings.footer.show');
             @endphp
@@ -151,7 +150,7 @@
                 <!-- Page Content Blade Component (full width: no sidebar gutter) -->
                 <main
                     id="cd-main"
-                    class="cd-shell-main min-w-0 px-4 {{ $showPoweredBy ? 'pb-[72px]' : 'pb-4' }} lg:px-6"
+                    class="cd-shell-main min-w-0 pb-6"
                     tabindex="-1"
                 >
                     {{ $slot }}
@@ -159,11 +158,9 @@
 
                 @if ($showPoweredBy)
                     <!-- Powered By -->
-                    <div class="fixed bottom-0 left-0 right-0 z-1">
-                        <div class="border-t bg-white py-5 text-center text-sm font-normal dark:border-gray-800 dark:bg-gray-900 dark:text-white max-md:py-3">
-                            <p>{!! core()->sanitizeHtml(core()->getConfigData('general.settings.footer.label')) !!}</p>
-                        </div>
-                    </div>
+                    <footer class="cd-shell-foot mt-auto">
+                        <p>{!! core()->sanitizeHtml(core()->getConfigData('general.settings.footer.label')) !!}</p>
+                    </footer>
                 @endif
             </div>
         </div>

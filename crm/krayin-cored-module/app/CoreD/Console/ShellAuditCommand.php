@@ -30,12 +30,16 @@ class ShellAuditCommand extends Command
     {
         $this->line('shell: '.(AdminShell::active() ? 'active' : 'inactive').' ('.AdminShell::reason().')');
 
-        $base = AdminShell::upstreamPath();
+        $root = AdminShell::upstreamRoot();
 
-        foreach (AdminShell::REVIEWED as $file => $md5) {
-            $path = $base ? $base.'/layouts/'.$file : null;
-            $actual = $path && is_file($path) ? md5_file($path) : 'missing';
-            $this->check("upstream layouts/$file matches reviewed Krayin 2.2.8 copy", $actual === $md5, $actual);
+        foreach (AdminShell::OVERRIDES as $set => $files) {
+            foreach ($files as $file => $md5) {
+                $path = $root ? $root.'/'.$file : null;
+                $actual = $path && is_file($path) ? md5_file($path) : 'missing';
+                $this->check("[$set] upstream $file matches reviewed Krayin 2.2.8 copy", $actual === $md5, $actual);
+            }
+
+            $this->line("  set $set: ".(AdminShell::sets()[$set] ?? 'not evaluated'));
         }
 
         // Requests below never persist a session.

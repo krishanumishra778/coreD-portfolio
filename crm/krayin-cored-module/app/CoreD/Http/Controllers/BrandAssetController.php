@@ -11,6 +11,7 @@ class BrandAssetController extends Controller
     private const FILES = [
         'cored-crm.css' => 'text/css; charset=UTF-8',
         'cored-shell.css' => 'text/css; charset=UTF-8',
+        'cored-ui.css' => 'text/css; charset=UTF-8',
         'logo-light.svg' => 'image/svg+xml',
         'logo-dark.svg' => 'image/svg+xml',
         'mark.svg' => 'image/svg+xml',

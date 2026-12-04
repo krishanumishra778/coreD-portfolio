@@ -1,0 +1,320 @@
+/*
+ * CoreDhristi CRM design system: shared look for every Krayin admin screen inside the CoreD shell.
+ *
+ * Source: CoreDhristi master handbook ch. 04–12 + 27 (tokens in docs/DESIGN-SYSTEM.md). Black navigation, off-white work
+ * surface (#F5F5F3), white cards with hairline borders, Inter, compact square controls, one restrained accent (amber, for
+ * "current"/"new" markers only). Loaded after cored-crm.css and only while App\CoreD\Services\AdminShell is active, so
+ * CORED_SHELL=false returns the previous theme untouched.
+ *
+ * How it applies: Krayin's markup is Tailwind utilities from a purged build. Shared parts (buttons, datagrid, forms,
+ * modal, drawer, tabs, shimmer, flash) are restyled here by their own classes; layout utilities are left alone.
+ * Everything is scoped to body.cd-shell (teleported dialogs live inside body too). New CoreD markup uses .cd-* classes
+ * (section "CoreD components") because Krayin's compiled Tailwind does not contain utilities it doesn't already use.
+ *
+ * Open owner decisions (handbook): control shape (--ui-r: 2px square proposal vs pill) and the accent colour.
+ */
+
+/* ============================================================== 1. Tokens */
+body.cd-shell {
+  --ui-canvas: #F5F5F3;          /* handbook off-white work surface */
+  --ui-surface: #FFFFFF;
+  --ui-sunken: #FAFAF8;          /* derived: table headers, quiet fills */
+  --ui-line: #D0D0CC;            /* handbook light border */
+  --ui-line-soft: #E6E6E2;       /* derived: row dividers inside cards */
+  --ui-ink: #111111;             /* handbook on-light ink */
+  --ui-ink-2: #363636;
+  --ui-muted: #545454;           /* handbook light muted */
+  --ui-faint: #767676;
+  --ui-focus: #767676;           /* handbook focus */
+  --ui-accent: #FFB734;          /* restrained accent: current / new markers only */
+  --ui-accent-ink: #7A4208;      /* accent as text on light (AA) */
+  --ui-accent-soft: #FFF4DC;
+  --ui-error: #A12626;           /* handbook error on light */
+  --ui-error-soft: #FBEDEC;
+  --ui-ok: #1F5F3A;              /* derived success */
+  --ui-ok-soft: #E8F2EC;
+  --ui-info-soft: #EEF0F6;
+  --ui-btn: #111111;             /* primary button fill */
+  --ui-btn-ink: #FFFFFF;
+  --ui-overlay: rgba(0, 0, 0, .48);
+  --ui-r: 2px;                   /* controls (handbook square-button proposal) */
+  --ui-r-card: 4px;              /* cards and panels */
+  --ui-shadow-pop: 0 12px 32px rgba(0, 0, 0, .14), 0 2px 6px rgba(0, 0, 0, .06);
+  --ui-h-control: 38px;          /* compact controls on desktop; 44px on touch (see breakpoints) */
+  --ui-t: 160ms cubic-bezier(.2, .7, .2, 1);
+  --brand-color: var(--ui-ink);
+}
+html.dark body.cd-shell {
+  --ui-canvas: #0B0B0B;
+  --ui-surface: #151515;
+  --ui-sunken: #111111;
+  --ui-line: #363636;            /* handbook dark border */
+  --ui-line-soft: #242424;
+  --ui-ink: #F5F5F3;
+  --ui-ink-2: #D0D0CC;
+  --ui-muted: #B8B8B8;           /* handbook dark muted */
+  --ui-faint: #8A8A86;
+  --ui-focus: #B8B8B8;
+  --ui-accent-ink: #FFB734;
+  --ui-accent-soft: rgba(255, 183, 52, .12);
+  --ui-error: #FFB4AB;           /* handbook error on dark */
+  --ui-error-soft: rgba(255, 180, 171, .1);
+  --ui-ok: #8FD3AA;
+  --ui-ok-soft: rgba(143, 211, 170, .1);
+  --ui-info-soft: rgba(255, 255, 255, .06);
+  --ui-btn: #F5F5F3;
+  --ui-btn-ink: #000000;
+  --ui-overlay: rgba(0, 0, 0, .64);
+  --ui-shadow-pop: 0 12px 32px rgba(0, 0, 0, .6);
+}
+
+/* ============================================================== 2. Base: canvas, type, neutral palette */
+body.cd-shell { background: var(--ui-canvas) !important; color: var(--ui-ink); font-size: 14px; -webkit-font-smoothing: antialiased; }
+body.cd-shell .cd-shell-canvas { background: var(--ui-canvas) !important; }
+.cd-shell-main { color: var(--ui-ink); }
+
+/* Krayin's neutral utilities -> CoreD neutrals (light and dark). Layout utilities are untouched. */
+.cd-shell .bg-white, .cd-shell .dark\:bg-gray-900:is(.dark *), .cd-shell .dark\:bg-gray-950:is(.dark *) { background-color: var(--ui-surface); }
+.cd-shell .bg-gray-50, .cd-shell .bg-gray-100, .cd-shell .bg-slate-50, .cd-shell .bg-slate-100 { background-color: var(--ui-sunken); }
+.cd-shell .text-black, .cd-shell .text-gray-900, .cd-shell .text-gray-800, .cd-shell .text-slate-800,
+.cd-shell .dark\:text-white:is(.dark *), .cd-shell .dark\:text-gray-300:is(.dark *) { color: var(--ui-ink); }
+.cd-shell .text-gray-700, .cd-shell .text-gray-600, .cd-shell .text-slate-600 { color: var(--ui-ink-2); }
+.cd-shell .text-gray-500, .cd-shell .text-gray-400, .cd-shell .text-slate-500, .cd-shell .dark\:text-gray-400:is(.dark *) { color: var(--ui-muted); }
+.cd-shell .border-gray-200, .cd-shell .border-gray-300, .cd-shell .border-slate-300,
+.cd-shell .dark\:border-gray-800:is(.dark *), .cd-shell .dark\:border-gray-700:is(.dark *) { border-color: var(--ui-line); }
+.cd-shell .border-b:not([class*="border-brandColor"]):not([class*="border-red"]) { border-bottom-color: var(--ui-line-soft); }
+.cd-shell .hover\:bg-gray-50:hover, .cd-shell .hover\:bg-gray-100:hover, .cd-shell .hover\:bg-gray-200:hover,
+.cd-shell .dark\:hover\:bg-gray-950:hover:is(.dark *), .cd-shell .dark\:hover\:bg-gray-800:hover:is(.dark *) { background-color: var(--ui-sunken); }
+.cd-shell .text-brandColor { color: var(--ui-ink); }
+.cd-shell a.text-brandColor, .cd-shell .text-brandColor a { text-decoration: underline; text-decoration-color: var(--ui-line); text-underline-offset: 3px; }
+.cd-shell a.text-brandColor:hover { text-decoration-color: currentColor; }
+.cd-shell .border-brandColor { border-color: var(--ui-ink); }
+.cd-shell .bg-brandColor { background-color: var(--ui-btn); border-color: var(--ui-btn); color: var(--ui-btn-ink); }
+.cd-shell .text-red-500, .cd-shell .text-red-600, .cd-shell .text-red-700 { color: var(--ui-error); }
+.cd-shell .\!border-red-600, .cd-shell .border-red-500, .cd-shell .border-red-600 { border-color: var(--ui-error) !important; }
+.cd-shell .text-green-500, .cd-shell .text-green-600, .cd-shell .text-green-700, .cd-shell .text-emerald-600 { color: var(--ui-ok); }
+
+/* Radii: square controls, lightly rounded panels. Avatars and dots (rounded-full) keep their shape. */
+.cd-shell-main .rounded, .cd-shell-main .rounded-md, .cd-shell .rounded-md:is(button, input, select, textarea, a) { border-radius: var(--ui-r); }
+.cd-shell-main .rounded-lg, .cd-shell-main .rounded-xl, .cd-shell-main .rounded-t-lg, .cd-shell-main .rounded-b-lg { border-radius: var(--ui-r-card); }
+
+/* Focus: one visible ring everywhere (handbook ch. 10: same feedback on focus as hover). */
+.cd-shell :is(a, button, input, select, textarea, summary, [tabindex], [role="button"]):focus-visible {
+  outline: 2px solid var(--ui-focus); outline-offset: 2px; box-shadow: none;
+}
+
+/* ============================================================== 3. Page header (Krayin's sticky title bar) */
+body.cd-shell .cd-shell-main .scroll-reactive-sticky.sticky {
+  top: 60px; margin: 0 calc(-1 * var(--cd-gutter, 24px)); padding: 14px var(--cd-gutter, 24px); border: 0; border-bottom: 1px solid transparent; border-radius: 0;
+  background: var(--ui-canvas); box-shadow: none; flex-wrap: wrap; gap: 12px 16px; transition: border-color var(--ui-t);
+}
+body.is-scrolling-down .cd-shell-main .scroll-reactive-sticky,
+html.cd-scrolled .cd-shell-main .scroll-reactive-sticky { border-bottom-color: var(--ui-line); }
+.cd-shell-main .scroll-reactive-sticky > :first-child { gap: 2px; min-width: 0; }
+.cd-shell-main .scroll-reactive-sticky .text-xl.font-bold,
+.cd-shell-main .scroll-reactive-sticky .text-xl { font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
+.cd-shell-main .scroll-reactive-sticky > :last-child { flex-wrap: wrap; justify-content: flex-end; }
+
+/* Pages without the sticky bar (dashboard, details, configuration) use .text-2xl / .text-xl titles at the top. */
+.cd-shell-main > .mb-5 > .grid > p.text-2xl, .cd-shell-main p.text-2xl.font-semibold { font-size: 28px; letter-spacing: -.025em; font-weight: 600; }
+
+/* Breadcrumbs (partials/breadcrumbs: nav > ol > li) become a quiet eyebrow line */
+.cd-shell-main nav > ol.flex.flex-wrap > li { font-size: 12.5px; color: var(--ui-muted); }
+.cd-shell-main nav > ol.flex.flex-wrap > li a { color: var(--ui-muted); text-decoration: none; }
+.cd-shell-main nav > ol.flex.flex-wrap > li a:hover { color: var(--ui-ink); text-decoration: underline; text-underline-offset: 3px; }
+.cd-shell-main nav > ol.flex.flex-wrap > li[aria-current="page"] { font-size: 12.5px; color: var(--ui-ink-2); }
+
+/* ============================================================== 4. Buttons */
+.cd-shell .primary-button, .cd-shell .secondary-button, .cd-shell .transparent-button {
+  min-height: var(--ui-h-control); padding: 0 14px; border-radius: var(--ui-r); font-size: 13.5px; font-weight: 600; letter-spacing: .005em;
+  gap: 8px; transition: background-color var(--ui-t), color var(--ui-t), border-color var(--ui-t); white-space: nowrap; text-decoration: none;
+}
+.cd-shell .primary-button { background: var(--ui-btn); border: 1px solid var(--ui-btn); color: var(--ui-btn-ink); opacity: 1; }
+.cd-shell .primary-button:hover, .cd-shell .primary-button:focus-visible { background: var(--ui-ink-2); border-color: var(--ui-ink-2); opacity: 1; }
+html.dark .cd-shell .primary-button:hover { background: #FFFFFF; border-color: #FFFFFF; }
+.cd-shell .primary-button::after { content: "\2192"; display: inline-block; font-weight: 400; transition: transform var(--ui-t); }
+.cd-shell .primary-button:has(> [class*="icon-"])::after, .cd-shell button.primary-button[type="submit"]::after,
+.cd-shell .primary-button.cd-no-arrow::after { content: none; }
+.cd-shell .primary-button:hover::after, .cd-shell .primary-button:focus-visible::after { transform: translateX(3px); }
+.cd-shell .secondary-button { background: var(--ui-surface); border: 1px solid var(--ui-ink); color: var(--ui-ink); }
+.cd-shell .secondary-button:hover, .cd-shell .secondary-button:focus-visible { background: var(--ui-ink); color: var(--ui-surface); }
+.cd-shell .transparent-button { border: 1px solid transparent; color: var(--ui-ink-2); background: transparent; }
+.cd-shell .transparent-button:hover, .cd-shell .transparent-button:focus-visible { background: var(--ui-sunken); border-color: var(--ui-line); }
+.cd-shell :is(.primary-button, .secondary-button, .transparent-button)[disabled],
+.cd-shell :is(.primary-button, .secondary-button, .transparent-button).cursor-not-allowed { opacity: .45; cursor: not-allowed; }
+
+/* Icon-only buttons (Krayin: span.icon-* with p-1.5 + hover bg) */
+.cd-shell-main span[class*="icon-"].cursor-pointer.rounded-md { border-radius: var(--ui-r); }
+
+/* ============================================================== 5. Cards and panels */
+.cd-shell .box-shadow, .cd-shell-main .rounded-lg.border.bg-white, .cd-shell-main .rounded-lg.bg-white,
+.cd-shell-main .rounded-md.border.bg-white {
+  background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-r-card); box-shadow: none;
+}
+.cd-shell-main .box-shadow { box-shadow: none; }
+/* Card titles used across dashboard, details and settings */
+.cd-shell-main .box-shadow p.text-base.font-semibold, .cd-shell-main .rounded-lg.border p.text-base.font-semibold,
+.cd-shell-main .box-shadow > div > p.text-base { font-size: 14px; font-weight: 600; letter-spacing: -.005em; color: var(--ui-ink); }
+
+/* Empty states (Krayin: image + grey "No data" text) */
+.cd-shell-main img[src*="empty"], .cd-shell-main img[src*="no-data"], .cd-shell-main img[src*="placeholder"] { opacity: .55; filter: grayscale(1); max-width: 96px; height: auto; }
+
+/* ============================================================== 6. Datagrid (lists) */
+.cd-shell-main .table-responsive { border-radius: var(--ui-r-card); border-color: var(--ui-line); }
+.cd-shell-main .table-responsive > .row:first-child,
+.cd-shell-main .table-responsive .row.bg-gray-50 {
+  min-height: 40px; padding-top: 8px; padding-bottom: 8px; background: var(--ui-sunken); color: var(--ui-muted);
+  font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; border-bottom-color: var(--ui-line);
+}
+.cd-shell-main .table-responsive > .row:first-child p, .cd-shell-main .table-responsive .row.bg-gray-50 p { color: inherit; }
+.cd-shell-main .table-responsive .row.py-4 { padding-top: 12px; padding-bottom: 12px; font-size: 14px; transition: background-color var(--ui-t); }
+.cd-shell-main .table-responsive .row.py-4:hover { background: var(--ui-sunken); }
+.cd-shell-main .table-responsive .row:last-child { border-bottom: 0; }
+.cd-shell-main .table-responsive [class*="icon-checkbox"] { color: var(--ui-faint); }
+.cd-shell-main .table-responsive .peer:checked + [class*="icon-checkbox"], .cd-shell-main .table-responsive .icon-checkbox-select { color: var(--ui-ink); }
+.cd-shell-main .table-responsive a { color: var(--ui-ink); font-weight: 500; }
+.cd-shell-main .table-responsive a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Row actions (icons at the end of a row) */
+.cd-shell-main .table-responsive .row .text-end [class*="icon-"],
+.cd-shell-main .table-responsive .row a[class*="icon-"], .cd-shell-main .table-responsive .row span[class*="icon-"].cursor-pointer {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--ui-r); color: var(--ui-muted); }
+.cd-shell-main .table-responsive .row a[class*="icon-"]:hover, .cd-shell-main .table-responsive .row span[class*="icon-"].cursor-pointer:hover { background: var(--ui-canvas); color: var(--ui-ink); }
+
+/* Toolbar: search, filter, per-page, pagination */
+.cd-shell-main .table-responsive ~ *, .cd-shell-main .mb-2.flex.items-center.justify-between { gap: 8px; }
+.cd-shell input[type="text"].min-h-\[39px\], .cd-shell .min-h-\[39px\] {
+  min-height: var(--ui-h-control); border-radius: var(--ui-r); border-color: var(--ui-line); background: var(--ui-surface); color: var(--ui-ink);
+}
+.cd-shell .min-h-\[39px\]:hover, .cd-shell .min-h-\[39px\]:focus, .cd-shell .min-h-\[39px\]:focus-within { border-color: var(--ui-faint); }
+.cd-shell-main button.rounded-md.border.px-3, .cd-shell-main div.rounded-md.border.px-3.py-2.text-center {
+  min-height: var(--ui-h-control); border-radius: var(--ui-r); border-color: var(--ui-line); color: var(--ui-ink-2); background: var(--ui-surface); }
+/* Filter button (Krayin: light-blue chip) */
+.cd-shell-main .bg-sky-100.text-sky-600, .cd-shell-main .dark\:bg-brandColor:is(.dark *) {
+  min-height: var(--ui-h-control); display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r); background: var(--ui-surface); color: var(--ui-ink); font-weight: 600; }
+.cd-shell-main .bg-sky-100.text-sky-600:hover { border-color: var(--ui-faint); }
+.cd-shell-main .bg-sky-100 .bg-sky-600 { background: var(--ui-accent); }
+/* Applied-filter chips (Krayin: dark grey pills) */
+.cd-shell-main .bg-gray-600.text-white.rounded, .cd-shell .flex.items-center.rounded.bg-gray-600 {
+  background: var(--ui-ink); color: var(--ui-surface); border-radius: var(--ui-r); font-weight: 500; font-size: 12.5px; padding: 3px 4px 3px 10px; }
+
+/* ============================================================== 7. Forms */
+.cd-shell :is(input:not([type]), input[type="text"], input[type="email"], input[type="number"], input[type="password"], input[type="tel"],
+  input[type="url"], input[type="search"], input[type="date"], input[type="datetime-local"], input[type="time"], select, textarea):not(.peer):not([class*="pl-12"]):not(.bg-transparent) {
+  border-radius: var(--ui-r); border-color: var(--ui-line); background-color: var(--ui-surface); color: var(--ui-ink); font-size: 14px;
+}
+.cd-shell :is(input, select, textarea).border:hover { border-color: var(--ui-faint); }
+.cd-shell :is(input, select, textarea).border:focus { border-color: var(--ui-ink); outline: 2px solid transparent; box-shadow: 0 0 0 1px var(--ui-ink); }
+.cd-shell input.border.px-3, .cd-shell select.border, .cd-shell .custom-select { min-height: var(--ui-h-control); }
+.cd-shell ::placeholder { color: var(--ui-faint); opacity: 1; }
+.cd-shell-main label.text-xs, .cd-shell label.block.text-xs { font-size: 12.5px; font-weight: 600; color: var(--ui-ink-2); letter-spacing: .01em; }
+.cd-shell .required::after { color: var(--ui-error); }
+.cd-shell p.text-xs.italic.text-red-600, .cd-shell .text-red-600.text-xs { color: var(--ui-error); font-style: normal; font-weight: 500; }
+/* Switches */
+.cd-shell .peer:checked ~ .peer-checked\:bg-brandColor, .cd-shell .peer-checked\:bg-brandColor:is(.peer:checked ~ *) { background-color: var(--ui-ink); }
+/* Krayin's form sections (accordion boxes) */
+.cd-shell-main .box-shadow > .flex.items-center.justify-between.p-1\.5, .cd-shell-main .box-shadow > div:first-child.flex.items-center.justify-between {
+  border-bottom: 1px solid var(--ui-line-soft); }
+
+/* ============================================================== 8. Tabs */
+.cd-shell .flex.justify-center.gap-4.border-b.border-gray-300 { justify-content: flex-start; gap: 0; border-bottom-color: var(--ui-line); }
+.cd-shell .flex.justify-center.gap-4.border-b.border-gray-300 > * { color: var(--ui-muted); font-weight: 600; padding: 12px 14px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.cd-shell .flex.justify-center.gap-4.border-b.border-gray-300 > .border-brandColor,
+.cd-shell .flex.justify-center.gap-4.border-b.border-gray-300 > [class*="!text-brandColor"] { color: var(--ui-ink) !important; border-bottom-color: var(--ui-ink); }
+
+/* ============================================================== 9. Dialogs, drawers, dropdowns */
+.cd-shell .fixed.inset-0.bg-gray-500.bg-opacity-50 { background: var(--ui-overlay) !important; }
+.cd-shell .fixed.inset-0 .box-shadow.rounded-lg, .cd-shell .fixed.z-\[10003\].rounded-lg,
+.cd-shell .fixed.z-\[10003\] .rounded-lg.bg-white { border-radius: var(--ui-r-card); border: 1px solid var(--ui-line); box-shadow: var(--ui-shadow-pop); background: var(--ui-surface); }
+.cd-shell .fixed.z-\[10003\] .border-b, .cd-shell .fixed.inset-0 .box-shadow .border-b { border-bottom-color: var(--ui-line-soft); }
+.cd-shell .fixed .icon-cross-large.text-3xl { font-size: 24px; width: 36px; height: 36px; display: inline-grid; place-items: center; border-radius: var(--ui-r); color: var(--ui-muted); }
+.cd-shell .fixed .icon-cross-large.text-3xl:hover { background: var(--ui-sunken); color: var(--ui-ink); }
+.cd-shell .fixed p.text-lg.font-bold, .cd-shell .fixed p.text-xl.font-semibold, .cd-shell .fixed p.text-base.font-semibold { letter-spacing: -.01em; }
+/* Dropdown panels (x-admin::dropdown, column settings, filters) */
+.cd-shell .absolute.z-10.rounded.bg-white, .cd-shell .absolute.z-10.w-max.rounded, .cd-shell .absolute.z-\[1000\].rounded-lg,
+.cd-shell [class*="shadow-\[0px_10px_20px"], .cd-shell [class*="shadow-\[0px_0px_0px_0px"] {
+  border: 1px solid var(--ui-line); border-radius: var(--ui-r-card); box-shadow: var(--ui-shadow-pop) !important; background: var(--ui-surface); }
+
+/* ============================================================== 10. Badges and status */
+.cd-shell .label-active, .cd-shell .label-inactive, .cd-shell .label-pending, .cd-shell .label-processing, .cd-shell .label-closed, .cd-shell .label-canceled {
+  display: inline-flex; align-items: center; gap: 6px; border-radius: var(--ui-r); padding: 2px 8px; font-size: 12px; font-weight: 600; letter-spacing: .01em; }
+.cd-shell .label-active { background: var(--ui-ok-soft); color: var(--ui-ok); }
+.cd-shell .label-inactive, .cd-shell .label-canceled { background: var(--ui-error-soft); color: var(--ui-error); }
+.cd-shell .label-pending, .cd-shell .label-processing { background: var(--ui-accent-soft); color: var(--ui-accent-ink); }
+.cd-shell .label-closed { background: var(--ui-sunken); color: var(--ui-muted); }
+.cd-shell .label-active::before, .cd-shell .label-inactive::before, .cd-shell .label-pending::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+/* Tag chips Krayin colours per tag: keep the tag's colour as a small dot only, on a neutral chip */
+.cd-shell-main .rounded-xl.px-3.py-1\.5.text-xs, .cd-shell-main span.rounded-md.bg-gray-100.px-2, .cd-shell-main .rounded.bg-gray-100.px-2 {
+  border-radius: var(--ui-r); font-weight: 500; }
+
+/* Initials avatars: one neutral treatment instead of Krayin's eight pastel colours */
+.cd-shell .flex.h-9.min-w-9.items-center.justify-center.rounded-full.text-xs {
+  background: var(--ui-canvas) !important; color: var(--ui-ink-2) !important; box-shadow: inset 0 0 0 1px var(--ui-line); font-weight: 600; letter-spacing: .02em; }
+
+/* ============================================================== 11. Loading, flash, errors */
+.cd-shell .shimmer, .cd-shell .light-shimmer-bg {
+  background: linear-gradient(90deg, var(--ui-line-soft) 0%, var(--ui-sunken) 40%, var(--ui-line-soft) 80%) !important;
+  background-size: 1200px 100% !important; animation: cd-shimmer 1.4s linear infinite; border-radius: var(--ui-r); }
+@keyframes cd-shimmer { from { background-position: -600px 0; } to { background-position: 600px 0; } }
+/* Flash messages (x-admin::flash-group, teleported bottom/top right) */
+.cd-shell .fixed .flex.justify-between.gap-12.rounded-lg, .cd-shell [class*="flash"] .rounded-lg {
+  border-radius: var(--ui-r-card); background: var(--ui-ink) !important; color: var(--ui-surface) !important; box-shadow: var(--ui-shadow-pop); }
+
+/* ============================================================== 12. Leads pipeline (kanban) */
+.cd-shell-main .flex.min-w-\[275px\].max-w-\[275px\].rounded-lg { background: var(--ui-sunken); border-color: var(--ui-line-soft); }
+.cd-shell-main .lead-item.lead-item { background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-r-card); box-shadow: none; padding: 12px;
+  gap: 12px; transition: border-color var(--ui-t), box-shadow var(--ui-t); }
+.cd-shell-main .lead-item:hover { border-color: var(--ui-faint); box-shadow: 0 2px 10px rgba(0, 0, 0, .06); }
+.cd-shell-main .lead-item .rounded-xl.bg-gray-200 { background: var(--ui-sunken); border: 1px solid var(--ui-line-soft); border-radius: var(--ui-r); color: var(--ui-ink-2); font-weight: 500; }
+.cd-shell-main .h-1.w-36.rounded-full.bg-gray-200 { background: var(--ui-line-soft); border-radius: 0; }
+.cd-shell-main .h-1.w-36 .bg-green-500 { background: var(--ui-ink); }
+
+/* ============================================================== 13. CoreD components (.cd-*) for redesigned screens */
+.cd-shell .cd-ph { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; padding: 14px 0 18px; }
+.cd-shell .cd-ph-title { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -.025em; color: var(--ui-ink); }
+.cd-shell .cd-ph-eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ui-muted); }
+.cd-shell .cd-ph-sub { margin: 6px 0 0; color: var(--ui-muted); max-width: 64ch; }
+.cd-shell .cd-ph-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cd-shell .cd-card { background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-r-card); }
+.cd-shell .cd-card-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--ui-line-soft); }
+.cd-shell .cd-card-t { margin: 0; font-size: 14px; font-weight: 600; color: var(--ui-ink); }
+.cd-shell .cd-card-b { padding: 16px; }
+.cd-shell .cd-kicker { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ui-muted); }
+.cd-shell .cd-badge { display: inline-flex; align-items: center; gap: 6px; min-height: 22px; padding: 0 8px; border-radius: var(--ui-r); font-size: 12px; font-weight: 600;
+  background: var(--ui-sunken); color: var(--ui-ink-2); border: 1px solid var(--ui-line-soft); white-space: nowrap; }
+.cd-shell .cd-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
+.cd-shell .cd-badge.is-plain::before { content: none; }
+.cd-shell .cd-badge.is-ok { background: var(--ui-ok-soft); color: var(--ui-ok); border-color: transparent; }
+.cd-shell .cd-badge.is-err { background: var(--ui-error-soft); color: var(--ui-error); border-color: transparent; }
+.cd-shell .cd-badge.is-new { background: var(--ui-accent-soft); color: var(--ui-accent-ink); border-color: transparent; }
+.cd-shell .cd-badge.is-ink { background: var(--ui-ink); color: var(--ui-surface); border-color: transparent; }
+.cd-shell .cd-empty { display: grid; justify-items: center; gap: 6px; padding: 32px 16px; text-align: center; color: var(--ui-muted); }
+.cd-shell .cd-empty strong { color: var(--ui-ink); font-weight: 600; }
+.cd-shell .cd-skel { display: block; border-radius: var(--ui-r); background: linear-gradient(90deg, var(--ui-line-soft) 0%, var(--ui-sunken) 40%, var(--ui-line-soft) 80%);
+  background-size: 1200px 100%; animation: cd-shimmer 1.4s linear infinite; }
+.cd-shell .cd-error { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--ui-error); border-radius: var(--ui-r-card);
+  background: var(--ui-error-soft); color: var(--ui-error); }
+.cd-shell .cd-dl { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: 10px 12px; margin: 0; font-size: 13.5px; }
+.cd-shell .cd-dl dt { color: var(--ui-muted); }
+.cd-shell .cd-dl dd { margin: 0; color: var(--ui-ink); font-weight: 500; overflow-wrap: anywhere; }
+.cd-shell .cd-num { font-variant-numeric: tabular-nums; }
+
+/* Page footer label: in flow, quiet */
+.cd-shell .cd-shell-foot { padding: 14px var(--cd-gutter, 24px) 18px; border-top: 1px solid var(--ui-line-soft); color: var(--ui-faint); font-size: 12px; text-align: left; }
+.cd-shell .cd-shell-foot a { color: inherit; }
+
+/* ============================================================== 14. Breakpoints */
+@media (max-width: 1023px) {
+  body.cd-shell { --ui-h-control: 44px; }
+}
+@media (max-width: 767px) {
+  .cd-shell-main .scroll-reactive-sticky { position: static; }
+  .cd-shell-main .scroll-reactive-sticky .text-xl.font-bold, .cd-shell-main .scroll-reactive-sticky .text-xl { font-size: 22px; }
+  .cd-shell .cd-ph-title, .cd-shell-main p.text-2xl.font-semibold { font-size: 24px; }
+  .cd-shell .cd-dl { grid-template-columns: 1fr; gap: 2px; }
+  .cd-shell .cd-dl dd { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cd-shell .shimmer, .cd-shell .light-shimmer-bg, .cd-shell .cd-skel { animation: none; }
+  .cd-shell .primary-button::after { transition: none; }
+}
