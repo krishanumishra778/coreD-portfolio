@@ -45,6 +45,10 @@ class ShellAuditCommand extends Command
         // Requests below never persist a session.
         config(['session.driver' => 'array']);
 
+        // On shared hosting the web server serves assets from a web root (e.g. ../public_html) that index.php points
+        // Laravel at; the console kernel still uses base_path('public'), so pages would fail on the Vite manifest.
+        $this->usePublicPathOfWebRoot();
+
         $users = User::query()
             ->with('role')
             ->when($this->option('user'), fn ($q, $ids) => $q->whereIn('id', $ids), fn ($q) => $q->where('status', 1))
@@ -121,6 +125,24 @@ class ShellAuditCommand extends Command
         auth()->guard('user')->setUser($user);
     }
 
+    private function usePublicPathOfWebRoot(): void
+    {
+        $manifest = 'admin/build/manifest.json';
+
+        if (is_file(public_path($manifest))) {
+            return;
+        }
+
+        foreach ([dirname(base_path()).'/public_html', base_path('public_html')] as $candidate) {
+            if (is_file($candidate.'/'.$manifest)) {
+                app()->usePublicPath($candidate);
+                $this->line('  public path: '.basename($candidate).' (web root; '.$manifest.' is not under public/)');
+
+                return;
+            }
+        }
+    }
+
     /** @return array{0:int,1:string} */
     private function get(string $url, User $user): array
     {
@@ -133,8 +155,14 @@ class ShellAuditCommand extends Command
             $response = $kernel->handle($request);
             $kernel->terminate($request, $response);
 
+            if ($response->getStatusCode() >= 500 && ($response->exception ?? null)) {
+                $this->line('  error: '.class_basename($response->exception).': '.mb_strimwidth($response->exception->getMessage(), 0, 160, '…'));
+            }
+
             return [$response->getStatusCode(), (string) $response->getContent()];
         } catch (\Throwable $e) {
+            $this->line('  error: '.class_basename($e).': '.mb_strimwidth($e->getMessage(), 0, 160, '…'));
+
             return [500, $e->getMessage()];
         } finally {
             // The kernel resolves a fresh request per call; keep the user for the next one.
