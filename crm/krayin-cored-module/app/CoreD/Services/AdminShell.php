@@ -49,6 +49,8 @@ class AdminShell
             'contacts/persons/view.blade.php' => '15484355080e4c9d721df1568f6183f9',
             'products/view.blade.php' => 'e30511be14f316ac2f943227b38a8c04',
         ],
+        // Mail reading view: subject as the title, keyboard-usable reply actions, titled linked-records panel.
+        'mail' => ['mail/view.blade.php' => '18233ab032fa7c8edf84759a41be5707'],
         // Leads: record header (stage, owner, value, close date, next action, last touch), actions by the title.
         'leads' => [
             'leads/view.blade.php' => 'e7842c7e55f3b041dc90207ae9c03859',

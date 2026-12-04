@@ -574,3 +574,19 @@ body.cd-shell .cd-rec-sub { margin: 2px 0 0; color: var(--ui-muted); font-size: 
 body.cd-shell .cd-trunc { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body.cd-shell .cd-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .01em; }
 @media (min-width: 1024px) { body.cd-shell .cd-facts.cd-facts--flow { display: flex; flex-wrap: wrap; row-gap: 12px; } }
+
+/* 17. Mail */
+body.cd-shell .cd-mail-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+body.cd-shell .cd-mail-side .cd-panel { margin: 0; }
+body.cd-shell .cd-mail-side label.font-semibold { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ui-muted); }
+body.cd-shell .cd-mail-side .lead-item { background: var(--ui-sunken) !important; border-color: var(--ui-line-soft) !important; border-radius: var(--ui-r-card); }
+body.cd-shell .cd-mail-actions .secondary-button { gap: 6px; }
+body.cd-shell .cd-shell-main .box-shadow.rounded { border-radius: var(--ui-r-card); }
+/* Mail list: fixed sender column so subjects line up (upstream sizes it by the sender's name). */
+@media (min-width: 1024px) {
+  body.cd-shell .row.grid.grid-cols-\[2fr_7fr_\.0\.3fr\] { grid-template-columns: 232px minmax(0, 1fr) 96px; }
+  body.cd-shell .flex.cursor-pointer.items-center.justify-between.border-b > .flex.w-full.gap-\[124px\] { gap: 24px; min-width: 0; }
+  body.cd-shell .flex.cursor-pointer.items-center.justify-between.border-b > .flex.w-full.gap-\[124px\] > :first-child { flex: 0 0 216px; min-width: 0; }
+  body.cd-shell .flex.cursor-pointer.items-center.justify-between.border-b > .flex.w-full.gap-\[124px\] > :first-child > p { min-width: 0; }
+  body.cd-shell .flex.cursor-pointer.items-center.justify-between.border-b > .flex.w-full.gap-\[124px\] > :last-child { min-width: 0; }
+}
