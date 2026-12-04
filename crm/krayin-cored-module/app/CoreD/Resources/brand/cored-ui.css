@@ -592,3 +592,36 @@ body.cd-shell .cd-shell-main .box-shadow.rounded { border-radius: var(--ui-r-car
 }
 /* Wide item tables (quote line items): scroll inside their card on tablet instead of widening the page. */
 body.cd-shell .cd-shell-main :has(> table.min-w-\[800px\]) { overflow-x: auto; max-width: 100%; min-width: 0; }
+
+/* 18. CoreD admin pages (follow-ups, partners) */
+body.cd-shell .cd-fu-counts { display: flex; gap: 0; margin: 0; }
+body.cd-shell .cd-fu-counts > div { padding: 0 16px; border-left: 1px solid var(--ui-line-soft); }
+body.cd-shell .cd-fu-counts > div:first-child { border-left: 0; padding-left: 0; }
+body.cd-shell .cd-fu-counts dt { font-size: 12px; color: var(--ui-muted); margin-bottom: 4px; }
+body.cd-shell .cd-fu-counts dd { margin: 0; }
+body.cd-shell .cd-nowrap { white-space: nowrap; }
+body.cd-shell .cd-td-action { text-align: right; white-space: nowrap; }
+body.cd-shell .cd-table tr.is-overdue td:first-child { box-shadow: inset 3px 0 0 var(--ui-err, #A12626); }
+body.cd-shell .cd-table-compact td, body.cd-shell .cd-table-compact th { padding-top: 8px; padding-bottom: 8px; font-size: 13px; }
+body.cd-shell .cd-fu-failed { display: grid; gap: 10px; margin-top: 8px; }
+body.cd-shell .cd-fu-failed .cd-card-head { margin: 0; }
+body.cd-shell .cd-row-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+body.cd-shell .cd-row-actions form { margin: 0; }
+body.cd-shell .cd-btn-danger { display: inline-flex; align-items: center; min-height: var(--ui-h-control); padding: 0 12px; border: 1px solid var(--ui-line); border-radius: var(--ui-r); background: var(--ui-surface); color: #A12626; font-size: 14px; font-weight: 500; cursor: pointer; }
+body.cd-shell .cd-btn-danger:hover:not(:disabled) { border-color: #A12626; }
+body.cd-shell .cd-btn-danger:disabled { color: var(--ui-faint); cursor: not-allowed; }
+body.cd-shell .cd-partner { display: inline-flex; align-items: center; gap: 10px; }
+body.cd-shell .cd-partner-logo { width: 48px; height: 32px; object-fit: contain; background: #fff; border: 1px solid var(--ui-line-soft); border-radius: var(--ui-r); padding: 2px; }
+body.cd-shell .cd-partner-logo-lg { width: 144px; height: 56px; }
+body.cd-shell .cd-form { display: grid; gap: 16px; max-width: 880px; }
+body.cd-shell .cd-form > label, body.cd-shell .cd-fieldset > label:not(.cd-check) { display: grid; gap: 6px; font-size: 14px; font-weight: 500; color: var(--ui-ink); }
+body.cd-shell .cd-form small { font-weight: 400; color: var(--ui-muted); }
+body.cd-shell .cd-input { width: 100%; min-height: var(--ui-h-control); padding: 6px 10px; border: 1px solid var(--ui-line); border-radius: var(--ui-r); background: var(--ui-surface); color: var(--ui-ink); font: inherit; font-weight: 400; }
+body.cd-shell textarea.cd-input { min-height: 96px; }
+body.cd-shell .cd-input:focus { outline: 2px solid var(--ui-ink); outline-offset: 1px; }
+body.cd-shell .cd-fieldset { display: grid; gap: 8px; margin: 0; padding: 12px 14px 14px; border: 1px solid var(--ui-line-soft); border-radius: var(--ui-r-card); }
+body.cd-shell .cd-fieldset legend { padding: 0 4px; font-size: 14px; font-weight: 600; }
+body.cd-shell .cd-check { display: flex !important; align-items: center; gap: 8px; font-weight: 500; }
+body.cd-shell .cd-form-actions { display: flex; gap: 8px; padding-top: 4px; }
+html.dark body.cd-shell .cd-partner-logo { background: #fff; }
+body.cd-shell .cd-table td > .cd-badge { justify-self: start; }
