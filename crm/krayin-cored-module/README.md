@@ -6,7 +6,7 @@ Adds to Krayin 2.2.x, in namespace `App\CoreD` (no Composer changes):
 - `GET /cored/api/partners[/{slug}]` — published Cloud Partners only; metrics without `verified:true` are never exposed.
 - Admin: **CoreD → Cloud Partners** (draft/published, demo flag, affiliate URL optional).
 - Server-side Turnstile (fails closed), validation, honeypot, per-IP and per-email rate limits.
-- **Requirements portal API** — `POST /cored/api/requirements/{session,uploads,uploads/chunk,uploads/complete,uploads/remove}` and `POST /cored/api/requirements` for `requirement.coredhristi.com`; schema `app/CoreD/Requirements/schema.json`.
+- **Requirements portal API** — `POST /cored/api/requirements/{session,uploads,uploads/chunk,uploads/complete,uploads/remove}` and `POST /cored/api/requirements` for `requirements.coredhristi.com`; schema `app/CoreD/Requirements/schema.json`.
 - Admin: **Requirements** tab (list, filters, detail, status, owner, notes, audit trail, reviewed file downloads, lead-page panel), ACL `requirements[.view|.edit|.files]`.
 - Versioned migrations: `app/CoreD/Database/Migrations/2026_11_24_00000{1..4}_*`, `2026_11_26_000006_*`, `2026_12_04_000007_create_cored_requirements_tables.php`.
 

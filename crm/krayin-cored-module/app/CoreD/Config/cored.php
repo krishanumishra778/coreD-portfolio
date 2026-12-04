@@ -71,7 +71,7 @@ return [
         ],
         'channels' => ['phone', 'email', 'whatsapp'],
     ],
-    // Requirements portal (requirement.coredhristi.com -> POST /cored/api/requirements/*). See docs/REQUIREMENTS-PORTAL.md.
+    // Requirements portal (requirements.coredhristi.com -> POST /cored/api/requirements/*). See docs/REQUIREMENTS-PORTAL.md.
     'requirements' => [
         'enabled' => (bool) env('CORED_REQUIREMENTS', true),
         // Exact https origin(s) of the portal; also add them to CORED_ALLOWED_ORIGINS.

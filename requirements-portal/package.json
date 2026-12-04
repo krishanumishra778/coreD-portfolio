@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Public requirements portal for requirement.coredhristi.com. Submits to the CoreD Krayin module API.",
+  "description": "Public requirements portal for requirements.coredhristi.com. Submits to the CoreD Krayin module API.",
   "scripts": {
     "sync-schema": "node scripts/sync-schema.mjs",
     "dev": "npm run sync-schema && vite",

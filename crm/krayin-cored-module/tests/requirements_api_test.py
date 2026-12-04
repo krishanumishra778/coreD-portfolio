@@ -12,7 +12,7 @@ BASE = os.environ.get("BASE", "http://127.0.0.1:8088").rstrip("/")
 API = BASE + "/cored/api/requirements"
 MYSQL = os.environ.get("MYSQL", "mysql -ukrayin -pkrayinpw krayin")
 SCHEMA = json.loads((pathlib.Path(__file__).resolve().parent.parent / "app/CoreD/Requirements/schema.json").read_text())
-ORIGIN = os.environ.get("ORIGIN", "https://requirement.coredhristi.com")
+ORIGIN = os.environ.get("ORIGIN", "https://requirements.coredhristi.com")
 H = {"Origin": ORIGIN}
 passed = failed = 0
 
