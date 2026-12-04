@@ -1,4 +1,4 @@
-# requirement.coredhristi.com — static portal (Hostinger / LiteSpeed). Copied into dist/ by Vite.
+# requirements.coredhristi.com — static portal (Hostinger / LiteSpeed). Copied into dist/ by Vite.
 # The CRM origin in connect-src must match VITE_API_BASE used for the build.
 Options -Indexes
 DirectoryIndex index.html
