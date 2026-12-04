@@ -39,6 +39,10 @@ class AdminShell
         'dashboard' => [
             'dashboard/index.blade.php' => '652a96323768ebce0e9f6d67c89237aa',
         ],
+        // Leads: record header (stage, owner, value, close date, next action, last touch), actions by the title.
+        'leads' => [
+            'leads/view.blade.php' => 'e7842c7e55f3b041dc90207ae9c03859',
+        ],
     ];
 
     private static ?bool $active = null;

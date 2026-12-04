@@ -46,8 +46,34 @@
                     @endforeach
                 </ul>
             </div>
-            <span class="cd-status cd-status-{{ $req->status }} cd-status-lg">{{ $statuses[$req->status] ?? $req->status }}</span>
         </header>
+
+        {{-- The facts staff act on, before the submission itself (same values as the Workflow card). --}}
+        <dl class="cd-facts cd-req-facts" aria-label="Brief summary">
+            <div><dt>Status</dt><dd><span class="cd-status cd-status-{{ $req->status }}">{{ $statuses[$req->status] ?? $req->status }}</span></dd></div>
+            <div><dt>Owner</dt><dd>
+                @if ($owner)
+                    <span class="cd-owner"><span class="cd-owner-i" aria-hidden="true">{{ mb_strtoupper(mb_substr($owner->name, 0, 1)) }}</span>{{ $owner->name }}</span>
+                @else
+                    <span class="cd-badge is-err is-plain">Unassigned</span>
+                @endif
+            </dd></div>
+            <div><dt>Client</dt><dd>{{ $req->contact_name }}@if ($req->company) <span class="cd-muted-i">· {{ $req->company }}</span>@endif</dd></div>
+            <div><dt>Lead</dt><dd>
+                @if ($lead && $can['lead'])
+                    <a href="{{ route('admin.leads.view', $lead->id) }}">{{ $lead->title }}</a>
+                @elseif ($lead)
+                    #{{ $lead->id }}
+                @else
+                    <span class="cd-muted-i">Not linked</span>
+                @endif
+            </dd></div>
+            <div><dt>Files</dt><dd>
+                {{ $attachments->count() }}
+                @php $cdPending = $attachments->where('state', 'pending_review')->count(); @endphp
+                @if ($cdPending)<span class="cd-badge is-new is-plain">{{ $cdPending }} to review</span>@endif
+            </dd></div>
+        </dl>
 
         @if (session('success'))<div class="cd-alert cd-alert-ok" role="status">{{ session('success') }}</div>@endif
         @if ($errors->any())<div class="cd-alert cd-alert-err" role="alert">{{ $errors->first() }}</div>@endif
@@ -160,21 +186,6 @@
             </div>
 
             <aside class="cd-detail-side" aria-label="Brief details">
-                <section class="cd-card" aria-labelledby="client-h">
-                    <h2 id="client-h" class="cd-h3">Client</h2>
-                    <dl class="cd-dl cd-dl-tight">
-                        <div><dt>Name</dt><dd>{{ $req->contact_name }}</dd></div>
-                        <div><dt>Company</dt><dd>{{ $req->company ?: 'Individual / pre-launch' }}</dd></div>
-                        <div><dt>Email</dt><dd><a class="cd-break" href="mailto:{{ $req->contact_email }}">{{ $req->contact_email }}</a></dd></div>
-                        @if (! empty($req->answers['contact.phone']))<div><dt>Phone</dt><dd>{{ $req->answers['contact.phone'] }}</dd></div>@endif
-                        @if (! empty($req->answers['contact.preference']))<div><dt>Prefers</dt><dd>{{ $shown['contact.preference'] ?? $req->answers['contact.preference'] }}</dd></div>@endif
-                    </dl>
-                    <div class="cd-links-row">
-                        @if ($lead && $can['lead'])<a class="cd-btn cd-btn-secondary" href="{{ route('admin.leads.view', $lead->id) }}">Open lead</a>@endif
-                        @if ($req->person_id && $can['person'])<a class="cd-btn cd-btn-ghost" href="{{ route('admin.contacts.persons.view', $req->person_id) }}">Open contact</a>@endif
-                    </div>
-                </section>
-
                 <section class="cd-card" aria-labelledby="wf-h">
                     <h2 id="wf-h" class="cd-h3">Workflow</h2>
                     @if ($can['edit'])
@@ -203,6 +214,21 @@
                             <div><dt>Owner</dt><dd>{{ $owner?->name ?? 'Unassigned' }}</dd></div>
                         </dl>
                     @endif
+                </section>
+
+                <section class="cd-card" aria-labelledby="client-h">
+                    <h2 id="client-h" class="cd-h3">Client</h2>
+                    <dl class="cd-dl cd-dl-tight">
+                        <div><dt>Name</dt><dd>{{ $req->contact_name }}</dd></div>
+                        <div><dt>Company</dt><dd>{{ $req->company ?: 'Individual / pre-launch' }}</dd></div>
+                        <div><dt>Email</dt><dd><a class="cd-break" href="mailto:{{ $req->contact_email }}">{{ $req->contact_email }}</a></dd></div>
+                        @if (! empty($req->answers['contact.phone']))<div><dt>Phone</dt><dd>{{ $req->answers['contact.phone'] }}</dd></div>@endif
+                        @if (! empty($req->answers['contact.preference']))<div><dt>Prefers</dt><dd>{{ $shown['contact.preference'] ?? $req->answers['contact.preference'] }}</dd></div>@endif
+                    </dl>
+                    <div class="cd-links-row">
+                        @if ($lead && $can['lead'])<a class="cd-btn cd-btn-secondary" href="{{ route('admin.leads.view', $lead->id) }}">Open lead</a>@endif
+                        @if ($req->person_id && $can['person'])<a class="cd-btn cd-btn-ghost" href="{{ route('admin.contacts.persons.view', $req->person_id) }}">Open contact</a>@endif
+                    </div>
                 </section>
 
                 <section class="cd-card" aria-labelledby="rec-h">

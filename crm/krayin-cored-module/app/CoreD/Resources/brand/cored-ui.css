@@ -180,6 +180,45 @@ html.dark .cd-shell .primary-button:hover { background: #FFFFFF; border-color: #
   display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--ui-r); color: var(--ui-muted); }
 .cd-shell-main .table-responsive .row a[class*="icon-"]:hover, .cd-shell-main .table-responsive .row span[class*="icon-"].cursor-pointer:hover { background: var(--ui-canvas); color: var(--ui-ink); }
 
+
+/* Datagrid column widths (desktop). Krayin gives every column, the checkbox included, an equal 1fr share, so a
+   13-column list squeezes names into fragments. Rows are re-templated by column count (header and body rows have the
+   same count, so they stay aligned): a 36px checkbox column, a narrow ID column (Krayin lists start with the ID), readable data columns, a compact actions column; the
+   table scrolls sideways inside its card when the columns need more room than the screen has. */
+@media (min-width: 1024px) {
+  .cd-shell-main .table-responsive { overflow-x: auto; }
+  .cd-shell-main .table-responsive .row.grid { column-gap: 16px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(4):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(1, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 428px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(4):last-child) { min-width: 528px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(5):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(2, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 556px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(5):last-child) { min-width: 656px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(6):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(3, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 684px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(6):last-child) { min-width: 784px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(7):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(4, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 812px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(7):last-child) { min-width: 912px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(8):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(5, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 940px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(8):last-child) { min-width: 1040px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(9):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(6, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1068px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(9):last-child) { min-width: 1168px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(10):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(7, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1196px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(10):last-child) { min-width: 1296px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(11):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(8, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1324px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(11):last-child) { min-width: 1424px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(12):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(9, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1452px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(12):last-child) { min-width: 1552px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(13):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(10, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1580px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(13):last-child) { min-width: 1680px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(14):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(11, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1708px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(14):last-child) { min-width: 1808px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(15):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(12, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1836px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(15):last-child) { min-width: 1936px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(16):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(13, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1964px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(16):last-child) { min-width: 2064px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(17):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(14, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 2092px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(17):last-child) { min-width: 2192px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(18):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(15, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 2220px; }
+  .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(18):last-child) { min-width: 2320px; }
+}
 /* Toolbar: search, filter, per-page, pagination */
 .cd-shell-main .table-responsive ~ *, .cd-shell-main .mb-2.flex.items-center.justify-between { gap: 8px; }
 .cd-shell input[type="text"].min-h-\[39px\], .cd-shell .min-h-\[39px\] {
@@ -395,6 +434,110 @@ html.dark .cd-shell .primary-button:hover { background: #FFFFFF; border-color: #
   .cd-shell .cd-cols { grid-template-rows: 180px auto; }
   .cd-shell .cd-cols-x span:not(:first-child):not(:last-child) { visibility: hidden; }
   .cd-shell .cd-cols-grid, .cd-shell .cd-cols-plot { height: 180px; }
+}
+
+
+/* ============================================================== 16. Record pages (lead detail first) */
+.cd-shell .cd-muted-i { color: var(--ui-muted); font-weight: 400; }
+.cd-shell .cd-rec-head { background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-r-card); padding: 16px 20px 14px; margin-bottom: 12px; }
+.cd-shell .cd-rec-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+.cd-shell .cd-rec-id { min-width: 0; flex: 1 1 360px; }
+.cd-shell .cd-rec-id > .flex.justify-start.max-lg\:hidden { display: flex; }
+.cd-shell .cd-rec-title { margin: 4px 0 0; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; color: var(--ui-ink); overflow-wrap: anywhere; }
+.cd-shell .cd-rec-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cd-shell .cd-rec-tags { margin-top: 12px; }
+.cd-shell .cd-rec-stages { margin-bottom: 12px; }
+.cd-shell .cd-rec-body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 12px; align-items: start; }
+.cd-shell .cd-rec-side { background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-r-card); position: sticky; top: 72px; }
+.cd-shell .cd-rec-side > div { border-color: var(--ui-line-soft); }
+.cd-shell .cd-rec-side > div:last-child { border-bottom: 0; }
+.cd-shell .cd-rec-side h4 { font-size: 14px; font-weight: 600; }
+.cd-shell .cd-rec-desc { padding: 16px; white-space: pre-line; color: var(--ui-ink); }
+.cd-shell .cd-lead-panel { margin-top: 6px; }
+
+/* Facts strip */
+.cd-shell .cd-facts { display: grid; grid-template-columns: repeat(4, minmax(0, auto)) minmax(0, 1.6fr) minmax(0, auto); gap: 0; margin: 14px 0 0; border-top: 1px solid var(--ui-line-soft); padding-top: 12px; }
+.cd-shell .cd-facts > div { padding: 0 18px; border-left: 1px solid var(--ui-line-soft); min-width: 0; }
+.cd-shell .cd-facts > div:first-child { padding-left: 0; border-left: 0; }
+.cd-shell .cd-facts dt { font-size: 12px; font-weight: 500; color: var(--ui-muted); margin-bottom: 4px; }
+.cd-shell .cd-facts dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--ui-ink); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cd-shell .cd-owner { display: inline-flex; align-items: center; gap: 8px; }
+.cd-shell .cd-owner-i { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ui-ink); color: var(--ui-surface); font-size: 11px; font-weight: 700; }
+.cd-shell .cd-next { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 500; }
+.cd-shell .cd-next .cd-muted-i { font-size: 12.5px; }
+
+/* Activity action buttons (Krayin: 74x84 pastel tiles) -> compact outline buttons, everywhere */
+.cd-shell .flex.h-\[74px\].w-\[84px\] {
+  flex-direction: row; height: var(--ui-h-control); width: auto; gap: 6px; padding: 0 12px; border: 1px solid var(--ui-line) !important;
+  border-radius: var(--ui-r); background: var(--ui-surface); color: var(--ui-ink) !important; font-size: 13.5px; font-weight: 600; }
+.cd-shell .flex.h-\[74px\].w-\[84px\]:hover { border-color: var(--ui-ink) !important; background: var(--ui-sunken); }
+.cd-shell .flex.h-\[74px\].w-\[84px\] [class*="icon-"] { font-size: 18px; color: var(--ui-ink-2) !important; }
+
+/* Activity timeline */
+.cd-shell .h-9.min-h-9.w-9.min-w-9.rounded-full.text-xl { background: var(--ui-surface) !important; color: var(--ui-ink-2) !important; box-shadow: inset 0 0 0 1px var(--ui-line); font-size: 18px; }
+.cd-shell .cd-rec-main > .rounded-md.border, .cd-shell .cd-rec-main .rounded-md.border.border-gray-300.bg-white { border-radius: var(--ui-r-card); }
+.cd-shell .cd-rec-main .flex.w-full.justify-between.gap-4.rounded-md.p-4 { background: transparent !important; border-bottom: 1px solid var(--ui-line-soft); border-radius: 0; padding: 4px 0 14px; }
+.cd-shell .cd-rec-main .flex.flex-wrap.gap-2.border-b > * { color: var(--ui-muted); font-weight: 600; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.cd-shell .cd-rec-main .flex.flex-wrap.gap-2.border-b > .border-brandColor { color: var(--ui-ink) !important; border-bottom-color: var(--ui-ink); }
+.cd-shell .cd-rec-main .flex.flex-wrap.gap-2.border-b { gap: 0; padding: 0 8px; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }
+.cd-shell .cd-rec-main .flex.flex-wrap.gap-2.border-b > * { white-space: nowrap; }
+
+/* Stage stepper: flat segments with a top bar (ink = reached, red = lost, green = won); no chevrons */
+.cd-shell .stage::before, .cd-shell .stage::after { display: none !important; }
+.cd-shell .cd-rec-stages > .flex.w-full.max-w-full, .cd-shell .cd-rec-stages > div > .flex.w-full.max-w-full { gap: 2px; }
+.cd-shell .cd-rec-stages .stage, .cd-shell .cd-rec-stages .relative.flex.h-7.min-w-24 {
+  flex: 1 1 0; height: 40px; padding: 0 12px; justify-content: flex-start; border-radius: 0 !important; background: var(--ui-surface) !important;
+  color: var(--ui-ink) !important; box-shadow: inset 0 3px 0 var(--ui-line-soft), inset 0 0 0 1px var(--ui-line-soft); }
+.cd-shell .cd-rec-stages .stage:hover { box-shadow: inset 0 3px 0 var(--ui-faint), inset 0 0 0 1px var(--ui-line); }
+.cd-shell .cd-rec-stages .stage span, .cd-shell .cd-rec-stages .relative.flex.h-7.min-w-24 span { color: var(--ui-ink) !important; font-weight: 600; font-size: 13px; }
+.cd-shell .cd-rec-stages [class*="!bg-green-500"] { box-shadow: inset 0 3px 0 var(--ui-ink), inset 0 0 0 1px var(--ui-line-soft) !important; }
+.cd-shell .cd-rec-stages .relative.flex.h-7.min-w-24[class*="!bg-green-500"] { box-shadow: inset 0 3px 0 var(--ui-ok), inset 0 0 0 1px var(--ui-line-soft) !important; }
+.cd-shell .cd-rec-stages [class*="!bg-red-500"] { box-shadow: inset 0 3px 0 var(--ui-error), inset 0 0 0 1px var(--ui-line-soft) !important; }
+.cd-shell .cd-rec-stages .relative.flex.h-7.min-w-24 { flex: 0 0 auto; min-width: 128px; justify-content: space-between; }
+.cd-shell .cd-rec-stages .rounded-l-lg, .cd-shell .cd-rec-stages .rounded-r-lg { border-radius: 0 !important; }
+.cd-shell .cd-rec-stages .stage:first-child { border-radius: var(--ui-r-card) 0 0 var(--ui-r-card) !important; }
+
+/* Tags (Krayin colours each tag) -> neutral chip with its colour as a dot */
+.cd-shell .cd-rec-tags .break-all.rounded-md.px-3 { border-radius: var(--ui-r); border: 1px solid var(--ui-line-soft); }
+
+@media (max-width: 1279px) {
+  .cd-shell .cd-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 12px; }
+  .cd-shell .cd-facts > div:nth-child(3n + 1) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 1023px) {
+  .cd-shell .cd-rec-body { grid-template-columns: minmax(0, 1fr); }
+  .cd-shell .cd-rec-side { position: static; }
+  .cd-shell .cd-rec-stages { overflow-x: auto; }
+  .cd-shell .cd-rec-stages .stage { flex: 0 0 auto; }
+}
+@media (max-width: 767px) {
+  .cd-shell .cd-rec-head { padding: 14px; }
+  .cd-shell .cd-rec-title { font-size: 20px; }
+  .cd-shell .cd-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-shell .cd-facts > div { padding: 0 12px; }
+  .cd-shell .cd-facts > div:nth-child(3n + 1) { padding-left: 12px; border-left: 1px solid var(--ui-line-soft); }
+  .cd-shell .cd-facts > div:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
+  .cd-shell .cd-facts .cd-facts-next, .cd-shell .cd-facts .cd-facts-next + div { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
+  .cd-shell .cd-rec-actions { width: 100%; }
+  .cd-shell .cd-rec-actions > * { flex: 1 1 auto; }
+  .cd-shell .flex.h-\[74px\].w-\[84px\] { width: 100%; justify-content: center; }
+}
+
+
+/* CoreD's own .cd-page screens (Requirements, Security, Follow-ups) inside the shell: the main column already has the
+   gutter, and controls use the shell's compact height on desktop (44px stays below 1024px). */
+.cd-shell .cd-page { padding-left: 0; padding-right: 0; max-width: none; }
+.cd-shell .cd-page .cd-h1 { font-weight: 600; letter-spacing: -.025em; }
+.cd-shell .cd-page .cd-req-facts { margin: -6px 0 16px; padding: 12px 16px; background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-r-card);
+  grid-template-columns: repeat(5, minmax(0, auto)); justify-content: start; }
+.cd-shell .cd-page .cd-req-facts .cd-status { font-size: 12px; }
+@media (min-width: 1024px) {
+  .cd-shell .cd-page :is(input[type="search"], input[type="date"], input[type="text"], select), .cd-shell .cd-page .cd-btn,
+  .cd-shell .cd-page .cd-field-check, .cd-shell .cd-page .cd-tabs a { min-height: 38px; }
+}
+@media (max-width: 767px) {
+  .cd-shell .cd-page .cd-req-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
+  .cd-shell .cd-page .cd-req-facts > div:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
 }
 
 /* ============================================================== 14. Breakpoints */
