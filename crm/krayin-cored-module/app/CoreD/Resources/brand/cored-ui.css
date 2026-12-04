@@ -625,3 +625,10 @@ body.cd-shell .cd-check { display: flex !important; align-items: center; gap: 8p
 body.cd-shell .cd-form-actions { display: flex; gap: 8px; padding-top: 4px; }
 html.dark body.cd-shell .cd-partner-logo { background: #fff; }
 body.cd-shell .cd-table td > .cd-badge { justify-self: start; }
+/* Krayin pages whose title bar is not the sticky variant (e.g. Google Contacts): same flat header band. */
+body.cd-shell .cd-shell-main .flex.flex-col.gap-4 > .flex.items-center.justify-between.rounded-lg.border:first-child:has(> .flex-col > :first-child nav) {
+  margin: 0 calc(-1 * var(--cd-gutter, 24px)); padding: 14px var(--cd-gutter, 24px); border: 0; border-radius: 0; background: var(--ui-canvas); box-shadow: none;
+}
+body.cd-shell .cd-shell-main .flex.flex-col.gap-4 > .flex.items-center.justify-between.rounded-lg.border:first-child:has(> .flex-col > :first-child nav) .text-xl { font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
+/* Link buttons size to their label instead of stretching across a block container. */
+.cd-shell a.primary-button, .cd-shell a.secondary-button { width: fit-content; max-width: 100%; }
