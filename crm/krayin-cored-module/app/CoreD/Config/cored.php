@@ -123,4 +123,37 @@ return [
     ],
     // Public API is hidden unless explicitly enabled; keeps the module inert until configured.
     'public_api_enabled' => (bool) env('CORED_PUBLIC_API', true),
+
+    // CRM admin shell: black top header, module capsule, grouped mega-menu, mobile drawer (Services/AdminShell.php).
+    // CORED_SHELL=false (then config:clear) returns the stock Krayin header and sidebar without a code change.
+    // The shell also switches itself off when the installed Krayin layout differs from the reviewed one.
+    'shell' => [
+        'enabled' => (bool) env('CORED_SHELL', true),
+        // Menu keys come from Krayin's admin menu (config menu.admin), already filtered by the user's role permissions.
+        // Keys not listed here still appear, under "More", so a menu item added later is never lost.
+        'groups' => [
+            'overview' => ['label' => 'Overview', 'items' => ['dashboard', 'requirements']],
+            'sales' => ['label' => 'Sales', 'items' => ['leads', 'quotes', 'contacts', 'products']],
+            'workspace' => ['label' => 'Workspace', 'items' => ['mail', 'activities']],
+            'admin' => ['label' => 'Admin', 'items' => ['settings', 'configuration', 'security', 'cored', 'help']],
+        ],
+        // One-line hints under each link in the mega-menu (UI copy only).
+        'hints' => [
+            'dashboard' => 'Pipeline and activity overview',
+            'requirements' => 'Briefs from the requirements portal',
+            'leads' => 'Enquiries and deals by stage',
+            'quotes' => 'Quotes prepared for clients',
+            'contacts' => 'Persons and organizations',
+            'products' => 'Services and packages you sell',
+            'mail' => 'Inbox, drafts and sent mail',
+            'activities' => 'Calls, meetings and notes',
+            'settings' => 'Users, roles, pipelines, automation',
+            'configuration' => 'CRM-wide preferences',
+            'security' => 'File scanning and alert recipients',
+            'cored' => 'Follow-ups and cloud partners',
+            'help' => 'Support contacts and guides',
+        ],
+        // Children are listed under these parents; Krayin itself shows Settings and Configuration as single pages.
+        'flat' => ['settings', 'configuration'],
+    ],
 ];

@@ -8,6 +8,8 @@ use App\CoreD\Console\RequirementsCleanupCommand;
 use App\CoreD\Console\RequirementsScanCommand;
 use App\CoreD\Console\SeedDemoCommand;
 use App\CoreD\Console\SmokeCommand;
+use App\CoreD\Console\ShellAuditCommand;
+use App\CoreD\Services\AdminShell;
 use App\CoreD\Services\FollowUpService;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Event;
@@ -44,7 +46,7 @@ class CoreDServiceProvider extends ServiceProvider
         Event::listen('activity.update.after', static fn ($activity) => app(FollowUpService::class)->whenDone($activity));
 
         if ($this->app->runningInConsole()) {
-            $this->commands([SeedDemoCommand::class, SmokeCommand::class, ImportFormspreeCommand::class, AlertsCommand::class, RequirementsCleanupCommand::class, RequirementsScanCommand::class]);
+            $this->commands([SeedDemoCommand::class, SmokeCommand::class, ImportFormspreeCommand::class, AlertsCommand::class, RequirementsCleanupCommand::class, RequirementsScanCommand::class, ShellAuditCommand::class]);
         }
         $this->app->booted(static function ($app) {
             $schedule = $app->make(Schedule::class);
@@ -71,6 +73,10 @@ class CoreDServiceProvider extends ServiceProvider
         };
         Event::listen('admin.layout.head.after', $inject);
         Event::listen('admin.layout.head', $inject);
+
+        // Top navigation shell (header + mega-menu + drawer) in place of the stock header and left sidebar.
+        // Registered after every provider has booted, because it extends the component path Krayin registers.
+        $this->app->booted(static fn () => AdminShell::register());
 
         // Help & Resources page content.
         config(['support' => require __DIR__.'/Config/support.php']);
