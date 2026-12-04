@@ -183,40 +183,55 @@ html.dark .cd-shell .primary-button:hover { background: #FFFFFF; border-color: #
 
 /* Datagrid column widths (desktop). Krayin gives every column, the checkbox included, an equal 1fr share, so a
    13-column list squeezes names into fragments. Rows are re-templated by column count (header and body rows have the
-   same count, so they stay aligned): a 36px checkbox column, a narrow ID column (Krayin lists start with the ID), readable data columns, a compact actions column; the
+   same count, so they stay aligned): a 36px checkbox column, a narrow ID column when the list's first column is the ID (marked .cd-has-id by branding/head), readable data columns, a compact actions column; the
    table scrolls sideways inside its card when the columns need more room than the screen has. */
 @media (min-width: 1024px) {
   .cd-shell-main .table-responsive { overflow-x: auto; }
   .cd-shell-main .table-responsive .row.grid { column-gap: 16px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(4):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(1, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 428px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(4):last-child) { grid-template-columns: 36px repeat(2, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 428px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(4):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(1, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(4):last-child) { min-width: 528px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(5):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(2, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 556px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(5):last-child) { grid-template-columns: 36px repeat(3, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 556px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(5):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(2, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(5):last-child) { min-width: 656px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(6):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(3, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 684px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(6):last-child) { grid-template-columns: 36px repeat(4, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 684px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(6):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(3, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(6):last-child) { min-width: 784px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(7):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(4, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 812px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(7):last-child) { grid-template-columns: 36px repeat(5, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 812px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(7):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(4, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(7):last-child) { min-width: 912px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(8):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(5, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 940px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(8):last-child) { grid-template-columns: 36px repeat(6, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 940px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(8):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(5, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(8):last-child) { min-width: 1040px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(9):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(6, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1068px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(9):last-child) { grid-template-columns: 36px repeat(7, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1068px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(9):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(6, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(9):last-child) { min-width: 1168px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(10):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(7, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1196px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(10):last-child) { grid-template-columns: 36px repeat(8, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1196px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(10):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(7, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(10):last-child) { min-width: 1296px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(11):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(8, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1324px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(11):last-child) { grid-template-columns: 36px repeat(9, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1324px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(11):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(8, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(11):last-child) { min-width: 1424px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(12):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(9, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1452px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(12):last-child) { grid-template-columns: 36px repeat(10, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1452px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(12):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(9, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(12):last-child) { min-width: 1552px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(13):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(10, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1580px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(13):last-child) { grid-template-columns: 36px repeat(11, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1580px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(13):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(10, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(13):last-child) { min-width: 1680px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(14):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(11, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1708px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(14):last-child) { grid-template-columns: 36px repeat(12, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1708px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(14):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(11, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(14):last-child) { min-width: 1808px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(15):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(12, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1836px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(15):last-child) { grid-template-columns: 36px repeat(13, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1836px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(15):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(12, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(15):last-child) { min-width: 1936px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(16):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(13, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1964px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(16):last-child) { grid-template-columns: 36px repeat(14, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 1964px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(16):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(13, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(16):last-child) { min-width: 2064px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(17):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(14, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 2092px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(17):last-child) { grid-template-columns: 36px repeat(15, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 2092px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(17):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(14, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(17):last-child) { min-width: 2192px; }
-  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(18):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(15, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 2220px; }
+  .cd-shell-main .table-responsive .row.grid:has(> p:first-child > label):has(> :nth-child(18):last-child) { grid-template-columns: 36px repeat(16, minmax(104px, 1fr)) minmax(80px, .6fr) !important; min-width: 2220px; }
+  .cd-shell-main .table-responsive.cd-has-id .row.grid:has(> p:first-child > label):has(> :nth-child(18):last-child) { grid-template-columns: 36px minmax(48px, .35fr) repeat(15, minmax(104px, 1fr)) minmax(80px, .6fr) !important; }
   .cd-shell-main .table-responsive .row.grid:not(:has(> p:first-child > label)):has(> :nth-child(18):last-child) { min-width: 2320px; }
 }
 /* Toolbar: search, filter, per-page, pagination */
@@ -553,3 +568,9 @@ html.dark .cd-shell .primary-button:hover { background: #FFFFFF; border-color: #
   .cd-shell .shimmer, .cd-shell .light-shimmer-bg, .cd-shell .cd-skel { animation: none; }
   .cd-shell .primary-button::after { transition: none; }
 }
+
+/* 16b. Record page helpers (person, product) */
+body.cd-shell .cd-rec-sub { margin: 2px 0 0; color: var(--ui-muted); font-size: 14px; }
+body.cd-shell .cd-trunc { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.cd-shell .cd-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .01em; }
+@media (min-width: 1024px) { body.cd-shell .cd-facts.cd-facts--flow { display: flex; flex-wrap: wrap; row-gap: 12px; } }

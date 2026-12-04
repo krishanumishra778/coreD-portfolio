@@ -39,6 +39,16 @@ class AdminShell
         'dashboard' => [
             'dashboard/index.blade.php' => '652a96323768ebce0e9f6d67c89237aa',
         ],
+        // Bug fixes in Krayin views: inline phone/email values rendered unquoted (spaces blank the page).
+        'fixes' => [
+            'components/form/control-group/controls/inline/phone.blade.php' => '53357d25fffd5e0ca2437d4ff97de5bd',
+            'components/form/control-group/controls/inline/email.blade.php' => 'e91e302615b4c711c1537c45195a2dda',
+        ],
+        // Contact person and product record pages: record header + main/side, same includes and events.
+        'records' => [
+            'contacts/persons/view.blade.php' => '15484355080e4c9d721df1568f6183f9',
+            'products/view.blade.php' => 'e30511be14f316ac2f943227b38a8c04',
+        ],
         // Leads: record header (stage, owner, value, close date, next action, last touch), actions by the title.
         'leads' => [
             'leads/view.blade.php' => 'e7842c7e55f3b041dc90207ae9c03859',
