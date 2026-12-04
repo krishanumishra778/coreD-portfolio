@@ -35,6 +35,10 @@ class AdminShell
             'components/layouts/index.blade.php' => '7c2dc11ea5e4c7c215bd5a862dc039c2',
             'components/layouts/header/index.blade.php' => '85d0fc5b39b6fbfe69182c27e776aca3',
         ],
+        // Dashboard: KPI panel, leads-per-day chart, stage/source/type bars, ranked lists (same stats endpoints).
+        'dashboard' => [
+            'dashboard/index.blade.php' => '652a96323768ebce0e9f6d67c89237aa',
+        ],
     ];
 
     private static ?bool $active = null;
