@@ -20,7 +20,20 @@
                     t.classList.toggle('cd-has-id', !! isId);
                 });
             };
-            new MutationObserver(() => { if (! queued) { queued = requestAnimationFrame(mark); } })
+            // Header: Krayin's quick-create button has no accessible name and the bell is a bare <span>;
+            // name them and make the bell reachable and operable from the keyboard.
+            const a11y = () => {
+                const q = document.querySelector('.cd-quick button:not([aria-label])');
+                if (q) { q.setAttribute('aria-label', 'Quick create'); }
+                const bell = document.querySelector('.cd-bell .icon-notification:not([data-cd-a11y])');
+                if (bell) {
+                    bell.setAttribute('data-cd-a11y', '1'); bell.setAttribute('role', 'button'); bell.setAttribute('tabindex', '0');
+                    bell.setAttribute('aria-label', 'Notifications');
+                    bell.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bell.click(); } });
+                }
+            };
+            const run = () => { mark(); a11y(); };
+            new MutationObserver(() => { if (! queued) { queued = requestAnimationFrame(run); } })
                 .observe(document.documentElement, { childList: true, subtree: true });
         })();
     </script>
