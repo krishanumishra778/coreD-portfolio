@@ -632,3 +632,5 @@ body.cd-shell .cd-shell-main .flex.flex-col.gap-4 > .flex.items-center.justify-b
 body.cd-shell .cd-shell-main .flex.flex-col.gap-4 > .flex.items-center.justify-between.rounded-lg.border:first-child:has(> .flex-col > :first-child nav) .text-xl { font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
 /* Link buttons size to their label instead of stretching across a block container. */
 .cd-shell a.primary-button, .cd-shell a.secondary-button { width: fit-content; max-width: 100%; }
+body.cd-shell .cd-page > section, body.cd-shell .cd-page .cd-table-wrap { min-width: 0; max-width: 100%; }
+body.cd-shell .cd-table-wrap { position: relative; } /* keeps visually-hidden header labels inside the scroll box */
