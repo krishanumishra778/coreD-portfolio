@@ -43,7 +43,7 @@ Every step marked **OWNER** needs the owner's approval or the owner's own hands.
 ### Portal build (`requirements-portal/.env.production`, public values only)
 ```
 VITE_API_BASE=https://crm.coredhristi.com
-VITE_TURNSTILE_SITE_KEY=<site key — OWNER creates the widget for requirement.coredhristi.com>
+VITE_TURNSTILE_SITE_KEY=0x4AAAAAAGeuTAqQGttph2Dz           # Cloudflare widget "CoreDhristi Requirements" (Managed): requirement + requirement-staging hosts
 VITE_PRIVACY_URL=/privacy                                  # default; the portal's own notice (privacy.html)
 ```
 `public/.htaccess` (copied into `dist/`) sends these headers:
@@ -57,8 +57,8 @@ VITE_PRIVACY_URL=/privacy                                  # default; the portal
 CORED_REQUIREMENTS=true
 CORED_REQUIREMENTS_ORIGINS=https://requirement.coredhristi.com     # exact origin; CORS refuses anything else
 CORED_TURNSTILE_MODE=required
-CORED_TURNSTILE_SECRET=<secret — OWNER>
-CORED_TURNSTILE_HOSTNAMES=requirement.coredhristi.com,coredhristi.com,www.coredhristi.com
+CORED_REQ_TURNSTILE_SECRET=<secret of the "CoreDhristi Requirements" widget — OWNER pastes it here, never in chat>
+CORED_REQ_TURNSTILE_HOSTNAMES=requirement.coredhristi.com          # staging: requirement-staging.coredhristi.com
 CORED_NOTIFY_TO=<staff inbox — OWNER>                               # default alert e-mail; CRM > Security can override (up to 5 addresses)
 CORED_REQ_SCANNER=cloudmersive  # none | clamd | clamdscan | clamscan | cloudmersive (see 'Virus scanning' below)
 CORED_SCAN_API_KEY=<Cloudmersive key — OWNER pastes it here, never in chat>
@@ -66,6 +66,8 @@ CORED_SCAN_MAX_BYTES=3000000    # free plan limit is 3.5 MB; raise to match a pa
 CORED_REQ_DRAFT_HOURS=24        # unattached uploads deleted after this
 CORED_REQ_RETENTION_DAYS=730    # default; must match the privacy notice ('2 years'). 0 = keep until staff delete
 ```
+The website's own widget keeps using `CORED_TURNSTILE_SECRET` / `CORED_TURNSTILE_HOSTNAMES`; don't change them for the portal. If the two `CORED_REQ_TURNSTILE_*` values are unset, the portal falls back to the website values (and its tokens are then rejected, because they come from a different widget).
+
 These defaults usually need no change:
 
 - rate limits: `CORED_RL_REQ_SESSION_IP=12`/h, `CORED_RL_REQ_SUBMIT_IP=5`/min, `CORED_RL_REQ_SUBMIT_EMAIL=5`/h, `CORED_RL_REQ_UPLOAD=240`/min;
@@ -94,15 +96,17 @@ Check in hPanel → Advanced → Cron Jobs whether one already exists before add
 
 ## 4. Basic Auth gate exemption (OWNER approval needed; NOT applied)
 
-The whole CRM host is behind Basic Auth, so the browser cannot reach the API until a narrow exemption exists. The rule uses the pattern already proven on this host's `hcdn` server (`crm/krayin-cored-module/docs/INTAKE-DESIGN-REVIEW.md` §11, draft C), with the path set to the six fixed requirement URLs:
+The whole CRM host is behind Basic Auth, so the browser cannot reach the API until a narrow exemption exists. Production's `public_html/.htaccess` already has a `CORED-PUBLIC-API-GATE` block for the website routes (intake, booking, partners). The release adds the six fixed requirement URLs to that block, POST and OPTIONS only:
 ```
-SetEnvIf Request_URI "^/cored/api/requirements(/session|/uploads(/chunk|/complete|/remove)?)?$" GATE_OK
-SetEnvIf Request_Method "^(?!POST$|OPTIONS$)" !GATE_OK
-RewriteCond %{REQUEST_URI} ^/cored/api/requirements
+SetEnvIf Request_URI "^/cored/api/requirements(/session|/uploads(/chunk|/complete|/remove)?)?$" CORED_GATE_POST
+```
+(placed before the existing `SetEnvIf Request_Method … !CORED_GATE_POST` line, which strips every other method), plus a query-string refusal inside the block's `mod_rewrite` section:
+```
+RewriteCond %{REQUEST_URI} ^/cored/api/requirements(/.*)?$
 RewriteCond %{QUERY_STRING} .
 RewriteRule ^ - [F]
 ```
-These lines merge into the existing `AuthType Basic … Satisfy Any / Allow from env=GATE_OK` block above the Laravel rewrite.
+The release kit's `release.sh gate-apply` makes exactly this edit, and only if the file still matches the reviewed copy.
 
 Before going live:
 
@@ -174,6 +178,7 @@ DNS for `coredhristi.com` must be confirmed in hPanel first. The apex currently 
 | End-to-end browser (production build, strict CSP, 6 widths, keyboard, reduced motion) | `PORTAL=http://127.0.0.1:4173 python3 tests/e2e/portal_e2e.py` | 63/63 |
 | Privacy notice page (CSP, fonts, 360/1440, targets, required facts, links) | `PORTAL=http://127.0.0.1:4173 python3 tests/e2e/privacy_e2e.py` | 21/21 |
 | Scanning, retention, CRM Security + ACL (fake clamd and Cloudmersive servers, no real malware) | `ADMIN_PW=… python3 tests/security_test.py` | 42/42 |
+| Portal vs website Turnstile secrets (fake siteverify) | `php tests/turnstile_override_test.php <krayin-root>` | 6/6 |
 
 The vectors file is shared by the PHP and TypeScript engines, so the two can't drift apart. After changing the schema builder:
 

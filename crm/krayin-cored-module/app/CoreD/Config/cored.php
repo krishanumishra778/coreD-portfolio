@@ -76,6 +76,12 @@ return [
         'enabled' => (bool) env('CORED_REQUIREMENTS', true),
         // Exact https origin(s) of the portal; also add them to CORED_ALLOWED_ORIGINS.
         'portal_origins' => array_filter(array_map('trim', explode(',', (string) env('CORED_REQUIREMENTS_ORIGINS', '')))),
+        // The portal's own Turnstile widget ("CoreDhristi Requirements"). Server .env only. When unset, the website
+        // widget's CORED_TURNSTILE_SECRET / CORED_TURNSTILE_HOSTNAMES are used instead.
+        'turnstile' => [
+            'secret' => env('CORED_REQ_TURNSTILE_SECRET'),
+            'hostnames' => array_filter(array_map('trim', explode(',', (string) env('CORED_REQ_TURNSTILE_HOSTNAMES', '')))),
+        ],
         'session_minutes' => (int) env('CORED_REQ_SESSION_MINUTES', 180),
         'draft_upload_hours' => (int) env('CORED_REQ_DRAFT_HOURS', 24),           // unattached uploads are deleted after this
         // Briefs (answers, contact snapshot, files, events) are deleted this many days after submission; 0 = keep until staff delete.

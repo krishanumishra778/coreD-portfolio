@@ -39,7 +39,11 @@ class RequirementApiController
         }
         RateLimiter::hit($key, 3600);
         $token = $r->input('turnstile_token');
-        $t = $turnstile->verify(is_string($token) ? $token : null, $r->ip(), Str::random(24));
+        // The portal has its own Turnstile widget; its secret/hostnames fall back to the website widget's when unset.
+        $t = $turnstile->verify(is_string($token) ? $token : null, $r->ip(), Str::random(24), [
+            'secret' => config('cored.requirements.turnstile.secret'),
+            'allowed_hostnames' => config('cored.requirements.turnstile.hostnames', []),
+        ]);
         if (! $t['ok']) {
             Log::warning('cored.requirements.turnstile_failed', ['reason' => $t['reason']]);
 

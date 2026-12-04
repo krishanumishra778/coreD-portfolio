@@ -10,9 +10,10 @@ use Illuminate\Support\Facades\Http;
  */
 class TurnstileVerifier
 {
-    public function verify(?string $token, ?string $ip = null, ?string $idempotencyKey = null): array
+    public function verify(?string $token, ?string $ip = null, ?string $idempotencyKey = null, array $override = []): array
     {
-        $cfg = config('cored.turnstile');
+        // $override: per-widget secret/hostnames (e.g. the Requirements portal widget); empty values keep the shared config.
+        $cfg = array_merge(config('cored.turnstile'), array_filter($override, static fn ($v) => $v !== null && $v !== '' && $v !== []));
 
         if (($cfg['mode'] ?? 'required') === 'off') {
             if (app()->environment('production')) {
