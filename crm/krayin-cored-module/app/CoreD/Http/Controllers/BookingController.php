@@ -41,7 +41,8 @@ class BookingController
             'request_id' => ['required', 'regex:/^[A-Za-z0-9_-]{16,64}$/'],
             'name' => 'required|string|min:2|max:120',
             'email' => 'required|email:rfc|max:254',
-            'phone' => ['nullable', 'string', 'max:24', 'regex:/^[0-9+\-\s()]{6,24}$/'],
+            // Required only when the visitor asks to be reached by phone or WhatsApp; optional for e-mail.
+            'phone' => ['nullable', 'required_if:channel,phone,whatsapp', 'string', 'max:24', 'regex:/^[0-9+\-\s()]{6,24}$/'],
             'company' => 'nullable|string|max:120',
             'service' => ['required', 'string', Rule::in(config('cored.booking.services'))],
             'channel' => 'required|in:'.implode(',', config('cored.booking.channels')),
@@ -50,6 +51,10 @@ class BookingController
             'timezone' => 'required|timezone:all',
             'website' => 'nullable|string|max:200',
             'turnstile_token' => 'nullable|string|max:2048',
+            // The visitor must have accepted the Terms and Privacy Notice; the CRM stores when, and which privacy-copy version.
+            'consent' => 'required|array',
+            'consent.terms' => 'accepted',
+            'consent.privacy' => 'accepted',
         ]);
         if ($v->fails()) {
             return response()->json(['ok' => false, 'error' => 'invalid', 'fields' => array_keys($v->errors()->toArray())], 422);
@@ -58,17 +63,37 @@ class BookingController
         if (($d['website'] ?? '') !== '') {
             return response()->json(['ok' => true, 'status' => 'requested', 'message' => $this->msg()]);
         }
-        $t = $turnstile->verify($d['turnstile_token'] ?? null, $r->ip(), $d['request_id']);
+        // Turnstile's idempotency key is per token (not per request): a retry carries the same request_id with a fresh token and must be
+        // verified on its own, while the same token sent twice still gets the same answer.
+        $t = $turnstile->verify($d['turnstile_token'] ?? null, $r->ip(), $this->tokenKey($d['turnstile_token'] ?? null));
         if (! $t['ok']) {
             return response()->json(['ok' => false, 'error' => 'verification_failed'], $t['reason'] === 'not_configured' ? 503 : 422);
         }
 
-        $res = app(BookingService::class)->book($d);
+        try {
+            $res = app(BookingService::class)->book($d);
+        } catch (\Throwable $e) {
+            // Nothing was saved (the write is one transaction). Retrying with the same request_id is safe and never duplicates.
+            report($e);
+
+            return response()->json(['ok' => false, 'error' => 'unavailable', 'retry_safe' => true], 503);
+        }
 
         return match ($res['status']) {
             'created', 'replayed' => response()->json(['ok' => true, 'status' => 'requested', 'message' => $this->msg()]),
             default => response()->json(['ok' => false, 'error' => 'slot_unavailable'], 409),
         };
+    }
+
+    /** A UUID-shaped key derived from the Turnstile token (the token itself is never logged or stored). */
+    protected function tokenKey(?string $token): ?string
+    {
+        if (! is_string($token) || $token === '') {
+            return null;
+        }
+        $h = hash('sha256', $token);
+
+        return substr($h, 0, 8).'-'.substr($h, 8, 4).'-'.substr($h, 12, 4).'-'.substr($h, 16, 4).'-'.substr($h, 20, 12);
     }
 
     // No Meet link is promised or returned until Calendar integration is verified.
