@@ -36,20 +36,25 @@ class BookingService
         [$startDb, $endDb] = [$start->setTimezone($appTz), $end->setTimezone($appTz)];
 
         try {
-            $res = DB::transaction(function () use ($d, $start, $end, $startDb, $endDb) {
+            // Every variable the closure reads must be listed here: a missing one (as $local once was) is an "Undefined variable"
+            // error that rolls the whole save back and the visitor sees a failed request.
+            $res = DB::transaction(function () use ($d, $start, $end, $local, $startDb, $endDb) {
                 $person = $this->intake->findOrCreatePerson($d);
                 $appt = Appointment::create([
                     'request_id' => $d['request_id'], 'person_id' => $person->id, 'starts_at' => $startDb, 'ends_at' => $endDb,
                     'timezone' => $d['timezone'], 'service' => $d['service'], 'channel' => $d['channel'],
                     'message' => $d['message'] ?? null, 'status' => 'requested',
                     'active_slot' => $start->format('YmdHi'), 'is_demo' => (bool) ($d['is_demo'] ?? false),
+                    'consent_at' => ! empty($d['consent']['terms']) && ! empty($d['consent']['privacy']) ? now() : null,
+                    'consent_version' => config('cored.consent_version'),
+                    'consent_scope' => ! empty($d['consent']['terms']) && ! empty($d['consent']['privacy']) ? 'terms,privacy' : null,
                 ]);
-                $lead = $this->intake->createLead($person, 'booking', config('cored.sources.booking'), $d);
+                $lead = $this->intake->createLead($person, 'booking', config('cored.sources.booking'), $d, $this->summary($d, $local));
                 $activity = $this->activities->create([
                     'title' => 'Appointment request: '.$d['name'], 'type' => 'meeting', 'is_done' => 0,
                     'schedule_from' => $startDb, 'schedule_to' => $endDb,
                     'user_id' => Owner::id(),
-                    'comment' => "Service: {$d['service']}\nPreferred channel: {$d['channel']}\nStatus: requested (to be confirmed by CoreD)",
+                    'comment' => "Service: {$d['service']}\nPreferred channel: {$d['channel']}".(empty($d['phone']) ? ' (no phone given)' : '')."\nStatus: requested (to be confirmed by CoreD)",
                     'additional' => json_encode(['cored_appointment_id' => $appt->id]),
                 ]);
                 $activity->persons()->attach($person->id);
@@ -75,5 +80,18 @@ class BookingService
         unset($res['lead_id']);
 
         return $res;
+    }
+
+    /** Lead description for an appointment request: what was asked for, how to reach the person, and the recorded acknowledgement. */
+    protected function summary(array $d, CarbonImmutable $local): string
+    {
+        return trim(($d['company'] ?? '') !== '' ? 'Company: '.$d['company']."\n" : '')
+            .'Source: '.config('cored.sources.booking')."\n"
+            .'Requested time: '.$local->format('D d M Y, H:i T')."\n"
+            ."Service: {$d['service']}\n"
+            ."Preferred channel: {$d['channel']}".(empty($d['phone']) ? ' (no phone number given)' : '')."\n"
+            .'Consent: '.(! empty($d['consent']['terms']) && ! empty($d['consent']['privacy']) ? 'Terms and Privacy Notice accepted' : 'not recorded')
+            .' (privacy copy version '.config('cored.consent_version').", request {$d['request_id']})\n"
+            .($d['message'] ?? '');
     }
 }
